@@ -2,10 +2,14 @@ import { AppText } from '@/components/ui/AppText'
 import { useAppTheme } from '@/theme'
 import { StylesParameters, useStyles } from '@/utils/styles'
 import { LinearGradient } from 'expo-linear-gradient'
+import { useTranslation } from 'react-i18next'
 import { Image, StyleSheet, Text, View } from 'react-native'
 
 export function WelcomePage() {
     const { theme } = useAppTheme()
+
+    const [translate] = useTranslation()
+
     const styles = useStyles(stylesheet)
 
     return (
@@ -23,10 +27,12 @@ export function WelcomePage() {
 
             <View style={styles.mainContentWrapper}>
                 <AppText>
-                    <Text style={styles.heading}>Welcome</Text>
+                    <Text style={styles.heading}>
+                        {translate('welcomePage.welcomeHeading')}
+                    </Text>
                 </AppText>
 
-                <AppText>Select locations you want to monitor</AppText>
+                <AppText>{translate('welcomePage.selectLocationsText')}</AppText>
             </View>
         </View>
     )
