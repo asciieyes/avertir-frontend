@@ -1,11 +1,9 @@
-import { useAppTheme } from "@/theme";
-import { ReactNode } from "react";
-import { Text } from "react-native";
+import { useAppTheme } from '@/theme'
+import { ReactNode } from 'react'
+import { Text } from 'react-native'
 
 export function AppText({ children }: { children: ReactNode }) {
-  const {theme} = useAppTheme()
+    const { theme } = useAppTheme()
 
-  return <Text style={{ fontFamily: theme.fonts.primaryRegular }}>
-    {children}
-  </Text>
+    return <Text style={{ fontFamily: theme.fonts.primaryRegular }}>{children}</Text>
 }

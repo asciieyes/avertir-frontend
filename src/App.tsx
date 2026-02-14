@@ -1,17 +1,19 @@
-import { useAppFonts } from "./fonts";
-import { Navigation } from "./navigation";
-import { AppThemeContextProvider } from "./theme";
+import { useAppFonts } from './fonts'
+import { Navigation } from './navigation'
+import { AppThemeContextProvider } from './theme'
 
 export default function App() {
-  const { areFontsLoaded } = useAppFonts();
+    const { areFontsLoaded } = useAppFonts()
 
-  if (!areFontsLoaded) {
-    return <></>;
-  } 
+    if (!areFontsLoaded) {
+        return <></>
+    }
 
-  return (
-    <>
-      <AppThemeContextProvider><Navigation /></AppThemeContextProvider>
-    </>
-  );
+    return (
+        <>
+            <AppThemeContextProvider>
+                <Navigation />
+            </AppThemeContextProvider>
+        </>
+    )
 }

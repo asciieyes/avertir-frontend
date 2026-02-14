@@ -1,21 +1,19 @@
-import { AppTheme, useAppTheme } from "@/theme";
-import { useMemo } from "react";
-import { StyleSheet } from "react-native";
+import { AppTheme, useAppTheme } from '@/theme'
+import { useMemo } from 'react'
+import { StyleSheet } from 'react-native'
 
 export interface StylesParameters {
-  theme: AppTheme;
+    theme: AppTheme
 }
 
 /**
  * Creates styles that change based on parameteres like theme
  */
 export function useStyles<TStyles extends StyleSheet.NamedStyles<TStyles>>(
-  createStyles: (
-    parameteres: StylesParameters,
-  ) => TStyles,
+    createStyles: (parameteres: StylesParameters) => TStyles,
 ) {
-  const { theme } = useAppTheme();
-  const computedStyles = useMemo(() => createStyles({ theme }), [theme]);
+    const { theme } = useAppTheme()
+    const computedStyles = useMemo(() => createStyles({ theme }), [theme])
 
-  return computedStyles;
+    return computedStyles
 }

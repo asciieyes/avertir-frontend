@@ -1,16 +1,16 @@
-import { createStaticNavigation } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import { WelcomePage } from "@/pages/WelcomePage";
+import { createStaticNavigation } from '@react-navigation/native'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import { WelcomePage } from '@/pages/WelcomePage'
 
 const RootStack = createNativeStackNavigator({
-  screens: {
-    Welcome: {
-      screen: WelcomePage,
-      options: {
-        headerShown: false,
-      }
+    screens: {
+        Welcome: {
+            screen: WelcomePage,
+            options: {
+                headerShown: false,
+            },
+        },
     },
-  },
-});
+})
 
-export const Navigation = createStaticNavigation(RootStack);
+export const Navigation = createStaticNavigation(RootStack)

@@ -1,76 +1,77 @@
-import { AppText } from "@/components/ui/AppText";
-import { useAppTheme } from "@/theme";
-import { StylesParameters, useStyles } from "@/utils/styles";
-import { LinearGradient } from "expo-linear-gradient";
-import { Image, StyleSheet, Text, View } from "react-native";
+import { AppText } from '@/components/ui/AppText'
+import { useAppTheme } from '@/theme'
+import { StylesParameters, useStyles } from '@/utils/styles'
+import { LinearGradient } from 'expo-linear-gradient'
+import { Image, StyleSheet, Text, View } from 'react-native'
 
 export function WelcomePage() {
-  const {theme} = useAppTheme()
-  const styles = useStyles(stylesheet)
+    const { theme } = useAppTheme()
+    const styles = useStyles(stylesheet)
 
-  return (
-    <View style={styles.layoutContainer}>
-      <Image
-        style={styles.bannerImage}
-        source={require("../../assets/images/sky.jpg")}
-      />
+    return (
+        <View style={styles.layoutContainer}>
+            <Image
+                style={styles.bannerImage}
+                source={require('../../assets/images/sky.jpg')}
+            />
 
-      <LinearGradient style={styles.imageFadeOverlay} colors={['transparent', theme.colors.background]} end={{ y: 158, x: 0 }} />
+            <LinearGradient
+                style={styles.imageFadeOverlay}
+                colors={['transparent', theme.colors.background]}
+                end={{ y: 158, x: 0 }}
+            />
 
-      <View style={styles.mainContentWrapper}>
-        <AppText>
-          <Text style={styles.heading}>
-            Welcome
-          </Text>
-        </AppText>
+            <View style={styles.mainContentWrapper}>
+                <AppText>
+                    <Text style={styles.heading}>Welcome</Text>
+                </AppText>
 
-        <AppText>
-          Select locations you want to monitor
-        </AppText>
-      </View>
-    </View>
-  );
+                <AppText>Select locations you want to monitor</AppText>
+            </View>
+        </View>
+    )
 }
 
-const stylesheet = ({ theme }: StylesParameters) => StyleSheet.create({
-  layoutContainer: {
-    flex: 1,
-    display: "flex",
-    flexDirection: "column",
-    backgroundColor: theme.colors.background,
-  },
+const stylesheet = ({ theme }: StylesParameters) =>
+    StyleSheet.create({
+        layoutContainer: {
+            flex: 1,
+            display: 'flex',
+            flexDirection: 'column',
+            backgroundColor: theme.colors.background,
+        },
 
-  bannerImage: {
-    position: 'absolute',
-    height: 210,
-    width: "100%",
-  },
+        bannerImage: {
+            position: 'absolute',
+            height: 210,
+            width: '100%',
+        },
 
-  imageFadeOverlay: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    right: 0,
-    width: '100%',
-    height: 214,
-  },
+        imageFadeOverlay: {
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            width: '100%',
+            height: 214,
+        },
 
-  mainContentWrapper: {
-    position: 'relative',
-    flex: 1,
-    backgroundColor: theme.colors.backgroundGlass,
-    borderColor: theme.colors.background,
-    borderWidth: 1,
-    marginTop: 98,
-    borderRadius: 25,
-    paddingInline: 28,
-    paddingBlock: 36,
-    display: 'flex',
-    gap: 10,
-  },
+        mainContentWrapper: {
+            position: 'relative',
+            flex: 1,
+            backgroundColor: theme.colors.backgroundGlass,
+            borderColor: theme.colors.background,
+            borderWidth: 1,
+            marginTop: 98,
+            borderRadius: 25,
+            paddingInline: 28,
+            paddingBlock: 36,
+            display: 'flex',
+            gap: 10,
+        },
 
-  heading: {
-    fontSize: 34,
-    fontFamily: theme.fonts.primaryBold,
-  },
-});
+        heading: {
+            fontSize: 34,
+            fontFamily: theme.fonts.primaryBold,
+        },
+    })
