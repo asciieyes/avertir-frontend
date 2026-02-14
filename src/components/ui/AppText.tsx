@@ -1,9 +1,17 @@
 import { ReactNode } from 'react'
-import { Text } from 'react-native'
-import { useAppTheme } from '@/modules/theme'
+import { StyleSheet, Text } from 'react-native'
+import { StylesParameters, useStyles } from '@/utils/styles'
 
 export function AppText({ children }: { children: ReactNode }) {
-    const { theme } = useAppTheme()
+    const styles = useStyles(stylesheet)
 
-    return <Text style={{ fontFamily: theme.fonts.primaryRegular }}>{children}</Text>
+    return <Text style={styles.text}>{children}</Text>
 }
+
+const stylesheet = ({ theme }: StylesParameters) =>
+    StyleSheet.create({
+        text: {
+            fontFamily: theme.fonts.primaryRegular,
+            fontSize: 14,
+        }
+    })

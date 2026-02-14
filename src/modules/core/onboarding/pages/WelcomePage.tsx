@@ -1,17 +1,21 @@
+import { AppSearchInput } from '@/components/ui/AppSearchInput'
 import { AppText } from '@/components/ui/AppText'
+import { AppTextInput } from '@/components/ui/AppTextInput'
 import { useAppTheme } from '@/modules/theme'
 import { StylesParameters, useStyles } from '@/utils/styles'
 import { BlurView } from 'expo-blur'
 import { LinearGradient } from 'expo-linear-gradient'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Image, StyleSheet, Text, View } from 'react-native'
 
 export function WelcomePage() {
     const { theme } = useAppTheme()
+    const styles = useStyles(stylesheet)
 
     const [translate] = useTranslation()
 
-    const styles = useStyles(stylesheet)
+    const [searchQuery, setSearchQuery] = useState('')
 
     return (
         <View style={styles.layoutContainer}>
@@ -33,6 +37,22 @@ export function WelcomePage() {
                 </AppText>
 
                 <AppText>{translate('welcomePage.selectLocationsText')}</AppText>
+
+                <AppSearchInput
+                    value={searchQuery}
+                    onSearchQueryChange={setSearchQuery}
+                    searchResults={[
+                        {
+                            label: 'Minsk, Komsomolskaya 5',
+                            value: 'Minsk, Komsomolskaya 5',
+                        },
+
+                        {
+                            label: 'Minsk, Komsomolskaya 123',
+                            value: 'Minsk, Komsomolskaya 123',
+                        },
+                    ]}
+                />
             </BlurView>
         </View>
     )
@@ -68,7 +88,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             backgroundColor: theme.colors.backgroundGlass,
             borderColor: theme.colors.background,
             borderWidth: 1,
-            marginTop: 120,
+            marginTop: 114,
             borderRadius: 25,
             paddingInline: 28,
             paddingBlock: 32,
