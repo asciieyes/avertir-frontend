@@ -1,18 +1,8 @@
 import i18next from 'i18next'
 import { initReactI18next } from 'react-i18next'
 
-import en from '../locales/en.json'
-
-interface AppLocale {
-    translation: {
-        welcomePage: {
-            welcomeHeading: string
-            selectLocationsText: string
-        }
-    }
-}
-
-export type AppLanguage = 'en'
+import en from '../../../locales/en.json'
+import { AppLanguage, AppLocale } from './types'
 
 const locales = {
     en,
@@ -27,3 +17,5 @@ export function initializeI18n() {
         resources: locales,
     })
 }
+
+export { AppLanguage, AppLocale }
