@@ -7,7 +7,8 @@
         "android": "expo run:android",
         "ios": "expo run:ios",
         "web": "expo start --web",
-        "format": "prettier -w ."
+        "format": "prettier -w .",
+        "lint": "eslint . --fix"
     },
     "dependencies": {
         "@react-navigation/elements": "^2.9.5",
@@ -25,9 +26,15 @@
         "react-native-web": "^0.21.0"
     },
     "devDependencies": {
+        "@eslint/js": "^10.0.1",
         "@types/react": "~19.1.0",
+        "eslint": "^10.0.0",
+        "eslint-plugin-react": "^7.37.5",
+        "globals": "^17.3.0",
+        "jiti": "^2.6.1",
         "prettier": "^3.8.1",
-        "typescript": "~5.9.2"
+        "typescript": "~5.9.2",
+        "typescript-eslint": "^8.55.0"
     },
     "private": true
 }
