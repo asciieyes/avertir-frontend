@@ -22,7 +22,7 @@ export function initializeI18n() {
     return i18next.use(initReactI18next).init({
         fallbackLng: 'en',
         interpolation: {
-            escapeValue: false, // react already safes from xss
+            escapeValue: false, // react already saves from xss
         },
         resources: locales,
     })
