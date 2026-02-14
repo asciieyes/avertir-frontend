@@ -1,8 +1,11 @@
 import { AppText } from "@/components/ui/AppText";
+import { useAppTheme } from "@/theme";
 import { StylesParameters, useStyles } from "@/utils/styles";
+import { LinearGradient } from "expo-linear-gradient";
 import { Image, StyleSheet, Text, View } from "react-native";
 
 export function WelcomePage() {
+  const {theme} = useAppTheme()
   const styles = useStyles(stylesheet)
 
   return (
@@ -12,9 +15,17 @@ export function WelcomePage() {
         source={require("../../assets/images/sky.jpg")}
       />
 
+      <LinearGradient style={styles.imageFadeOverlay} colors={['transparent', theme.colors.background]} end={{ y: 158, x: 0 }} />
+
       <View style={styles.mainContentWrapper}>
         <AppText>
-          <Text style={styles.heading}>Welcome</Text>
+          <Text style={styles.heading}>
+            Welcome
+          </Text>
+        </AppText>
+
+        <AppText>
+          Select locations you want to monitor
         </AppText>
       </View>
     </View>
@@ -26,25 +37,40 @@ const stylesheet = ({ theme }: StylesParameters) => StyleSheet.create({
     flex: 1,
     display: "flex",
     flexDirection: "column",
+    backgroundColor: theme.colors.background,
   },
 
   bannerImage: {
-    height: 158,
+    position: 'absolute',
+    height: 210,
     width: "100%",
   },
 
+  imageFadeOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    width: '100%',
+    height: 214,
+  },
+
   mainContentWrapper: {
+    position: 'relative',
     flex: 1,
-    backgroundColor: theme.colors.background,
+    backgroundColor: theme.colors.backgroundGlass,
+    borderColor: theme.colors.background,
+    borderWidth: 1,
+    marginTop: 98,
     borderRadius: 25,
-    position: "relative",
-    top: -25,
     paddingInline: 28,
-    paddingBlock: 44,
+    paddingBlock: 36,
+    display: 'flex',
+    gap: 10,
   },
 
   heading: {
-    fontSize: 30,
+    fontSize: 34,
     fontFamily: theme.fonts.primaryBold,
   },
 });

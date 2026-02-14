@@ -4,6 +4,7 @@ import { SUISSE_INTL_BOLD, SUISSE_INTL_REGULAR } from "./fonts";
 export const APP_THEME = {
   colors: {
     background: '#FFFFFF',
+    backgroundGlass: 'rgba(256,256,256,0.4)',
     textPrimary: '#000000',
     textPrimaryInverse: '#FFFFFF',
     textSecondary: '#8C8C8C',
