@@ -3,7 +3,7 @@ import { SUISSE_INTL_BOLD, SUISSE_INTL_REGULAR } from '@/modules/theme/utils/fon
 export const NORMAL_LIGHT_THEME = {
     colors: {
         background: '#FFFFFF',
-        backgroundGlass: 'rgba(256,256,256,0.4)',
+        backgroundGlass: 'rgba(256,256,256,0.2)',
         textPrimary: '#000000',
         textPrimaryInverse: '#FFFFFF',
         textSecondary: '#8C8C8C',

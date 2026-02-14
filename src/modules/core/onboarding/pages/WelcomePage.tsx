@@ -1,6 +1,7 @@
 import { AppText } from '@/components/ui/AppText'
 import { useAppTheme } from '@/modules/theme'
 import { StylesParameters, useStyles } from '@/utils/styles'
+import { BlurView } from 'expo-blur'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useTranslation } from 'react-i18next'
 import { Image, StyleSheet, Text, View } from 'react-native'
@@ -22,10 +23,9 @@ export function WelcomePage() {
             <LinearGradient
                 style={styles.imageFadeOverlay}
                 colors={['transparent', theme.colors.background]}
-                end={{ y: 158, x: 0 }}
             />
 
-            <View style={styles.mainContentWrapper}>
+            <BlurView style={styles.mainContentWrapper} intensity={25}>
                 <AppText>
                     <Text style={styles.heading}>
                         {translate('welcomePage.welcomeHeading')}
@@ -33,7 +33,7 @@ export function WelcomePage() {
                 </AppText>
 
                 <AppText>{translate('welcomePage.selectLocationsText')}</AppText>
-            </View>
+            </BlurView>
         </View>
     )
 }
@@ -49,7 +49,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         bannerImage: {
             position: 'absolute',
-            height: 210,
+            height: 250,
             width: '100%',
         },
 
@@ -59,7 +59,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             left: 0,
             right: 0,
             width: '100%',
-            height: 214,
+            height: 250,
         },
 
         mainContentWrapper: {
@@ -68,10 +68,10 @@ const stylesheet = ({ theme }: StylesParameters) =>
             backgroundColor: theme.colors.backgroundGlass,
             borderColor: theme.colors.background,
             borderWidth: 1,
-            marginTop: 98,
+            marginTop: 120,
             borderRadius: 25,
             paddingInline: 28,
-            paddingBlock: 36,
+            paddingBlock: 32,
             display: 'flex',
             gap: 10,
         },
