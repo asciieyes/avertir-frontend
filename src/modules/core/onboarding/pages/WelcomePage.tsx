@@ -1,5 +1,5 @@
 import { AppText } from '@/components/ui/AppText'
-import { useAppTheme } from '@/theme'
+import { useAppTheme } from '@/modules/theme'
 import { StylesParameters, useStyles } from '@/utils/styles'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useTranslation } from 'react-i18next'
@@ -16,7 +16,7 @@ export function WelcomePage() {
         <View style={styles.layoutContainer}>
             <Image
                 style={styles.bannerImage}
-                source={require('../../assets/images/sky.jpg')}
+                source={require('../../../../../assets/images/sky.jpg')}
             />
 
             <LinearGradient

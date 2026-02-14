@@ -1,0 +1,18 @@
+import { SUISSE_INTL_BOLD, SUISSE_INTL_REGULAR } from '@/modules/theme/utils/fonts'
+
+export const NORMAL_LIGHT_THEME = {
+    colors: {
+        background: '#FFFFFF',
+        backgroundGlass: 'rgba(256,256,256,0.4)',
+        textPrimary: '#000000',
+        textPrimaryInverse: '#FFFFFF',
+        textSecondary: '#8C8C8C',
+        brandPrimary: '#EA2966',
+        brandSecondary: '#7588FF',
+        critical: '#EA3A49',
+    },
+    fonts: {
+        primaryRegular: SUISSE_INTL_REGULAR,
+        primaryBold: SUISSE_INTL_BOLD,
+    },
+}

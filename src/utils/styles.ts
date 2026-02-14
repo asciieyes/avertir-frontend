@@ -1,4 +1,4 @@
-import { AppTheme, useAppTheme } from '@/theme'
+import { AppTheme, useAppTheme } from '@/modules/theme'
 import { useMemo } from 'react'
 import { StyleSheet } from 'react-native'
 

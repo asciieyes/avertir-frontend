@@ -1,6 +1,5 @@
-import { useAppFonts } from './fonts'
+import { useAppFonts, AppThemeContextProvider } from '@/modules/theme'
 import { Navigation } from './navigation'
-import { AppThemeContextProvider } from './theme'
 
 export default function App() {
     const { areFontsLoaded } = useAppFonts()
