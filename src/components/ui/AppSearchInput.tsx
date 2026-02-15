@@ -1,8 +1,8 @@
 import { StylesParameters, useStyles } from '@/utils/styles'
-import { Animated, ScrollView, StyleSheet, Text, View } from 'react-native'
+import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
 import { AppTextInput } from '@/components/ui/AppTextInput'
 import { AppText } from './AppText'
-import { useEffect, useRef, useState } from 'react'
+import { useRef } from 'react'
 
 export interface AppSearchInputValue {
     label: string
@@ -56,26 +56,27 @@ export function AppSearchInput({
                 }}
             >
                 {searchResults.map(searchResult => (
-                    <Animated.View
-                        style={{
-                            ...styles.resultItem,
-                            transform: [
-                                {
-                                    scale: fadeAnimationOpacity.interpolate({
-                                        inputRange: [0, 1],
-                                        outputRange: [0.9,1],
-                                    }),
-                                },
-                            ],
-                        }}
-                        key={searchResult.value}
-                    >
-                        <AppText>
-                            <Text style={styles.resultItemTitle}>
-                                {searchResult.label}
-                            </Text>
-                        </AppText>
-                    </Animated.View>
+                    <Pressable key={searchResult.value}>
+                        <Animated.View
+                            style={{
+                                ...styles.resultItem,
+                                transform: [
+                                    {
+                                        scale: fadeAnimationOpacity.interpolate({
+                                            inputRange: [0, 1],
+                                            outputRange: [0.9, 1],
+                                        }),
+                                    },
+                                ],
+                            }}
+                        >
+                            <AppText>
+                                <Text style={styles.resultItemTitle}>
+                                    {searchResult.label}
+                                </Text>
+                            </AppText>
+                        </Animated.View>
+                    </Pressable>
                 ))}
             </Animated.View>
         </View>

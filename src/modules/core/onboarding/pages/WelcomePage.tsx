@@ -1,6 +1,5 @@
 import { AppSearchInput } from '@/components/ui/AppSearchInput'
 import { AppText } from '@/components/ui/AppText'
-import { AppTextInput } from '@/components/ui/AppTextInput'
 import { useAppTheme } from '@/modules/theme'
 import { StylesParameters, useStyles } from '@/utils/styles'
 import { BlurView } from 'expo-blur'
@@ -38,21 +37,23 @@ export function WelcomePage() {
 
                 <AppText>{translate('welcomePage.selectLocationsText')}</AppText>
 
-                <AppSearchInput
-                    value={searchQuery}
-                    onSearchQueryChange={setSearchQuery}
-                    searchResults={[
-                        {
-                            label: 'Minsk, Komsomolskaya 5',
-                            value: 'Minsk, Komsomolskaya 5',
-                        },
+                <View style={styles.locationSearchInputContainer}>
+                    <AppSearchInput
+                        value={searchQuery}
+                        onSearchQueryChange={setSearchQuery}
+                        searchResults={[
+                            {
+                                label: 'Minsk, Komsomolskaya 5',
+                                value: 'Minsk, Komsomolskaya 5',
+                            },
 
-                        {
-                            label: 'Minsk, Komsomolskaya 123',
-                            value: 'Minsk, Komsomolskaya 123',
-                        },
-                    ]}
-                />
+                            {
+                                label: 'Minsk, Komsomolskaya 123',
+                                value: 'Minsk, Komsomolskaya 123',
+                            },
+                        ]}
+                    />
+                </View>
             </BlurView>
         </View>
     )
@@ -100,4 +101,8 @@ const stylesheet = ({ theme }: StylesParameters) =>
             fontSize: 34,
             fontFamily: theme.fonts.primaryBold,
         },
+
+        locationSearchInputContainer: {
+            marginTop: 14,
+        }
     })
