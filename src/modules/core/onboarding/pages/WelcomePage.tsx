@@ -40,7 +40,6 @@ export function WelcomePage() {
                 <View style={styles.locationSearchInputContainer}>
                     <AppSearchInput
                         value={searchQuery}
-                        onSearchQueryChange={setSearchQuery}
                         searchResults={[
                             {
                                 label: 'Minsk, Komsomolskaya 5',
@@ -52,6 +51,7 @@ export function WelcomePage() {
                                 value: 'Minsk, Komsomolskaya 123',
                             },
                         ]}
+                        onSearchQueryChange={setSearchQuery}
                     />
                 </View>
             </BlurView>

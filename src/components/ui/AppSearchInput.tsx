@@ -2,7 +2,7 @@ import { StylesParameters, useStyles } from '@/utils/styles'
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
 import { AppTextInput } from '@/components/ui/AppTextInput'
 import { AppText } from './AppText'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 
 export interface AppSearchInputValue {
     label: string
@@ -13,15 +13,18 @@ export interface AppSearchInputProps {
     searchResults: AppSearchInputValue[]
     value: string
     onSearchQueryChange: (newQuery: string) => void
+    onSearchResultSelection?: (searchResult: AppSearchInputValue) => void
 }
 
 export function AppSearchInput({
     searchResults,
     value,
     onSearchQueryChange,
+    onSearchResultSelection,
 }: AppSearchInputProps) {
-    const fadeAnimationOpacity = useRef(new Animated.Value(0)).current
+    const styles = useStyles(stylesheet)
 
+    const fadeAnimationOpacity = useRef(new Animated.Value(0)).current
     function hideResultsList() {
         Animated.timing(fadeAnimationOpacity, {
             toValue: 0,
@@ -29,7 +32,6 @@ export function AppSearchInput({
             useNativeDriver: true,
         }).start()
     }
-
     function showResultsList() {
         Animated.timing(fadeAnimationOpacity, {
             toValue: 1,
@@ -38,25 +40,39 @@ export function AppSearchInput({
         }).start()
     }
 
-    const styles = useStyles(stylesheet)
+    const [isFocused, setIsFocused] = useState(false)
+    function onInputFocus() {
+        setIsFocused(true)
+        showResultsList()
+    }
+    function onInputBlur() {
+        setIsFocused(false)
+        hideResultsList()
+    }
 
     return (
         <View style={styles.container}>
             <AppTextInput
                 value={value}
                 onChangeText={onSearchQueryChange}
-                onFocus={showResultsList}
-                onBlur={hideResultsList}
+                onFocus={onInputFocus}
+                onBlur={onInputBlur}
             />
 
             <Animated.View
                 style={{
                     ...styles.resultsList,
+                    ...(isFocused ? styles.resultsListShown : {}),
                     opacity: fadeAnimationOpacity,
                 }}
             >
                 {searchResults.map(searchResult => (
-                    <Pressable key={searchResult.value}>
+                    <Pressable
+                        key={searchResult.value}
+                        onPress={() => {
+                            onSearchResultSelection?.(searchResult)
+                        }}
+                    >
                         <Animated.View
                             style={{
                                 ...styles.resultItem,
@@ -92,16 +108,15 @@ const stylesheet = ({ theme }: StylesParameters) =>
         resultsList: {
             position: 'absolute',
             bottom: -7,
-            transform: 'translateY(100%)',
+            transform: [{ translateY: '100%'}],
             left: 0,
             width: '100%',
             display: 'flex',
             gap: 5,
-            pointerEvents: 'none',
         },
 
         resultsListShown: {
-            pointerEvents: 'auto',
+            // ...
         },
 
         resultItem: {
