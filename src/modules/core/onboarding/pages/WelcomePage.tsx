@@ -52,6 +52,7 @@ export function WelcomePage() {
                             },
                         ]}
                         onSearchQueryChange={setSearchQuery}
+                        onSearchResultSelection={() => setSearchQuery('')}
                     />
                 </View>
             </BlurView>

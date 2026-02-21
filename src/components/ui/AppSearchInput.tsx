@@ -3,6 +3,8 @@ import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
 import { AppTextInput } from '@/components/ui/AppTextInput'
 import { AppText } from './AppText'
 import { useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { useAppTheme } from '@/modules/theme'
 
 export interface AppSearchInputValue {
     label: string
@@ -13,7 +15,7 @@ export interface AppSearchInputProps {
     searchResults: AppSearchInputValue[]
     value: string
     onSearchQueryChange: (newQuery: string) => void
-    onSearchResultSelection?: (searchResult: AppSearchInputValue) => void
+    onSearchResultSelection: (searchResult: AppSearchInputValue) => void
 }
 
 export function AppSearchInput({
@@ -24,21 +26,7 @@ export function AppSearchInput({
 }: AppSearchInputProps) {
     const styles = useStyles(stylesheet)
 
-    const fadeAnimationOpacity = useRef(new Animated.Value(0)).current
-    function hideResultsList() {
-        Animated.timing(fadeAnimationOpacity, {
-            toValue: 0,
-            duration: 200,
-            useNativeDriver: true,
-        }).start()
-    }
-    function showResultsList() {
-        Animated.timing(fadeAnimationOpacity, {
-            toValue: 1,
-            duration: 200,
-            useNativeDriver: true,
-        }).start()
-    }
+    const [translate] = useTranslation()
 
     const [isFocused, setIsFocused] = useState(false)
     function onInputFocus() {
@@ -50,10 +38,28 @@ export function AppSearchInput({
         hideResultsList()
     }
 
+    const [isListVisible, setIsListVisible] = useState(false)
+    const fadeAnimationOpacity = useRef(new Animated.Value(0)).current
+    function hideResultsList() {
+        Animated.timing(fadeAnimationOpacity, {
+            toValue: 0,
+            duration: 200,
+            useNativeDriver: true,
+        }).start(() => setIsListVisible(false))
+    }
+    function showResultsList() {
+        Animated.timing(fadeAnimationOpacity, {
+            toValue: 1,
+            duration: 200,
+            useNativeDriver: true,
+        }).start(() => setIsListVisible(true))
+    }
+
     return (
         <View style={styles.container}>
             <AppTextInput
                 value={value}
+                placeholder={translate('welcomePage.addressSearchInputPlaceholder')}
                 onChangeText={onSearchQueryChange}
                 onFocus={onInputFocus}
                 onBlur={onInputBlur}
@@ -62,7 +68,7 @@ export function AppSearchInput({
             <Animated.View
                 style={{
                     ...styles.resultsList,
-                    ...(isFocused ? styles.resultsListShown : {}),
+                    ...(isListVisible ? styles.resultsListVisible : {}),
                     opacity: fadeAnimationOpacity,
                 }}
             >
@@ -70,7 +76,7 @@ export function AppSearchInput({
                     <Pressable
                         key={searchResult.value}
                         onPress={() => {
-                            onSearchResultSelection?.(searchResult)
+                            onSearchResultSelection(searchResult)
                         }}
                     >
                         <Animated.View
@@ -108,15 +114,16 @@ const stylesheet = ({ theme }: StylesParameters) =>
         resultsList: {
             position: 'absolute',
             bottom: -7,
-            transform: [{ translateY: '100%'}],
+            transform: [{ translateY: '100%' }],
             left: 0,
             width: '100%',
             display: 'flex',
             gap: 5,
+            pointerEvents: 'none',
         },
 
-        resultsListShown: {
-            // ...
+        resultsListVisible: {
+            pointerEvents: 'auto',
         },
 
         resultItem: {

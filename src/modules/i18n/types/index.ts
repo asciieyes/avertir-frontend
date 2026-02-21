@@ -3,6 +3,7 @@ export interface AppLocale {
         welcomePage: {
             welcomeHeading: string
             selectLocationsText: string
+            addressSearchInputPlaceholder: string
         }
     }
 }

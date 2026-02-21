@@ -1,16 +1,20 @@
+import { useAppTheme } from '@/modules/theme'
 import { StylesParameters, useStyles } from '@/utils/styles'
 import { useState } from 'react'
 import { StyleSheet, TextInput } from 'react-native'
 
 interface AppTextInputProps {
     value?: string
+    placeholder?: string
     onChangeText?: (newValue: string) => void
     onFocus?: VoidFunction
     onBlur?: VoidFunction
 }
 
-export function AppTextInput({ value, onChangeText, onFocus, onBlur }: AppTextInputProps) {
+export function AppTextInput({ value, placeholder, onChangeText, onFocus, onBlur }: AppTextInputProps) {
     const styles = useStyles(stylesheet)
+
+    const { theme } = useAppTheme()
 
     const [isFocused, setIsFocused] = useState(false)
 
@@ -30,6 +34,8 @@ export function AppTextInput({ value, onChangeText, onFocus, onBlur }: AppTextIn
                 ...styles.textInput,
                 ...(isFocused ? styles.textInputFocused : {}),
             }}
+            placeholder={placeholder}
+            placeholderTextColor={theme.colors.textSecondary}
             value={value}
             onChangeText={onChangeText}
             onFocus={onInputFocus}
