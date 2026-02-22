@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { StyleSheet, Text } from 'react-native'
-import { StylesParameters, useStyles } from '@/utils/styles'
+import { StylesParameters, useStyles } from '@/lib/styles'
 
 export function AppText({ children }: { children: ReactNode }) {
     const styles = useStyles(stylesheet)

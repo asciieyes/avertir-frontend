@@ -1,10 +1,9 @@
-import { StylesParameters, useStyles } from '@/utils/styles'
+import { StylesParameters, useStyles } from '@/lib/styles'
 import { Animated, Pressable, StyleSheet, Text, View } from 'react-native'
 import { AppTextInput } from '@/components/ui/AppTextInput'
 import { AppText } from './AppText'
 import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useAppTheme } from '@/modules/theme'
 
 export interface AppSearchInputValue {
     label: string
@@ -59,7 +58,7 @@ export function AppSearchInput({
         <View style={styles.container}>
             <AppTextInput
                 value={value}
-                placeholder={translate('welcomePage.addressSearchInputPlaceholder')}
+                placeholder={'TODO'}
                 onChangeText={onSearchQueryChange}
                 onFocus={onInputFocus}
                 onBlur={onInputBlur}

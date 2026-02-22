@@ -1,14 +1,16 @@
 import { AppRadioButton, AppRadioButtonGroup } from '@/components/ui/AppRadioButton'
 import { AppText } from '@/components/ui/AppText'
 import { useAppTheme } from '@/modules/theme'
-import { StylesParameters, useStyles } from '@/utils/styles'
+import { StylesParameters, useStyles } from '@/lib/styles'
 import { BlurView } from 'expo-blur'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Image, StyleSheet, Text, View } from 'react-native'
-import { CITIES } from '@/modules/core/address'
+import { CITIES } from '@/modules/address'
 import { AppButton } from '@/components/ui/AppButton'
+import { Link } from '@react-navigation/native'
+import { PAGE_NAMES } from '@/lib/navigation'
 
 export function WelcomePage() {
     const { theme } = useAppTheme()
@@ -22,7 +24,7 @@ export function WelcomePage() {
         <View style={styles.layoutContainer}>
             <Image
                 style={styles.bannerImage}
-                source={require('../../../../../assets/images/sky.jpg')}
+                source={require('@assets/images/sky.jpg')}
             />
 
             <LinearGradient
@@ -33,31 +35,29 @@ export function WelcomePage() {
             <BlurView style={styles.mainContentWrapper} intensity={25}>
                 <View style={styles.mainTopContainer}>
                     <AppText>
-                    <Text style={styles.heading}>
-                        {translate('welcomePage.welcomeHeading')}
-                    </Text>
-                </AppText>
+                        <Text style={styles.heading}>
+                            {translate('welcomePage.welcomeHeading')}
+                        </Text>
+                    </AppText>
 
-                <AppText>{translate('welcomePage.selectCityText')}</AppText>
+                    <AppText>{translate('welcomePage.selectCityText')}</AppText>
 
-                <View style={styles.formContainer}>
-                    <AppRadioButtonGroup
-                        selectedValue={city}
-                        onSelectedValueChange={setCity}
-                    >
-                        {Object.values(CITIES).map(cityName => (
-                            <AppRadioButton value={cityName} key={cityName}>
-                                {translate(`cities.${cityName}`)}
-                            </AppRadioButton>
-                        ))}
-                    </AppRadioButtonGroup>
-                </View>
+                    <View style={styles.formContainer}>
+                        <AppRadioButtonGroup
+                            selectedValue={city}
+                            onSelectedValueChange={setCity}
+                        >
+                            {Object.values(CITIES).map(cityName => (
+                                <AppRadioButton value={cityName} key={cityName}>
+                                    {translate(`cities.${cityName}`)}
+                                </AppRadioButton>
+                            ))}
+                        </AppRadioButtonGroup>
+                    </View>
                 </View>
 
                 <View style={styles.nextButtonContainer}>
-                    <AppButton disabled={!city}>
-                        Next
-                    </AppButton>
+                    <AppButton disabled={!city}>Next</AppButton>
                 </View>
             </BlurView>
         </View>
@@ -117,6 +117,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
         nextButtonContainer: {
             marginTop: 'auto',
             marginInline: 6,
-            marginBottom: 16
-        }
+            marginBottom: 16,
+        },
     })

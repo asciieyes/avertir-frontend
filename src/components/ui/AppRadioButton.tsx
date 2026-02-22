@@ -1,4 +1,4 @@
-import { StylesParameters, useStyles } from '@/utils/styles'
+import { StylesParameters, useStyles } from '@/lib/styles'
 import { createContext, ReactNode, useContext, useEffect, useRef } from 'react'
 import { Animated, Pressable, StyleSheet, View } from 'react-native'
 import { AppText } from './AppText'

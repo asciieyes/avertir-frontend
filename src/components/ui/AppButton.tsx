@@ -1,23 +1,30 @@
-import { StylesParameters, useStyles } from '@/utils/styles'
+import { StylesParameters, useStyles } from '@/lib/styles'
 import { ReactNode } from 'react'
 import { Pressable, PressableProps, StyleSheet, Text, ViewStyle } from 'react-native'
 import { AppText } from './AppText'
+import { Link } from '@react-navigation/native'
 
 interface AppButtonProps extends PressableProps {
     children: ReactNode
     style?: ViewStyle
+    link?: {
+        screen: string
+    }
+    onPress?: VoidFunction
 }
 
 export function AppButton({
     children,
     style,
     disabled,
-    ...otherProps
+    link,
 }: AppButtonProps) {
     const styles = useStyles(stylesheet)
 
+    const Component = !!link ? Link : Pressable
+
     return (
-        <Pressable
+        <Component
             style={({ pressed }) => ({
                 ...styles.button,
                 ...(pressed ? styles.buttonPressed : {}),
@@ -25,7 +32,8 @@ export function AppButton({
                 ...style,
             })}
             disabled={disabled}
-            {...otherProps}
+            screen={link?.screen}
+            params={{}}
         >
             <AppText>
                 <Text
@@ -37,7 +45,7 @@ export function AppButton({
                     {children}
                 </Text>
             </AppText>
-        </Pressable>
+        </Component>
     )
 }
 
