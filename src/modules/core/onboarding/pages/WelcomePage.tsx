@@ -1,4 +1,4 @@
-import { AppSearchInput } from '@/components/ui/AppSearchInput'
+import { AppRadioButton, AppRadioButtonGroup } from '@/components/ui/AppRadioButton'
 import { AppText } from '@/components/ui/AppText'
 import { useAppTheme } from '@/modules/theme'
 import { StylesParameters, useStyles } from '@/utils/styles'
@@ -7,6 +7,8 @@ import { LinearGradient } from 'expo-linear-gradient'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Image, StyleSheet, Text, View } from 'react-native'
+import { CITIES } from '@/modules/core/address'
+import { AppButton } from '@/components/ui/AppButton'
 
 export function WelcomePage() {
     const { theme } = useAppTheme()
@@ -14,7 +16,7 @@ export function WelcomePage() {
 
     const [translate] = useTranslation()
 
-    const [searchQuery, setSearchQuery] = useState('')
+    const [city, setCity] = useState<string | null>(null)
 
     return (
         <View style={styles.layoutContainer}>
@@ -29,31 +31,33 @@ export function WelcomePage() {
             />
 
             <BlurView style={styles.mainContentWrapper} intensity={25}>
-                <AppText>
+                <View style={styles.mainTopContainer}>
+                    <AppText>
                     <Text style={styles.heading}>
                         {translate('welcomePage.welcomeHeading')}
                     </Text>
                 </AppText>
 
-                <AppText>{translate('welcomePage.selectLocationsText')}</AppText>
+                <AppText>{translate('welcomePage.selectCityText')}</AppText>
 
-                <View style={styles.locationSearchInputContainer}>
-                    <AppSearchInput
-                        value={searchQuery}
-                        searchResults={[
-                            {
-                                label: 'Minsk, Komsomolskaya 5',
-                                value: 'Minsk, Komsomolskaya 5',
-                            },
+                <View style={styles.formContainer}>
+                    <AppRadioButtonGroup
+                        selectedValue={city}
+                        onSelectedValueChange={setCity}
+                    >
+                        {Object.values(CITIES).map(cityName => (
+                            <AppRadioButton value={cityName} key={cityName}>
+                                {translate(`cities.${cityName}`)}
+                            </AppRadioButton>
+                        ))}
+                    </AppRadioButtonGroup>
+                </View>
+                </View>
 
-                            {
-                                label: 'Minsk, Komsomolskaya 123',
-                                value: 'Minsk, Komsomolskaya 123',
-                            },
-                        ]}
-                        onSearchQueryChange={setSearchQuery}
-                        onSearchResultSelection={() => setSearchQuery('')}
-                    />
+                <View style={styles.nextButtonContainer}>
+                    <AppButton disabled={!city}>
+                        Next
+                    </AppButton>
                 </View>
             </BlurView>
         </View>
@@ -92,6 +96,9 @@ const stylesheet = ({ theme }: StylesParameters) =>
             borderWidth: 1,
             marginTop: 114,
             borderRadius: 25,
+        },
+
+        mainTopContainer: {
             paddingInline: 28,
             paddingBlock: 32,
             display: 'flex',
@@ -103,7 +110,13 @@ const stylesheet = ({ theme }: StylesParameters) =>
             fontFamily: theme.fonts.primaryBold,
         },
 
-        locationSearchInputContainer: {
-            marginTop: 14,
+        formContainer: {
+            marginTop: 24,
+        },
+
+        nextButtonContainer: {
+            marginTop: 'auto',
+            marginInline: 6,
+            marginBottom: 16
         }
     })

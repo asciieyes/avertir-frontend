@@ -2,8 +2,11 @@
     "translation": {
         "welcomePage": {
             "welcomeHeading": "Welcome",
-            "selectLocationsText": "Select locations you want to monitor",
-            "addressSearchInputPlaceholder": "Address..."
+            "selectCityText": "Select the city you want to monitor",
+        },
+        "cities": {
+            "Belgrade": "Belgrade",
+            "Amsterdam": "Amsterdam"
         }
     }
 }

@@ -1,10 +1,13 @@
+import { City } from "@/frontend-api-client"
+
 export interface AppLocale {
     translation: {
         welcomePage: {
             welcomeHeading: string
-            selectLocationsText: string
-            addressSearchInputPlaceholder: string
-        }
+            selectCityText: string
+        },
+
+        cities: Record<City, string>
     }
 }
 

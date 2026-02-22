@@ -115,7 +115,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             width: 18,
             height: 18,
             borderWidth: 0.6,
-            borderColor: theme.colors.textPrimary,
+            borderColor: theme.colors.backgroundContrast,
             justifyContent: 'center',
             alignItems: 'center',
         },
@@ -126,8 +126,8 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         radioButtonSelectedIndicator: {
             borderRadius: 100,
-            width: 10,
-            height: 10,
-            backgroundColor: theme.colors.textPrimary,
+            width: 12,
+            height: 12,
+            backgroundColor: theme.colors.backgroundContrast,
         },
     })
