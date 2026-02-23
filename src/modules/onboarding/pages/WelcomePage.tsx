@@ -9,8 +9,8 @@ import { useTranslation } from 'react-i18next'
 import { Image, StyleSheet, Text, View } from 'react-native'
 import { CITIES } from '@/modules/address'
 import { AppButton } from '@/components/ui/AppButton'
-import { Link } from '@react-navigation/native'
 import { PAGE_NAMES } from '@/lib/navigation'
+import { useNavigation } from '@react-navigation/native'
 
 export function WelcomePage() {
     const { theme } = useAppTheme()
@@ -18,7 +18,17 @@ export function WelcomePage() {
 
     const [translate] = useTranslation()
 
+    const {navigate} = useNavigation()
+
     const [city, setCity] = useState<string | null>(null)
+
+    function handleNextStep() {
+        if (!city) {
+            return
+        }
+        
+        navigate(PAGE_NAMES.ADDRESS_SETUP, { city })
+    }
 
     return (
         <View style={styles.layoutContainer}>
@@ -57,7 +67,9 @@ export function WelcomePage() {
                 </View>
 
                 <View style={styles.nextButtonContainer}>
-                    <AppButton disabled={!city}>Next</AppButton>
+                    <AppButton disabled={!city} onPress={handleNextStep}>
+                        Next
+                    </AppButton>
                 </View>
             </BlurView>
         </View>

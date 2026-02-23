@@ -1,51 +1,38 @@
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { ReactNode } from 'react'
-import { Pressable, PressableProps, StyleSheet, Text, ViewStyle } from 'react-native'
+import { Pressable, StyleSheet, Text } from 'react-native'
 import { AppText } from './AppText'
-import { Link } from '@react-navigation/native'
 
-interface AppButtonProps extends PressableProps {
+interface AppButtonProps {
     children: ReactNode
-    style?: ViewStyle
-    link?: {
-        screen: string
-    }
+    disabled?: boolean
     onPress?: VoidFunction
 }
 
-export function AppButton({
-    children,
-    style,
-    disabled,
-    link,
-}: AppButtonProps) {
+export function AppButton(props: AppButtonProps) {
     const styles = useStyles(stylesheet)
 
-    const Component = !!link ? Link : Pressable
-
     return (
-        <Component
+        <Pressable
             style={({ pressed }) => ({
                 ...styles.button,
                 ...(pressed ? styles.buttonPressed : {}),
-                ...(disabled ? styles.buttonDisabled : {}),
-                ...style,
+                ...(props.disabled ? styles.buttonDisabled : {}),
             })}
-            disabled={disabled}
-            screen={link?.screen}
-            params={{}}
+            disabled={props.disabled}
+            onPress={props.onPress}
         >
             <AppText>
                 <Text
                     style={{
                         ...styles.buttonText,
-                        ...(disabled ? styles.buttonTextDisabled : {}),
+                        ...(props.disabled ? styles.buttonTextDisabled : {}),
                     }}
                 >
-                    {children}
+                    {props.children}
                 </Text>
             </AppText>
-        </Component>
+        </Pressable>
     )
 }
 
@@ -55,6 +42,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             backgroundColor: theme.colors.backgroundContrast,
             paddingInline: 10,
             paddingBlock: 12,
+            display: 'flex',
             flexDirection: 'row',
             justifyContent: 'center',
             borderRadius: 10,
