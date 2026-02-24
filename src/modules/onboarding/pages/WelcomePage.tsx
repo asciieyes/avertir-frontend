@@ -8,7 +8,7 @@ import { CITIES } from '@/modules/address'
 import { AppButton } from '@/components/ui/AppButton'
 import { PAGE_NAMES } from '@/lib/navigation'
 import { useNavigation } from '@react-navigation/native'
-import { OnboardingMainLayout } from '../layouts/MainLayout'
+import { NAVIGATOR_NAMES } from '@/lib/navigation/constants'
 
 export function WelcomePage() {
     const styles = useStyles(stylesheet)
@@ -24,11 +24,14 @@ export function WelcomePage() {
             return
         }
 
-        navigate(PAGE_NAMES.ADDRESS_SETUP, { city })
+        navigate(NAVIGATOR_NAMES.ONBOARDING, {
+            screen: PAGE_NAMES.ADDRESS_SETUP,
+            params: { city },
+        })
     }
 
     return (
-        <OnboardingMainLayout>
+        <>
             <View style={styles.mainTopContainer}>
                 <AppText>
                     <Text style={styles.heading}>
@@ -57,13 +60,14 @@ export function WelcomePage() {
                     Next
                 </AppButton>
             </View>
-        </OnboardingMainLayout>
+        </>
     )
 }
 
 const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         mainTopContainer: {
+            flex: 1,
             paddingInline: 28,
             paddingBlock: 32,
             display: 'flex',
@@ -82,7 +86,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         nextButtonContainer: {
             marginTop: 'auto',
-            marginInline: 6,
-            marginBottom: 16,
+            marginInline: 12,
+            marginBottom: 12,
         },
     })

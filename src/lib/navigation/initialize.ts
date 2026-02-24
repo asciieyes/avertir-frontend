@@ -1,19 +1,11 @@
 import { createStaticNavigation, StaticParamList } from '@react-navigation/native'
-import { createNativeStackNavigator } from '@react-navigation/native-stack'
-import { AddressSetupPage, WelcomePage } from '@/modules/onboarding'
-import { PAGE_NAMES } from './constants'
+import { createBlankStackNavigator } from 'react-native-screen-transitions/blank-stack'
+import { onboardingNavigator } from '@/modules/onboarding'
+import { NAVIGATOR_NAMES } from './constants'
 
-const RootStack = createNativeStackNavigator({
+const RootStack = createBlankStackNavigator({
     screens: {
-        [PAGE_NAMES.WELCOME]: {
-            screen: WelcomePage,
-            options: { headerShown: false, animation: 'slide_from_right' },
-        },
-
-        [PAGE_NAMES.ADDRESS_SETUP]: {
-            screen: AddressSetupPage,
-            options: { headerShown: false, animation: 'slide_from_bottom' },
-        },
+        [NAVIGATOR_NAMES.ONBOARDING]: onboardingNavigator,
     },
 })
 
