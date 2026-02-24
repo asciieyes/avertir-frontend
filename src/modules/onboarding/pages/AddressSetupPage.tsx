@@ -1,5 +1,5 @@
-import { City } from '@/lib/frontend-api-client'
 import { StaticScreenProps } from '@react-navigation/native'
+import { OnboardingMainLayout } from '../layouts/MainLayout'
 import { Text } from 'react-native'
 
 export type AddressSetupPageParams = {
@@ -9,5 +9,9 @@ export type AddressSetupPageParams = {
 export function AddressSetupPage({
     route,
 }: StaticScreenProps<AddressSetupPageParams>) {
-    return <Text>{route.params.city}</Text>
+    return (
+        <OnboardingMainLayout>
+            <Text>{route.params.city}</Text>
+        </OnboardingMainLayout>
+    )
 }

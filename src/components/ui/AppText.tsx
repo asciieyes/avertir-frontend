@@ -13,5 +13,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
         text: {
             fontFamily: theme.fonts.primaryRegular,
             fontSize: 14,
+            lineHeight: 18,
         }
     })
