@@ -39,7 +39,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         bannerImage: {
             position: 'absolute',
-            height: 250,
+            height: 350,
             width: '100%',
         },
 
@@ -49,7 +49,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             left: 0,
             right: 0,
             width: '100%',
-            height: 250,
+            height: 350,
         },
 
         safeAreaView: {

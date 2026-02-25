@@ -1,11 +1,18 @@
-import { City } from "@/lib/frontend-api-client"
+import { City } from '@/lib/frontend-api-client'
 
 export interface AppLocale {
     translation: {
-        welcomePage: {
-            welcomeHeading: string
-            selectCityText: string
-        },
+        onboarding: {
+            welcomePage: {
+                welcomeHeading: string
+                selectCityText: string
+            }
+
+            addressSetupPage: {
+                heading: string
+                searchInputPlaceholder: string
+            }
+        }
 
         cities: Record<City, string>
     }

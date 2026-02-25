@@ -51,6 +51,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             fontSize: 14,
             padding: 12,
             borderColor: theme.colors.textPrimary,
+            backgroundColor: theme.colors.background,
             borderWidth: 1,
 
             outlineColor: 'transparent',

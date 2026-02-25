@@ -33,13 +33,11 @@ export function WelcomePage() {
     return (
         <>
             <View style={styles.mainTopContainer}>
-                <AppText>
-                    <Text style={styles.heading}>
-                        {translate('welcomePage.welcomeHeading')}
-                    </Text>
+                <AppText variant='headingLevel1'>
+                    {translate('onboarding.welcomePage.welcomeHeading')}
                 </AppText>
 
-                <AppText>{translate('welcomePage.selectCityText')}</AppText>
+                <AppText>{translate('onboarding.welcomePage.selectCityText')}</AppText>
 
                 <View style={styles.formContainer}>
                     <AppRadioButtonGroup
@@ -72,12 +70,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
             paddingBlock: 32,
             display: 'flex',
             gap: 10,
-        },
-
-        heading: {
-            fontSize: 34,
-            lineHeight: 34,
-            fontFamily: theme.fonts.primaryBold,
         },
 
         formContainer: {
