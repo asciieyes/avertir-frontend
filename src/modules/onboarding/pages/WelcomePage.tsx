@@ -3,12 +3,13 @@ import { AppText } from '@/components/ui/AppText'
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { StyleSheet, Text, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 import { CITIES } from '@/modules/address'
 import { AppButton } from '@/components/ui/AppButton'
 import { PAGE_NAMES } from '@/lib/navigation'
 import { useNavigation } from '@react-navigation/native'
 import { NAVIGATOR_NAMES } from '@/lib/navigation/constants'
+import { City } from '@/lib/frontend-api-client/v1'
 
 export function WelcomePage() {
     const styles = useStyles(stylesheet)
@@ -26,7 +27,7 @@ export function WelcomePage() {
 
         navigate(NAVIGATOR_NAMES.ONBOARDING, {
             screen: PAGE_NAMES.ADDRESS_SETUP,
-            params: { city },
+            params: { city: city as City },
         })
     }
 

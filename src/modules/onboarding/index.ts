@@ -17,4 +17,5 @@ export const onboardingNavigator = createBlankStackNavigator({
             options: { ...Transition.Presets.SlideFromBottom() },
         },
     },
+    initialRouteName: PAGE_NAMES.WELCOME,
 })
