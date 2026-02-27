@@ -41,9 +41,9 @@ export interface components {
             /** Street */
             street: string;
             /** Addressnumber */
-            addressNumber: string | null;
+            addressNumber?: string | null;
             /** Postcode */
-            postcode: string;
+            postcode?: string | null;
         };
         /**
          * City

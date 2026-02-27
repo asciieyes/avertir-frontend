@@ -8,4 +8,6 @@ const fetchClient = createFetchClient<paths>({
 export const frontendApiV1Client = createClient(fetchClient)
 
 export type City = components['schemas']['City']
+
 export type AddressSearchItem = components['schemas']['AddressSearchResponseItem']
+export type AddressSearchResponse = components['schemas']['AddressSearchResponse']

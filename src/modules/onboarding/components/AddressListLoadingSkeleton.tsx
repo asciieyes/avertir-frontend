@@ -12,13 +12,17 @@ export function AddressListLoadingSkeleton() {
     const shineMoveAnimation = useRef(new Animated.Value(0)).current
 
     useEffect(() => {
-        Animated.loop(
+        const animation = Animated.loop(
             Animated.timing(shineMoveAnimation, {
                 toValue: 1,
                 useNativeDriver: true,
                 duration: 1000,
-            }),
-        ).start()
+            })
+        )
+
+        animation.start()
+
+        return () => animation.stop()
     }, [])
 
     return (

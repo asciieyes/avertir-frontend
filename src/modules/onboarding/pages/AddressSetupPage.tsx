@@ -54,14 +54,13 @@ export function AddressSetupPage({
                 />
             </View>
 
-            {addressesQuery.isLoading && <AddressListLoadingSkeleton />}
+            {addressesQuery.status === 'pending' && addressesQuery.fetchStatus === 'fetching' && <AddressListLoadingSkeleton />}
 
-            {(addressesQuery.isError || !addressesQuery.data) &&
-                !addressesQuery.isPending && (
+            {addressesQuery.status === 'error' && (
                     <Text>Error: {`${addressesQuery.error}`}</Text>
                 )}
 
-            {addressesQuery.data && (
+            {addressesQuery.status === 'success' && (
                 <ScrollView style={styles.addressScrollView}>
                     <View style={styles.addressList}>
                         {addressesQuery.data.addressSuggestions.map(address => (
