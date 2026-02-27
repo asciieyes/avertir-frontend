@@ -1,18 +1,23 @@
 import { ReactNode } from 'react'
-import { StyleSheet, Text } from 'react-native'
+import { StyleSheet, Text, TextProps, TextStyle } from 'react-native'
 import { StylesParameters, useStyles } from '@/lib/styles'
 
-export interface AppTextProps {
+export interface AppTextProps extends TextProps {
     children: ReactNode
     variant?: 'headingLevel1' | 'body'
+    style?: TextStyle
 }
 
 export function AppText(props: AppTextProps) {
-    const { children, variant = 'body' } = props
+    const { children, variant = 'body', style: styleOverrides, ...otherProps } = props
 
     const styles = useStyles(stylesheet)
 
-    return <Text style={{ ...styles.textBase, ...styles[variant] }}>{children}</Text>
+    return (
+        <Text style={{ ...styles.textBase, ...styles[variant], ...styleOverrides }} {...otherProps}>
+            {children}
+        </Text>
+    )
 }
 
 const stylesheet = ({ theme }: StylesParameters) =>

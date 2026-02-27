@@ -6,6 +6,7 @@ export const NORMAL_LIGHT_THEME = {
         backgroundGlass: 'rgba(256,256,256,0.33)',
         backgroundContrast: '#000000',
         backgroudSecondary: '#EFEFEF',
+        backgroundTertiary: '#FAFAFA',
         textPrimary: '#000000',
         textPrimaryInverse: '#FFFFFF',
         textSecondary: '#8C8C8C',

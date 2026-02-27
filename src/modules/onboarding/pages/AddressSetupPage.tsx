@@ -6,7 +6,9 @@ import { StylesParameters, useStyles } from '@/lib/styles'
 import { StaticScreenProps } from '@react-navigation/native'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { StyleSheet, View } from 'react-native'
+import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { AddressItem } from '../components/AddressItem'
+import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 
 export type AddressSetupPageParams = {
     city: City
@@ -27,7 +29,10 @@ export function AddressSetupPage({
         '/api/v1/onboarding/addresses/',
         {
             params: {
-                query: { search_query: addressSearchQuery, city: route.params.city },
+                query: {
+                    search_query: debouncedAddressSearchQuery,
+                    city: route.params.city,
+                },
             },
         },
         { enabled: debouncedAddressSearchQuery.length > 2, retry: 2 },
@@ -47,9 +52,24 @@ export function AddressSetupPage({
                     value={addressSearchQuery}
                     onChangeText={setAddressSearchQuery}
                 />
-
-                
             </View>
+
+            {addressesQuery.isLoading && <AddressListLoadingSkeleton />}
+
+            {(addressesQuery.isError || !addressesQuery.data) &&
+                !addressesQuery.isPending && (
+                    <Text>Error: {`${addressesQuery.error}`}</Text>
+                )}
+
+            {addressesQuery.data && (
+                <ScrollView style={styles.addressScrollView}>
+                    <View style={styles.addressList}>
+                        {addressesQuery.data.addressSuggestions.map(address => (
+                            <AddressItem key={address.id} address={address} />
+                        ))}
+                    </View>
+                </ScrollView>
+            )}
         </View>
     )
 }
@@ -71,7 +91,16 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         formContainer: {
-            marginTop: 16,
+            marginBlock: 16,
+        },
+
+        addressScrollView: {
+            flex: 1,
+        },
+
+        addressList: {
+            gap: 12,
+            paddingBlock: 2,
         },
 
         nextButtonContainer: {

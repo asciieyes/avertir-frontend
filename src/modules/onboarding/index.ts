@@ -14,7 +14,10 @@ export const onboardingNavigator = createBlankStackNavigator({
 
         [PAGE_NAMES.ADDRESS_SETUP]: {
             screen: AddressSetupPage,
-            options: { ...Transition.Presets.SlideFromBottom() },
+            options: {
+                ...Transition.Presets.SlideFromBottom(),
+                gestureEnabled: false,
+            },
         },
     },
     initialRouteName: PAGE_NAMES.WELCOME,
