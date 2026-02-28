@@ -2,7 +2,7 @@ import { createContext, ReactNode, useContext } from 'react'
 import { AppThemeContextData } from './types'
 import { NORMAL_LIGHT_THEME } from './constants/normal-light-theme'
 
-export { useAppFonts } from './utils/fonts'
+export { useAppFonts } from './lib/fonts'
 export { AppTheme } from './types'
 
 export const AppThemeContext = createContext<AppThemeContextData | undefined>(

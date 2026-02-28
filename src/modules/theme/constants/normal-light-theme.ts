@@ -1,4 +1,4 @@
-import { SUISSE_INTL_BOLD, SUISSE_INTL_REGULAR } from '@/modules/theme/utils/fonts'
+import { SUISSE_INTL_BOLD, SUISSE_INTL_REGULAR } from '@/modules/theme/lib/fonts'
 
 export const NORMAL_LIGHT_THEME = {
     colors: {
