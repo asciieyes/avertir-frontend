@@ -10,6 +10,7 @@ import { AddressSearchResponseItem } from '@/lib/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { useAppTheme } from '@/modules/theme'
 import { Pressable, StyleSheet } from 'react-native'
+import { IconClose } from '@/components/ui/icons/Close'
 
 interface AddressItemProps {
     address: AddressSearchResponseItem
@@ -77,14 +78,17 @@ export function AddressItem({
                         (address.addressNumber ? `, ${address.addressNumber}` : '')}
                 </AppText>
 
-                <IconPlus
-                    style={[styles.actionIcon]}
-                    color={
-                        isSelected
-                            ? theme.colors.textPrimaryInverse
-                            : theme.colors.textPrimary
-                    }
-                />
+                {isSelected ? (
+                    <IconClose
+                        style={styles.actionIcon}
+                        color={theme.colors.textPrimaryInverse}
+                    />
+                ) : (
+                    <IconPlus
+                        style={[styles.actionIcon]}
+                        color={theme.colors.textPrimary}
+                    />
+                )}
             </Animated.View>
         </Pressable>
     )
