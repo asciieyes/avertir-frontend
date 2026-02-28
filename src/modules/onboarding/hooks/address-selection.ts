@@ -1,8 +1,10 @@
-import { AddressSearchResponseItem } from "@/lib/frontend-api-client/v1"
-import { useState } from "react"
+import { AddressSearchResponseItem } from '@/lib/frontend-api-client/v1'
+import { useState } from 'react'
 
 // TODO: extract core logic
-export function useAddressSelection(addresses: AddressSearchResponseItem[] | undefined) {
+export function useAddressSelection(
+    addresses: AddressSearchResponseItem[] | undefined,
+) {
     const [selectedAddresses, setSelectedAddresses] = useState<
         AddressSearchResponseItem[]
     >([])
@@ -24,5 +26,10 @@ export function useAddressSelection(addresses: AddressSearchResponseItem[] | und
             ),
     )
 
-    return { selectedAddresses, selectAddress, unselectedAddress, notSelectedFetchedAddresses }
+    return {
+        selectedAddresses,
+        selectAddress,
+        unselectedAddress,
+        notSelectedFetchedAddresses,
+    }
 }
