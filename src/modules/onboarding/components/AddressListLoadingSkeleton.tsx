@@ -17,7 +17,7 @@ export function AddressListLoadingSkeleton() {
                 toValue: 1,
                 useNativeDriver: true,
                 duration: 1000,
-            })
+            }),
         )
 
         animation.start()

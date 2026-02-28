@@ -4,7 +4,7 @@ export function IconPlus(props: SvgProps) {
     return (
         <Svg width={24} height={24} fill="none" {...props}>
             <Path
-                stroke="#000"
+                stroke="currentColor"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 strokeWidth={2}

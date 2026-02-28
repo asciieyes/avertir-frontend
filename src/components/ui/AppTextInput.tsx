@@ -11,7 +11,13 @@ interface AppTextInputProps {
     onBlur?: VoidFunction
 }
 
-export function AppTextInput({ value, placeholder, onChangeText, onFocus, onBlur }: AppTextInputProps) {
+export function AppTextInput({
+    value,
+    placeholder,
+    onChangeText,
+    onFocus,
+    onBlur,
+}: AppTextInputProps) {
     const styles = useStyles(stylesheet)
 
     const { theme } = useAppTheme()

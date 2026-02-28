@@ -1,4 +1,4 @@
-import { City } from '@/lib/frontend-api-client'
+import { City } from '@/lib/frontend-api-client/v1'
 
 export interface AppLocale {
     translation: {
@@ -11,6 +11,7 @@ export interface AppLocale {
             addressSetupPage: {
                 heading: string
                 searchInputPlaceholder: string
+                saveButton: string
             }
         }
 

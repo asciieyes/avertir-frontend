@@ -34,11 +34,13 @@ export function WelcomePage() {
     return (
         <>
             <View style={styles.mainTopContainer}>
-                <AppText variant='headingLevel1'>
+                <AppText variant="headingLevel1">
                     {translate('onboarding.welcomePage.welcomeHeading')}
                 </AppText>
 
-                <AppText>{translate('onboarding.welcomePage.selectCityText')}</AppText>
+                <AppText>
+                    {translate('onboarding.welcomePage.selectCityText')}
+                </AppText>
 
                 <View style={styles.formContainer}>
                     <AppRadioButtonGroup

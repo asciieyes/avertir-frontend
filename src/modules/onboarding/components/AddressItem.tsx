@@ -1,52 +1,74 @@
+import Animated, {
+    useSharedValue,
+    useAnimatedStyle,
+    interpolate,
+    withSpring,
+} from 'react-native-reanimated'
 import { AppText } from '@/components/ui/AppText'
 import { IconPlus } from '@/components/ui/icons/Plus'
-import { AddressSearchItem } from '@/lib/frontend-api-client/v1'
+import { AddressSearchResponseItem } from '@/lib/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/lib/styles'
-import { useRef } from 'react'
-import { Animated, Pressable, StyleSheet } from 'react-native'
+import { useAppTheme } from '@/modules/theme'
+import { Pressable, StyleSheet } from 'react-native'
 
 interface AddressItemProps {
-    address: AddressSearchItem
+    address: AddressSearchResponseItem
+    isSelected: boolean
+    onIsSelectedChange: (isSelected: boolean) => void
 }
 
-export function AddressItem({ address }: AddressItemProps) {
+export function AddressItem({
+    address,
+    isSelected,
+    onIsSelectedChange,
+}: AddressItemProps) {
+    const { theme } = useAppTheme()
     const styles = useStyles(stylesheet)
 
-    const scaleAnimation = useRef(new Animated.Value(1)).current
-
+    const pressAnimation = useSharedValue(1)
     function handlePressIn() {
-        Animated.timing(scaleAnimation, {
-            toValue: 1.1,
-            duration: 120,
-            useNativeDriver: true,
-        }).start()
+        pressAnimation.value = withSpring(1.1, { duration: 0.1 })
+    }
+    function handlePressOut() {
+        pressAnimation.value = withSpring(1, { duration: 0.1 })
     }
 
-    function handlePressOut() {
-        Animated.timing(scaleAnimation, {
-            toValue: 1,
-            duration: 120,
-            useNativeDriver: true,
-        }).start()
-    }
+    const pressAnimationScale = useAnimatedStyle(() => ({
+        transform: [{ scaleY: pressAnimation.value }],
+    }))
+
+    const pressAnimationOpacity = useAnimatedStyle(() => ({
+        opacity: interpolate(pressAnimation.value, [1, 1.1], [1, 0.8]),
+    }))
 
     return (
-        <Animated.View
-            style={{
-                transform: [{ scaleY: scaleAnimation }],
-                opacity: scaleAnimation.interpolate({
-                    inputRange: [1, 1.1],
-                    outputRange: [1, 0.5],
-                }),
-            }}
+        <Pressable
+            onPressIn={handlePressIn}
+            onPressOut={handlePressOut}
+            onPress={() => onIsSelectedChange(!isSelected)}
         >
-            <Pressable
-                style={styles.addressItem}
-                onPressIn={handlePressIn}
-                onPressOut={handlePressOut}
+            <Animated.View
+                style={[
+                    styles.addressItem,
+                    isSelected && {
+                        animationName: {
+                            '100%': {
+                                backgroundColor: theme.colors.backgroundContrast,
+                                borderColor: theme.colors.textPrimaryInverse,
+                            },
+                        },
+                        animationDuration: '200ms',
+                        animationFillMode: 'both',
+                    },
+                    pressAnimationOpacity,
+                    pressAnimationScale,
+                ]}
             >
                 <AppText
-                    style={styles.addressTitle}
+                    style={[
+                        styles.addressTitle,
+                        isSelected && styles.addressTitleSelected,
+                    ]}
                     numberOfLines={1}
                     ellipsizeMode="tail"
                 >
@@ -55,9 +77,16 @@ export function AddressItem({ address }: AddressItemProps) {
                         (address.addressNumber ? `, ${address.addressNumber}` : '')}
                 </AppText>
 
-                <IconPlus style={styles.addIcon} />
-            </Pressable>
-        </Animated.View>
+                <IconPlus
+                    style={[styles.actionIcon]}
+                    color={
+                        isSelected
+                            ? theme.colors.textPrimaryInverse
+                            : theme.colors.textPrimary
+                    }
+                />
+            </Animated.View>
+        </Pressable>
     )
 }
 
@@ -78,12 +107,21 @@ const stylesheet = ({ theme }: StylesParameters) =>
             gap: 6,
         },
 
+        addressItemSelected: {
+            backgroundColor: theme.colors.backgroundContrast,
+            borderColor: theme.colors.textPrimaryInverse,
+        },
+
         addressTitle: {
-            fontFamily: theme.fonts.primaryBold,
+            fontFamily: theme.fonts.primaryRegular,
             flex: 1,
         },
 
-        addIcon: {
+        addressTitleSelected: {
+            color: theme.colors.textPrimaryInverse,
+        },
+
+        actionIcon: {
             width: 16,
         },
     })

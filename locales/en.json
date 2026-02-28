@@ -3,12 +3,13 @@
         "onboarding": {
             "welcomePage": {
                 "welcomeHeading": "Welcome",
-                "selectCityText": "Select the city you want to monitor",
+                "selectCityText": "Select the city you want to monitor"
             },
             "addressSetupPage": {
                 "heading": "Add an address",
-                "searchInputPlaceholder": "Street name, number"
-            },
+                "searchInputPlaceholder": "Street name, number",
+                "saveButton": "Save"
+            }
         },
         "cities": {
             "Belgrade": "Belgrade",

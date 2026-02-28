@@ -79,7 +79,11 @@ export function AppRadioButton({ children, value }: AppRadioButtonProps) {
     }
 
     return (
-        <Pressable style={styles.radioButtonContainer} onPress={handlePress} hitSlop={6}>
+        <Pressable
+            style={styles.radioButtonContainer}
+            onPress={handlePress}
+            hitSlop={6}
+        >
             <View
                 style={{
                     ...styles.radioButton,

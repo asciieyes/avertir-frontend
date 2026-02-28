@@ -1,7 +1,11 @@
 import { AppText } from '@/components/ui/AppText'
 import { AppTextInput } from '@/components/ui/AppTextInput'
 import { useDebouncedValue } from '@/lib/debounce'
-import { City, frontendApiV1Client } from '@/lib/frontend-api-client/v1'
+import {
+    AddressSearchResponseItem,
+    City,
+    frontendApiV1Client,
+} from '@/lib/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { StaticScreenProps } from '@react-navigation/native'
 import { useState } from 'react'
@@ -9,6 +13,8 @@ import { useTranslation } from 'react-i18next'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
 import { AddressItem } from '../components/AddressItem'
 import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
+import { AppButton } from '@/components/ui/AppButton'
+import { useAddressSelection } from '../hooks/address-selection'
 
 export type AddressSetupPageParams = {
     city: City
@@ -22,7 +28,7 @@ export function AddressSetupPage({
     const [translate] = useTranslation()
 
     const [addressSearchQuery, setAddressSearchQuery] = useState('')
-    const debouncedAddressSearchQuery = useDebouncedValue(addressSearchQuery, 300)
+    const debouncedAddressSearchQuery = useDebouncedValue(addressSearchQuery, 600)
 
     const addressesQuery = frontendApiV1Client.useQuery(
         'get',
@@ -38,38 +44,81 @@ export function AddressSetupPage({
         { enabled: debouncedAddressSearchQuery.length > 2, retry: 2 },
     )
 
-    return (
-        <View style={styles.mainTopContainer}>
-            <AppText variant="headingLevel1">
-                {translate('onboarding.addressSetupPage.heading')}
-            </AppText>
+    const {
+        selectedAddresses,
+        notSelectedFetchedAddresses,
+        selectAddress,
+        unselectedAddress,
+    } = useAddressSelection(addressesQuery.data?.addressSuggestions)
 
-            <View style={styles.formContainer}>
-                <AppTextInput
-                    placeholder={translate(
-                        'onboarding.addressSetupPage.searchInputPlaceholder',
+    return (
+        <>
+            <View style={styles.mainTopContainer}>
+                <AppText variant="headingLevel1">
+                    {translate('onboarding.addressSetupPage.heading')}
+                </AppText>
+
+                <View style={styles.formContainer}>
+                    <AppTextInput
+                        placeholder={translate(
+                            'onboarding.addressSetupPage.searchInputPlaceholder',
+                        )}
+                        value={addressSearchQuery}
+                        onChangeText={setAddressSearchQuery}
+                    />
+                </View>
+
+                <ScrollView
+                    style={styles.resultScrollView}
+                    contentContainerStyle={styles.resultScrollViewContent}
+                >
+                    {selectedAddresses.length > 0 && (
+                        <View
+                            style={[styles.addressList, styles.selectedAddressList]}
+                        >
+                            {selectedAddresses.map(address => (
+                                <AddressItem
+                                    key={address.id}
+                                    address={address}
+                                    isSelected={true}
+                                    onIsSelectedChange={() =>
+                                        unselectedAddress(address)
+                                    }
+                                />
+                            ))}
+                        </View>
                     )}
-                    value={addressSearchQuery}
-                    onChangeText={setAddressSearchQuery}
-                />
+
+                    {addressesQuery.status === 'pending' &&
+                        addressesQuery.fetchStatus === 'fetching' && (
+                            <AddressListLoadingSkeleton />
+                        )}
+
+                    {addressesQuery.status === 'error' && (
+                        <Text>Error: {`${addressesQuery.error}`}</Text>
+                    )}
+
+                    {addressesQuery.status === 'success' && (
+                        <View style={styles.addressList}>
+                            {notSelectedFetchedAddresses?.map(address => (
+                                <AddressItem
+                                    key={address.id}
+                                    address={address}
+                                    isSelected={false}
+                                    onIsSelectedChange={() => selectAddress(address)}
+                                />
+                            ))}
+                        </View>
+                    )}
+                </ScrollView>
             </View>
 
-            {addressesQuery.status === 'pending' && addressesQuery.fetchStatus === 'fetching' && <AddressListLoadingSkeleton />}
-
-            {addressesQuery.status === 'error' && (
-                    <Text>Error: {`${addressesQuery.error}`}</Text>
-                )}
-
-            {addressesQuery.status === 'success' && (
-                <ScrollView style={styles.addressScrollView}>
-                    <View style={styles.addressList}>
-                        {addressesQuery.data.addressSuggestions.map(address => (
-                            <AddressItem key={address.id} address={address} />
-                        ))}
-                    </View>
-                </ScrollView>
-            )}
-        </View>
+            <View style={styles.nextButtonContainer}>
+                <AppButton disabled={selectedAddresses.length === 0}>
+                    {translate('onboarding.addressSetupPage.saveButton')}
+                </AppButton>
+            </View>
+        </>
     )
 }
 
@@ -83,23 +132,26 @@ const stylesheet = ({ theme }: StylesParameters) =>
             gap: 10,
         },
 
-        heading: {
-            fontSize: 34,
-            lineHeight: 34,
-            fontFamily: theme.fonts.primaryBold,
-        },
-
         formContainer: {
-            marginBlock: 16,
+            marginTop: 16,
+            marginBottom: 12,
         },
 
-        addressScrollView: {
+        resultScrollView: {
             flex: 1,
+        },
+
+        resultScrollViewContent: {
+            paddingBlock: 2,
         },
 
         addressList: {
             gap: 12,
-            paddingBlock: 2,
+            paddingInline: 1,
+        },
+
+        selectedAddressList: {
+            marginBottom: 12,
         },
 
         nextButtonContainer: {
