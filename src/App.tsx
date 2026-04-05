@@ -23,12 +23,10 @@ export default function App() {
     }
 
     return (
-        <>
-            <AppThemeContextProvider>
-                <QueryClientProvider client={queryClient}>
-                    <Navigation />
-                </QueryClientProvider>
-            </AppThemeContextProvider>
-        </>
+        <AppThemeContextProvider>
+            <QueryClientProvider client={queryClient}>
+                <Navigation />
+            </QueryClientProvider>
+        </AppThemeContextProvider>
     )
 }

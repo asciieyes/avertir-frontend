@@ -4,27 +4,30 @@ import { Image, StyleSheet, View } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient'
 import { ReactNode } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { OnboardingNotCompletedGuard } from '@/lib/guards'
 
 export function OnboardingMainLayout({ children }: { children: ReactNode }) {
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
 
     return (
-        <View style={styles.layoutContainer}>
-            <Image
-                style={styles.bannerImage}
-                source={require('@assets/images/sky.jpg')}
-            />
+        <OnboardingNotCompletedGuard>
+            <View style={styles.layoutContainer}>
+                <Image
+                    style={styles.bannerImage}
+                    source={require('@assets/images/sky.jpg')}
+                />
 
-            <LinearGradient
-                style={styles.imageFadeOverlay}
-                colors={['transparent', theme.colors.background]}
-            />
+                <LinearGradient
+                    style={styles.imageFadeOverlay}
+                    colors={['transparent', theme.colors.background]}
+                />
 
-            <SafeAreaView style={styles.safeAreaView}>
-                <View style={styles.mainContentWrapper}>{children}</View>
-            </SafeAreaView>
-        </View>
+                <SafeAreaView style={styles.safeAreaView}>
+                    <View style={styles.mainContentWrapper}>{children}</View>
+                </SafeAreaView>
+            </View>
+        </OnboardingNotCompletedGuard>
     )
 }
 

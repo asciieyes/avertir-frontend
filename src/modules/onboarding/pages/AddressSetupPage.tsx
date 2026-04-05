@@ -16,6 +16,7 @@ import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkel
 import { AppButton } from '@/components/ui/AppButton'
 import { useAddressSelection } from '../hooks/address-selection'
 import { appStorage } from '@/lib/storage'
+import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/lib/navigation/constants'
 
 export type AddressSetupPageParams = {
     city: City
@@ -27,6 +28,8 @@ export function AddressSetupPage({
     const styles = useStyles(stylesheet)
 
     const [translate] = useTranslation()
+
+    const { navigate } = useNavigation()
 
     const [addressSearchQuery, setAddressSearchQuery] = useState('')
     const debouncedAddressSearchQuery = useDebouncedValue(addressSearchQuery, 600)
@@ -55,7 +58,9 @@ export function AddressSetupPage({
     async function handleSave() {
         appStorage.setItem('isOnboardingCompleted', true)
         appStorage.setItem('subscribedAddresses', selectedAddresses)
-        // TODO: navigate to the home page
+        navigate(NAVIGATOR_NAMES.HOME, {
+            screen: PAGE_NAMES.HOME,
+        })
     }
 
     return (
