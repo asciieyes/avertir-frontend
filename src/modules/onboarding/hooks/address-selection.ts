@@ -1,7 +1,6 @@
 import { AddressSearchResponseItem } from '@/lib/frontend-api-client/v1'
 import { useState } from 'react'
 
-// TODO: extract core logic
 export function useAddressSelection(
     addresses: AddressSearchResponseItem[] | undefined,
 ) {

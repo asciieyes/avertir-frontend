@@ -7,7 +7,7 @@ import {
     frontendApiV1Client,
 } from '@/lib/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/lib/styles'
-import { StaticScreenProps } from '@react-navigation/native'
+import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ScrollView, StyleSheet, Text, View } from 'react-native'
@@ -15,6 +15,7 @@ import { AddressItem } from '../components/AddressItem'
 import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 import { AppButton } from '@/components/ui/AppButton'
 import { useAddressSelection } from '../hooks/address-selection'
+import { appStorage } from '@/lib/storage'
 
 export type AddressSetupPageParams = {
     city: City
@@ -50,6 +51,12 @@ export function AddressSetupPage({
         selectAddress,
         unselectedAddress,
     } = useAddressSelection(addressesQuery.data?.addressSuggestions)
+
+    async function handleSave() {
+        appStorage.setItem('isOnboardingCompleted', true)
+        appStorage.setItem('subscribedAddresses', selectedAddresses)
+        // TODO: navigate to the home page
+    }
 
     return (
         <>
@@ -114,7 +121,10 @@ export function AddressSetupPage({
             </View>
 
             <View style={styles.nextButtonContainer}>
-                <AppButton disabled={selectedAddresses.length === 0}>
+                <AppButton
+                    disabled={selectedAddresses.length === 0}
+                    onPress={handleSave}
+                >
                     {translate('onboarding.addressSetupPage.saveButton')}
                 </AppButton>
             </View>
