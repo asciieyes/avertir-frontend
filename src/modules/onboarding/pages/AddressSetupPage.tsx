@@ -17,6 +17,12 @@ import { AppButton } from '@/components/ui/AppButton'
 import { useAddressSelection } from '../hooks/address-selection'
 import { appStorage } from '@/lib/storage'
 import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/lib/navigation/constants'
+import {
+    initializeNotifications,
+    requestNotificationPermission,
+} from '@/modules/notifications'
+import { useAddressesQuery } from '../api/addresses'
+import { useRegistrationMutation } from '../api/registration'
 
 export type AddressSetupPageParams = {
     city: City
@@ -29,24 +35,18 @@ export function AddressSetupPage({
 
     const [translate] = useTranslation()
 
-    const { navigate } = useNavigation()
+    const { reset } = useNavigation()
 
     const [addressSearchQuery, setAddressSearchQuery] = useState('')
     const debouncedAddressSearchQuery = useDebouncedValue(addressSearchQuery, 600)
 
-    const addressesQuery = frontendApiV1Client.useQuery(
-        'get',
-        '/api/v1/onboarding/addresses/',
-        {
-            params: {
-                query: {
-                    search_query: debouncedAddressSearchQuery,
-                    city: route.params.city,
-                },
-            },
-        },
-        { enabled: debouncedAddressSearchQuery.length > 2, retry: 2 },
+    const addressesQuery = useAddressesQuery(
+        debouncedAddressSearchQuery,
+        route.params.city,
     )
+    const registrationMutation = useRegistrationMutation()
+
+    const [isLoading, setIsLoading] = useState(false)
 
     const {
         selectedAddresses,
@@ -56,11 +56,37 @@ export function AddressSetupPage({
     } = useAddressSelection(addressesQuery.data?.addressSuggestions)
 
     async function handleSave() {
-        appStorage.setItem('isOnboardingCompleted', true)
-        appStorage.setItem('subscribedAddresses', selectedAddresses)
-        navigate(NAVIGATOR_NAMES.HOME, {
-            screen: PAGE_NAMES.HOME,
-        })
+        setIsLoading(true)
+
+        try {
+            const hasNotificationPermission = await requestNotificationPermission()
+            if (hasNotificationPermission) {
+                console.log('Notifications enabled')
+            } else {
+                console.warn('Notifications access denied')
+            }
+
+            const notificationToken = await initializeNotifications()
+
+            await registrationMutation.mutateAsync({
+                body: { notificationToken, subscribedAddresses: selectedAddresses },
+            })
+
+            if (!!registrationMutation.data?.id) {
+                await appStorage.setItem('isOnboardingCompleted', true)
+                await appStorage.setItem('subscribedAddresses', selectedAddresses)
+
+                await appStorage.setMultipleItems({
+                    isOnboardingCompleted: true,
+                    notificationToken,
+                    subscribedAddresses: selectedAddresses,
+                })
+
+                reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
+            }
+        } finally {
+            setIsLoading(false)
+        }
     }
 
     return (
@@ -105,10 +131,6 @@ export function AddressSetupPage({
                         addressesQuery.fetchStatus === 'fetching' && (
                             <AddressListLoadingSkeleton />
                         )}
-
-                    {addressesQuery.status === 'error' && (
-                        <Text>Error: {`${addressesQuery.error}`}</Text>
-                    )}
 
                     {addressesQuery.status === 'success' && (
                         <View style={styles.addressList}>

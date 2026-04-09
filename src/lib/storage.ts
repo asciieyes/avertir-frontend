@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 export interface AppStorage {
     subscribedAddresses: AddressSearchResponseItem[]
     isOnboardingCompleted: boolean
+    notificationToken: string
 }
 
 export const appStorage = {
@@ -20,6 +21,17 @@ export const appStorage = {
         value: AppStorage[TKey] | null,
     ) {
         await AsyncStorage.setItem(key, JSON.stringify(value))
+    },
+
+    async setMultipleItems(items: Partial<AppStorage>) {
+        const keys = Object.keys(items)
+        if (keys.length === 0) {
+            return
+        }
+
+        await AsyncStorage.multiSet(
+            keys.map(key => [key, JSON.stringify(items[key as keyof AppStorage])]),
+        )
     },
 }
 
