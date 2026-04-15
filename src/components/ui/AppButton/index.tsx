@@ -39,7 +39,7 @@ export function AppButton({
     const loadingBackgroundColor = theme.colors.tint
 
     const loadingAnimationStyles = useAnimatedStyle(() => ({
-        marginInline: interpolate(loadingAnimation.value, [0, 1], [0, 24]),
+        marginInline: interpolate(loadingAnimation.value, [0, 1], [0, 34]),
         backgroundColor: interpolateColor(
             loadingAnimation.value,
             [0, 1],
@@ -126,8 +126,8 @@ const stylesheet = ({ theme }: StylesParameters) =>
             flexDirection: 'row',
             justifyContent: 'center',
             alignItems: 'center',
-            borderRadius: 10,
-            height: 47,
+            borderRadius: 16,
+            height: 42,
             gap: 8,
         },
 
