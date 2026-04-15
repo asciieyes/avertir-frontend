@@ -5,8 +5,6 @@ import { AppThemeContextProvider } from '../src/modules/theme'
 const preview: Preview = {
     parameters: {},
     decorators: [
-        // Here we're adding a container with 16px padding.
-        // add this 👇
         Story => (
             <AppThemeContextProvider>
                 <View
