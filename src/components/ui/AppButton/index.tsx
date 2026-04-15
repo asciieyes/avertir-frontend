@@ -1,7 +1,7 @@
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { ReactNode } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
-import { AppText } from './AppText'
+import { AppText } from '../AppText'
 
 interface AppButtonProps {
     children: ReactNode
@@ -47,6 +47,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             justifyContent: 'center',
             borderRadius: 10,
             gap: 8,
+            alignSelf: 'flex-start'
         },
 
         buttonPressed: {
