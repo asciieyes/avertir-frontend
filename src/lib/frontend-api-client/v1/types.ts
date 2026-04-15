@@ -4,171 +4,171 @@
  */
 
 export interface paths {
-    "/frontend-api/v1/onboarding/addresses/": {
+    '/frontend-api/v1/onboarding/addresses/': {
         parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
+            query?: never
+            header?: never
+            path?: never
+            cookie?: never
+        }
         /** Handle Search Addresses */
-        get: operations["handle_search_addresses_frontend_api_v1_onboarding_addresses__get"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/frontend-api/v1/onboarding/registration/": {
+        get: operations['handle_search_addresses_frontend_api_v1_onboarding_addresses__get']
+        put?: never
+        post?: never
+        delete?: never
+        options?: never
+        head?: never
+        patch?: never
+        trace?: never
+    }
+    '/frontend-api/v1/onboarding/registration/': {
         parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
+            query?: never
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        get?: never
+        put?: never
         /** Handle Registration */
-        post: operations["handle_registration_frontend_api_v1_onboarding_registration__post"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
+        post: operations['handle_registration_frontend_api_v1_onboarding_registration__post']
+        delete?: never
+        options?: never
+        head?: never
+        patch?: never
+        trace?: never
+    }
 }
-export type webhooks = Record<string, never>;
+export type webhooks = Record<string, never>
 export interface components {
     schemas: {
         /** AddressSearchResponse */
         AddressSearchResponse: {
             /** Addresssuggestions */
-            addressSuggestions: components["schemas"]["FrontendApiAddress"][];
-        };
+            addressSuggestions: components['schemas']['FrontendApiAddress'][]
+        }
         /**
          * City
          * @enum {string}
          */
-        City: "Belgrade" | "Amsterdam";
+        City: 'Belgrade' | 'Amsterdam'
         /** FrontendApiAddress */
         FrontendApiAddress: {
             /** Id */
-            id: string;
+            id: string
             /** City */
-            city: string;
+            city: string
             /** Country */
-            country: string;
+            country: string
             /** Street */
-            street: string;
+            street: string
             /** Addressnumber */
-            addressNumber?: string | null;
+            addressNumber?: string | null
             /** Postcode */
-            postcode?: string | null;
-        };
+            postcode?: string | null
+        }
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
-            detail?: components["schemas"]["ValidationError"][];
-        };
+            detail?: components['schemas']['ValidationError'][]
+        }
         /** RegistrationRequestBody */
         RegistrationRequestBody: {
             /** Notificationtoken */
-            notificationToken: string;
+            notificationToken: string
             /** Subscribedaddresses */
-            subscribedAddresses: components["schemas"]["FrontendApiAddress"][];
-        };
+            subscribedAddresses: components['schemas']['FrontendApiAddress'][]
+        }
         /** RegistrationResponse */
         RegistrationResponse: {
             /** Id */
-            id: number;
-        };
+            id: number
+        }
         /** ValidationError */
         ValidationError: {
             /** Location */
-            loc: (string | number)[];
+            loc: (string | number)[]
             /** Message */
-            msg: string;
+            msg: string
             /** Error Type */
-            type: string;
+            type: string
             /** Input */
-            input?: unknown;
+            input?: unknown
             /** Context */
-            ctx?: Record<string, never>;
-        };
-    };
-    responses: never;
-    parameters: never;
-    requestBodies: never;
-    headers: never;
-    pathItems: never;
+            ctx?: Record<string, never>
+        }
+    }
+    responses: never
+    parameters: never
+    requestBodies: never
+    headers: never
+    pathItems: never
 }
-export type $defs = Record<string, never>;
+export type $defs = Record<string, never>
 export interface operations {
     handle_search_addresses_frontend_api_v1_onboarding_addresses__get: {
         parameters: {
             query: {
-                search_query: string;
-                city: components["schemas"]["City"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
+                search_query: string
+                city: components['schemas']['City']
+            }
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        requestBody?: never
         responses: {
             /** @description Successful Response */
             200: {
                 headers: {
-                    [name: string]: unknown;
-                };
+                    [name: string]: unknown
+                }
                 content: {
-                    "application/json": components["schemas"]["AddressSearchResponse"];
-                };
-            };
+                    'application/json': components['schemas']['AddressSearchResponse']
+                }
+            }
             /** @description Validation Error */
             422: {
                 headers: {
-                    [name: string]: unknown;
-                };
+                    [name: string]: unknown
+                }
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
+                    'application/json': components['schemas']['HTTPValidationError']
+                }
+            }
+        }
+    }
     handle_registration_frontend_api_v1_onboarding_registration__post: {
         parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
+            query?: never
+            header?: never
+            path?: never
+            cookie?: never
+        }
         requestBody: {
             content: {
-                "application/json": components["schemas"]["RegistrationRequestBody"];
-            };
-        };
+                'application/json': components['schemas']['RegistrationRequestBody']
+            }
+        }
         responses: {
             /** @description Successful Response */
             200: {
                 headers: {
-                    [name: string]: unknown;
-                };
+                    [name: string]: unknown
+                }
                 content: {
-                    "application/json": components["schemas"]["RegistrationResponse"];
-                };
-            };
+                    'application/json': components['schemas']['RegistrationResponse']
+                }
+            }
             /** @description Validation Error */
             422: {
                 headers: {
-                    [name: string]: unknown;
-                };
+                    [name: string]: unknown
+                }
                 content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-        };
-    };
+                    'application/json': components['schemas']['HTTPValidationError']
+                }
+            }
+        }
+    }
 }

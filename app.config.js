@@ -1,6 +1,6 @@
-export default({ config }) => ({
-  ...config,
-  extra: {
-    isStorybookEnabled: process.env.STORYBOOK_ENABLED,
-  },
-});
+export default ({ config }) => ({
+    ...config,
+    extra: {
+        isStorybookEnabled: process.env.STORYBOOK_ENABLED,
+    },
+})

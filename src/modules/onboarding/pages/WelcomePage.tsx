@@ -1,6 +1,6 @@
 import { AppRadioButton, AppRadioButtonGroup } from '@/components/ui/AppRadioButton'
 import { AppText } from '@/components/ui/AppText'
-import { StylesParameters, useStyles } from '@/lib/styles'
+import { useStyles } from '@/lib/styles'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
@@ -65,7 +65,7 @@ export function WelcomePage() {
     )
 }
 
-const stylesheet = ({ theme }: StylesParameters) =>
+const stylesheet = () =>
     StyleSheet.create({
         mainTopContainer: {
             flex: 1,

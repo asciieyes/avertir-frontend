@@ -47,7 +47,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             justifyContent: 'center',
             borderRadius: 10,
             gap: 8,
-            alignSelf: 'flex-start'
+            alignSelf: 'flex-start',
         },
 
         buttonPressed: {

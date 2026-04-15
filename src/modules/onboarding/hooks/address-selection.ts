@@ -1,16 +1,16 @@
-import { AddressSearchResponseItem } from '@/lib/frontend-api-client/v1'
+import { FrontendApiAddress } from '@/lib/frontend-api-client/v1'
 import { useState } from 'react'
 
 export function useAddressSelection(
-    addresses: AddressSearchResponseItem[] | undefined,
+    addresses: FrontendApiAddress[] | undefined,
 ) {
     const [selectedAddresses, setSelectedAddresses] = useState<
-        AddressSearchResponseItem[]
+        FrontendApiAddress[]
     >([])
-    function selectAddress(addressToSelect: AddressSearchResponseItem) {
+    function selectAddress(addressToSelect: FrontendApiAddress) {
         setSelectedAddresses([...selectedAddresses, addressToSelect])
     }
-    function unselectedAddress(addressToUnselected: AddressSearchResponseItem) {
+    function unselectedAddress(addressToUnselected: FrontendApiAddress) {
         setSelectedAddresses(
             selectedAddresses.filter(
                 address => addressToUnselected.id !== address.id,

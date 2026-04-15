@@ -2,21 +2,19 @@ import { AppText } from '@/components/ui/AppText'
 import { AppTextInput } from '@/components/ui/AppTextInput'
 import { useDebouncedValue } from '@/lib/debounce'
 import {
-    AddressSearchResponseItem,
     City,
-    frontendApiV1Client,
 } from '@/lib/frontend-api-client/v1'
-import { StylesParameters, useStyles } from '@/lib/styles'
+import { useStyles } from '@/lib/styles'
 import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ScrollView, StyleSheet, Text, View } from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { AddressItem } from '../components/AddressItem'
 import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 import { AppButton } from '@/components/ui/AppButton'
 import { useAddressSelection } from '../hooks/address-selection'
 import { appStorage } from '@/lib/storage'
-import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/lib/navigation/constants'
+import { NAVIGATOR_NAMES } from '@/lib/navigation/constants'
 import {
     initializeNotifications,
     requestNotificationPermission,
@@ -46,7 +44,7 @@ export function AddressSetupPage({
     )
     const registrationMutation = useRegistrationMutation()
 
-    const [isLoading, setIsLoading] = useState(false)
+    const [isRegistrationPending, setIsRegistrationPending] = useState(false)
 
     const {
         selectedAddresses,
@@ -56,7 +54,7 @@ export function AddressSetupPage({
     } = useAddressSelection(addressesQuery.data?.addressSuggestions)
 
     async function handleSave() {
-        setIsLoading(true)
+        setIsRegistrationPending(true)
 
         try {
             const hasNotificationPermission = await requestNotificationPermission()
@@ -72,7 +70,7 @@ export function AddressSetupPage({
                 body: { notificationToken, subscribedAddresses: selectedAddresses },
             })
 
-            if (!!registrationMutation.data?.id) {
+            if (registrationMutation.data?.id) {
                 await appStorage.setItem('isOnboardingCompleted', true)
                 await appStorage.setItem('subscribedAddresses', selectedAddresses)
 
@@ -85,7 +83,7 @@ export function AddressSetupPage({
                 reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
             }
         } finally {
-            setIsLoading(false)
+            setIsRegistrationPending(false)
         }
     }
 
@@ -152,14 +150,14 @@ export function AddressSetupPage({
                     disabled={selectedAddresses.length === 0}
                     onPress={handleSave}
                 >
-                    {translate('onboarding.addressSetupPage.saveButton')}
+                    {isRegistrationPending ? translate('onboarding.addressSetupPage.saveButton') : "TODO"}
                 </AppButton>
             </View>
         </>
     )
 }
 
-const stylesheet = ({ theme }: StylesParameters) =>
+const stylesheet = () =>
     StyleSheet.create({
         mainTopContainer: {
             flex: 1,

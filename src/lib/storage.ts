@@ -1,9 +1,9 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { AddressSearchResponseItem } from '@/lib/frontend-api-client/v1'
+import { FrontendApiAddress } from '@/lib/frontend-api-client/v1'
 import { useEffect, useState } from 'react'
 
 export interface AppStorage {
-    subscribedAddresses: AddressSearchResponseItem[]
+    subscribedAddresses: FrontendApiAddress[]
     isOnboardingCompleted: boolean
     notificationToken: string
 }

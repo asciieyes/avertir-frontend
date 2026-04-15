@@ -1,7 +1,7 @@
-import { ReactNode, useEffect } from "react";
-import { useAppStorageItem } from "@/lib/storage";
-import { useNavigation } from "@react-navigation/native";
-import { NAVIGATOR_NAMES } from "./navigation/constants";
+import { ReactNode, useEffect } from 'react'
+import { useAppStorageItem } from '@/lib/storage'
+import { useNavigation } from '@react-navigation/native'
+import { NAVIGATOR_NAMES } from './navigation/constants'
 
 export function OnboardingNotCompletedGuard({ children }: { children: ReactNode }) {
     const { reset } = useNavigation()
@@ -14,7 +14,10 @@ export function OnboardingNotCompletedGuard({ children }: { children: ReactNode 
         }
     }, [isOnboardingCompletedStorage])
 
-    if (isOnboardingCompletedStorage.value === undefined || isOnboardingCompletedStorage.value === true) {
+    if (
+        isOnboardingCompletedStorage.value === undefined ||
+        isOnboardingCompletedStorage.value === true
+    ) {
         return <></>
     }
 

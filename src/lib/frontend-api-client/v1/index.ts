@@ -9,6 +9,6 @@ export const frontendApiV1Client = createClient(fetchClient)
 
 export type City = components['schemas']['City']
 
-export type AddressSearchResponseItem =
-    components['schemas']['AddressSearchResponseItem']
+export type FrontendApiAddress =
+    components['schemas']['FrontendApiAddress']
 export type AddressSearchResponse = components['schemas']['AddressSearchResponse']

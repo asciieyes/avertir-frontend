@@ -1,23 +1,23 @@
-import type { Meta, StoryObj } from '@storybook/react-native';
-import { AppButton } from './index';
-import { AppThemeContextProvider } from '@/modules/theme';
+import type { Meta, StoryObj } from '@storybook/react-native'
+import { AppButton } from './index'
+import { AppThemeContextProvider } from '@/modules/theme'
 
 const meta: Meta<typeof AppButton> = {
-  component: AppButton,
-};
+    component: AppButton,
+}
 
-export default meta;
+export default meta
 
-type Story = StoryObj<typeof AppButton>;
+type Story = StoryObj<typeof AppButton>
 
 export const Default: Story = {
     args: {
         children: 'Button',
         disabled: false,
     },
-    render: (args) => (
+    render: args => (
         <AppThemeContextProvider>
             <AppButton {...args}></AppButton>
         </AppThemeContextProvider>
-    )
-};
+    ),
+}

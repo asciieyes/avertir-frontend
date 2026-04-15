@@ -6,14 +6,14 @@ import Animated, {
 } from 'react-native-reanimated'
 import { AppText } from '@/components/ui/AppText'
 import { IconPlus } from '@/components/ui/icons/Plus'
-import { AddressSearchResponseItem } from '@/lib/frontend-api-client/v1'
+import { FrontendApiAddress } from '@/lib/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { useAppTheme } from '@/modules/theme'
 import { Pressable, StyleSheet } from 'react-native'
 import { IconClose } from '@/components/ui/icons/Close'
 
 interface AddressItemProps {
-    address: AddressSearchResponseItem
+    address: FrontendApiAddress
     isSelected: boolean
     onIsSelectedChange: (isSelected: boolean) => void
 }

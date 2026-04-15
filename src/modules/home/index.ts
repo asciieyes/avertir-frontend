@@ -1,7 +1,7 @@
-import { createBlankStackNavigator } from "react-native-screen-transitions/blank-stack";
+import { createBlankStackNavigator } from 'react-native-screen-transitions/blank-stack'
 import Transition from 'react-native-screen-transitions'
-import { PAGE_NAMES } from "@/lib/navigation";
-import { HomePage } from "./pages/HomePage";
+import { PAGE_NAMES } from '@/lib/navigation'
+import { HomePage } from './pages/HomePage'
 
 export const homeNavigator = createBlankStackNavigator({
     screens: {

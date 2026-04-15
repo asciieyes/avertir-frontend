@@ -16,7 +16,9 @@ export const Navigation = createStaticNavigation(RootStack)
 type RootStackParamList = StaticParamList<typeof RootStack>
 
 declare global {
+    /* eslint-disable @typescript-eslint/no-namespace */
     namespace ReactNavigation {
+        /* eslint-disable @typescript-eslint/no-empty-object-type */
         interface RootParamList extends RootStackParamList {}
     }
 }
