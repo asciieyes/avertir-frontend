@@ -5,12 +5,11 @@ import Animated, {
     withSpring,
 } from 'react-native-reanimated'
 import { AppText } from '@/components/ui/AppText'
-import { IconPlus } from '@/components/ui/icons/Plus'
 import { FrontendApiAddress } from '@/lib/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { useAppTheme } from '@/modules/theme'
 import { Pressable, StyleSheet } from 'react-native'
-import { IconClose } from '@/components/ui/icons/Close'
+import { PlusIcon, XIcon } from 'lucide-react-native'
 
 interface AddressItemProps {
     address: FrontendApiAddress
@@ -79,12 +78,12 @@ export function AddressItem({
                 </AppText>
 
                 {isSelected ? (
-                    <IconClose
+                    <XIcon
                         style={styles.actionIcon}
                         color={theme.colors.textPrimaryInverse}
                     />
                 ) : (
-                    <IconPlus
+                    <PlusIcon
                         style={[styles.actionIcon]}
                         color={theme.colors.textPrimary}
                     />

@@ -147,7 +147,7 @@ export function AddressSetupPage({
 
             <View style={styles.nextButtonContainer}>
                 <AppButton
-                    disabled={selectedAddresses.length === 0}
+                    isDisabled={selectedAddresses.length === 0}
                     onPress={handleSave}
                 >
                     {isRegistrationPending ? translate('onboarding.addressSetupPage.saveButton') : "TODO"}

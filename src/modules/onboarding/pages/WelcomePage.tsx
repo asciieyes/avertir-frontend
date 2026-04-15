@@ -57,7 +57,7 @@ export function WelcomePage() {
             </View>
 
             <View style={styles.nextButtonContainer}>
-                <AppButton disabled={!city} onPress={handleNextStep}>
+                <AppButton isDisabled={!city} onPress={handleNextStep}>
                     Next
                 </AppButton>
             </View>
