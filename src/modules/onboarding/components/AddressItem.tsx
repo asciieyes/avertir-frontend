@@ -9,7 +9,8 @@ import { FrontendApiAddress } from '@/lib/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { useAppTheme } from '@/modules/theme'
 import { Pressable, StyleSheet } from 'react-native'
-import { PlusIcon, XIcon } from 'lucide-react-native'
+import { IconClose } from '@/components/ui/icons/Close'
+import { IconPlus } from '@/components/ui/icons/Plus'
 
 interface AddressItemProps {
     address: FrontendApiAddress
@@ -78,12 +79,12 @@ export function AddressItem({
                 </AppText>
 
                 {isSelected ? (
-                    <XIcon
+                    <IconClose
                         style={styles.actionIcon}
                         color={theme.colors.textPrimaryInverse}
                     />
                 ) : (
-                    <PlusIcon
+                    <IconPlus
                         style={[styles.actionIcon]}
                         color={theme.colors.textPrimary}
                     />
@@ -126,5 +127,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         actionIcon: {
             width: 16,
+            height: 16,
         },
     })

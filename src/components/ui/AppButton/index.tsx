@@ -1,4 +1,3 @@
-import { Loader2Icon } from 'lucide-react-native'
 import { ReactNode, useEffect } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
 import { AppText } from '../AppText'
@@ -14,6 +13,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { StylesParameters, useStyles } from '@/lib/styles'
 import { useAppTheme } from '@/modules/theme'
+import { IconLoader } from '@/components/ui/icons/Loader'
 
 interface AppButtonProps {
     children: ReactNode
@@ -36,7 +36,7 @@ export function AppButton({
     const currentBackgroundColor = isDisabled
         ? styles.buttonDisabled.backgroundColor
         : styles.button.backgroundColor
-    const loadingBackgroundColor = theme.colors.brandPrimary + '30'
+    const loadingBackgroundColor = theme.colors.tint
 
     const loadingAnimationStyles = useAnimatedStyle(() => ({
         marginInline: interpolate(loadingAnimation.value, [0, 1], [0, 24]),
@@ -68,7 +68,10 @@ export function AppButton({
 
         if (isLoading) {
             loaderSpinAnimation.value = withRepeat(
-                withTiming(isLoading ? 1 : 0, { duration: 600, easing: Easing.linear }),
+                withTiming(isLoading ? 1 : 0, {
+                    duration: 600,
+                    easing: Easing.linear,
+                }),
                 -1,
             )
         } else {
@@ -93,10 +96,7 @@ export function AppButton({
                 >
                     {isLoading ? (
                         <Animated.View style={loaderSpinAnimationStyles}>
-                            <Loader2Icon
-                                size={20}
-                                color={theme.colors.brandPrimary}
-                            />
+                            <IconLoader color={theme.colors.brandPrimary} width={24} height={24} />
                         </Animated.View>
                     ) : (
                         <AppText>

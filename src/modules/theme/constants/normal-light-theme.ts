@@ -12,6 +12,7 @@ export const NORMAL_LIGHT_THEME = {
         textSecondary: '#8C8C8C',
         brandPrimary: '#EA2966',
         brandSecondary: '#7588FF',
+        tint: 'rgba(234, 41, 102, 0.14)',
         critical: '#EA3A49',
     },
     fonts: {
