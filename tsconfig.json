@@ -8,5 +8,7 @@
             "@assets/*": ["./assets/*"],
             "@locales/*": ["./locales/*"]
         }
-    }
+    },
+
+    "include": ["src/**/*", "assets/**/*", "locales/**/*"]
 }
