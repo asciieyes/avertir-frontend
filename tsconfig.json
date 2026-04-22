@@ -9,5 +9,5 @@
         }
     },
 
-    "include": ["src/**/*", "assets/**/*", "locales/**/*"]
+    "include": ["src/**/*", "assets/**/*", "locales/**/*", ".rnstorybook/**/*"]
 }

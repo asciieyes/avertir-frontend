@@ -1,6 +1,6 @@
 import { View } from 'react-native'
 import { type Preview } from '@storybook/react-native'
-import { AppThemeContextProvider } from '../src/modules/theme'
+import { AppThemeContextProvider } from '@/shared/theme'
 
 const preview: Preview = {
     parameters: {},
