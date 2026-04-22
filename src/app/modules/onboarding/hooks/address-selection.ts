@@ -1,12 +1,10 @@
 import { FrontendApiAddress } from '@/shared/frontend-api-client/v1'
 import { useState } from 'react'
 
-export function useAddressSelection(
-    addresses: FrontendApiAddress[] | undefined,
-) {
-    const [selectedAddresses, setSelectedAddresses] = useState<
-        FrontendApiAddress[]
-    >([])
+export function useAddressSelection(addresses: FrontendApiAddress[] | undefined) {
+    const [selectedAddresses, setSelectedAddresses] = useState<FrontendApiAddress[]>(
+        [],
+    )
     function selectAddress(addressToSelect: FrontendApiAddress) {
         setSelectedAddresses([...selectedAddresses, addressToSelect])
     }

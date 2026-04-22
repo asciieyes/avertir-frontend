@@ -1,4 +1,4 @@
-import { SUISSE_INTL_BOLD, SUISSE_INTL_REGULAR } from "@/shared/fonts";
+import { SUISSE_INTL_BOLD, SUISSE_INTL_REGULAR } from '@/shared/fonts'
 
 export const NORMAL_LIGHT_THEME = {
     colors: {

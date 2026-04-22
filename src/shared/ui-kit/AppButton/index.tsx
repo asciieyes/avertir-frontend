@@ -96,7 +96,11 @@ export function AppButton({
                 >
                     {isLoading ? (
                         <Animated.View style={loaderSpinAnimationStyles}>
-                            <IconLoader color={theme.colors.brandPrimary} width={24} height={24} />
+                            <IconLoader
+                                color={theme.colors.brandPrimary}
+                                width={24}
+                                height={24}
+                            />
                         </Animated.View>
                     ) : (
                         <AppText>

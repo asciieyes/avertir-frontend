@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-native'
 import { AppButton } from './index'
 
 const meta: Meta<typeof AppButton> = {
-    component: AppButton
+    component: AppButton,
 }
 
 export default meta
