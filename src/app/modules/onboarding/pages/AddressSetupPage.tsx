@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { AddressItem } from '../components/AddressItem'
 import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
+import { initializeNotifications } from '@/app/modules/notifications'
 import { AppButton } from '@/shared/ui-kit/AppButton'
 import { useAddressSelection } from '../hooks/address-selection'
 import { appStorage } from '@/app/utils/storage'
@@ -50,16 +51,16 @@ export function AddressSetupPage({
     async function handleSave() {
         setIsRegistrationPending(true)
 
+        // TODO: move try-catch to notifs
         try {
-            // const hasNotificationPermission = await requestNotificationPermission()
-            // if (hasNotificationPermission) {
-            //     console.log('Notifications enabled')
-            // } else {
-            //     console.warn('Notifications access denied')
-            // }
-            //
-            // const notificationToken = await initializeNotifications()
-            const notificationToken = '123'
+            const notificationsResult = await initializeNotifications()
+
+            if (!notificationsResult.ok) {
+                console.error(notificationsResult.error)
+                return
+            }
+
+            const { notificationToken } = notificationsResult.value
 
             await registrationMutation.mutateAsync({
                 body: { notificationToken, subscribedAddresses: selectedAddresses },
