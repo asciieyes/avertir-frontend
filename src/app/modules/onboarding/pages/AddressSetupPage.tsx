@@ -51,11 +51,12 @@ export function AddressSetupPage({
     async function handleSave() {
         setIsRegistrationPending(true)
 
-        // TODO: move try-catch to notifs
+        // TODO: handle errors
         try {
             const notificationsResult = await initializeNotifications()
 
             if (!notificationsResult.ok) {
+                // TODO: handle errors
                 console.error(notificationsResult.error)
                 return
             }

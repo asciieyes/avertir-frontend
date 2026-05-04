@@ -13,9 +13,11 @@ const preview: Preview = {
                         display: 'flex',
                         alignItems: 'stretch',
                         flex: 1,
-                        width: 320,
+                        width: 370,
+                        borderColor: '#00000040',
+                        borderRadius: 14,
+                        borderWidth: 1,
                         alignSelf: 'center',
-                        justifyContent: 'center',
                     }}
                 >
                     <Story />

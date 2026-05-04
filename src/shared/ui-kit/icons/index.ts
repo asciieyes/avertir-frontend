@@ -1,3 +1,5 @@
 export { IconClose } from './Close'
 export { IconLoader } from './Loader'
 export { IconPlus } from './Plus'
+export { IconShieldAlert } from './ShieldAlert'
+export { IconComponent } from './types'
