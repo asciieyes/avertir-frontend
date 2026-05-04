@@ -13,6 +13,14 @@ that can spoil your day
     - `/modules` - List of modules that represent app features
         - **Example**: App onboarding, Internationalization
 
+### App module structure
+
+- `/app/modules/example`
+    - `/stores` - Zustand stores
+    - `/components` - Dumb components. They are **pure**: accept data, render UI and emit events, no side effects
+    - `/views` - Smart components. They are allowed to load data and access other external systems
+    - `/pages` - Same as **views**, but represent complete app pages
+
 ## Resources
 
 - React SVG tool: https://react-svgr.com/playground/?native=true&typescript=true (TODO: automate)
