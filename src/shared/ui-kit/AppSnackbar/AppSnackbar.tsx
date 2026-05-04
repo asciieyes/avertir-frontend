@@ -7,13 +7,13 @@ import { AppText } from '@/shared/ui-kit/AppText'
 
 type AppSnackbarVariant = 'critical'
 
-export interface AppSnackbarContent {
+export interface AppSnackbarPayload {
+    id: number
     text: string
+    variant: AppSnackbarVariant
 }
 
-export interface AppSnackbarProps extends AppSnackbarContent {
-    isShown: boolean
-    variant: AppSnackbarVariant
+export interface AppSnackbarProps extends AppSnackbarPayload {
     onClose: VoidFunction
 }
 
@@ -21,48 +21,46 @@ const ICON_BY_VARIANT = {
     critical: IconShieldAlert,
 } satisfies Record<AppSnackbarVariant, IconComponent>
 
-export function AppSnackbar({ isShown, variant, text, onClose }: AppSnackbarProps) {
+export function AppSnackbar({ variant, text, onClose }: AppSnackbarProps) {
     const styles = useStyles(stylesheet)
 
     const SnackbarIcon = ICON_BY_VARIANT[variant]
 
     return (
-        isShown && (
-            <Animated.View
-                style={styles['snackbar-container']}
-                entering={FadeInDown.springify(100)}
-                exiting={FadeOutDown.duration(100)}
-            >
-                <View style={[styles.snackbar, styles[`snackbar-${variant}`]]}>
-                    <View style={styles['snackbar-left-part']}>
-                        <SnackbarIcon
-                            style={[
-                                styles['snackbar-icon'],
-                                styles[`snackbar-base-element-${variant}`],
-                            ]}
-                        />
+        <Animated.View
+            style={styles['snackbar-container']}
+            entering={FadeInDown.springify(100)}
+            exiting={FadeOutDown.duration(100)}
+        >
+            <View style={[styles.snackbar, styles[`snackbar-${variant}`]]}>
+                <View style={styles['snackbar-left-part']}>
+                    <SnackbarIcon
+                        style={[
+                            styles['snackbar-icon'],
+                            styles[`snackbar-base-element-${variant}`],
+                        ]}
+                    />
 
-                        <AppText
-                            style={[
-                                styles['snackbar-text'],
-                                styles[`snackbar-base-element-${variant}`],
-                            ]}
-                        >
-                            {text}
-                        </AppText>
-                    </View>
-
-                    <Pressable onPress={onClose}>
-                        <IconClose
-                            style={[
-                                styles['snackbar-close-icon'],
-                                styles[`snackbar-base-element-${variant}`],
-                            ]}
-                        />
-                    </Pressable>
+                    <AppText
+                        style={[
+                            styles['snackbar-text'],
+                            styles[`snackbar-base-element-${variant}`],
+                        ]}
+                    >
+                        {text}
+                    </AppText>
                 </View>
-            </Animated.View>
-        )
+
+                <Pressable onPress={onClose}>
+                    <IconClose
+                        style={[
+                            styles['snackbar-close-icon'],
+                            styles[`snackbar-base-element-${variant}`],
+                        ]}
+                    />
+                </Pressable>
+            </View>
+        </Animated.View>
     )
 }
 
