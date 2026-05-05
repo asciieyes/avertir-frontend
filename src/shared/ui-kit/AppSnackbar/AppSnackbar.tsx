@@ -1,9 +1,9 @@
-import { ReactNode } from 'react'
 import { Pressable, StyleSheet, View } from 'react-native'
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { IconClose, IconComponent, IconShieldAlert } from '@/shared/ui-kit/icons'
 import { AppText } from '@/shared/ui-kit/AppText'
+import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 type AppSnackbarVariant = 'critical'
 
@@ -24,11 +24,13 @@ const ICON_BY_VARIANT = {
 export function AppSnackbar({ variant, text, onClose }: AppSnackbarProps) {
     const styles = useStyles(stylesheet)
 
+    const safeArea = useSafeAreaInsets()
+
     const SnackbarIcon = ICON_BY_VARIANT[variant]
 
     return (
         <Animated.View
-            style={styles['snackbar-container']}
+            style={[styles['snackbar-container'], { bottom: safeArea.bottom + 16 }]}
             entering={FadeInDown.springify(100)}
             exiting={FadeOutDown.duration(100)}
         >
@@ -51,7 +53,7 @@ export function AppSnackbar({ variant, text, onClose }: AppSnackbarProps) {
                     </AppText>
                 </View>
 
-                <Pressable onPress={onClose}>
+                <Pressable style={styles['snackbar-close-button']} onPress={onClose}>
                     <IconClose
                         style={[
                             styles['snackbar-close-icon'],
@@ -79,7 +81,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             padding: 12,
             borderRadius: 12,
             flexDirection: 'row',
-            gap: 10,
+            gap: 8,
             minWidth: 300,
             flex: 1,
             alignItems: 'center',
@@ -110,12 +112,15 @@ const stylesheet = ({ theme }: StylesParameters) =>
         'snackbar-text': {
             fontFamily: theme.fonts.primaryRegular,
             fontSize: 14,
+            flexShrink: 1,
+        },
+
+        'snackbar-close-button': {
+            flexShrink: 0,
         },
 
         'snackbar-close-icon': {
             width: 20,
             height: 20,
-            flexShrink: 0,
-            marginLeft: 'auto',
         },
     })

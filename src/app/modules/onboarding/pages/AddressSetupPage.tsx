@@ -10,6 +10,7 @@ import { ScrollView, StyleSheet, View } from 'react-native'
 import { AddressItem } from '../components/AddressItem'
 import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 import { initializeNotifications } from '@/app/modules/push-notifications'
+import { useSnackbarsStore } from '@/app/modules/snackbars'
 import { AppButton } from '@/shared/ui-kit/AppButton'
 import { useAddressSelection } from '../hooks/address-selection'
 import { appStorage } from '@/app/utils/storage'
@@ -24,6 +25,8 @@ export type AddressSetupPageParams = {
 export function AddressSetupPage({
     route,
 }: StaticScreenProps<AddressSetupPageParams>) {
+    const showSnackbar = useSnackbarsStore(state => state.showSnackbar)
+
     const styles = useStyles(stylesheet)
 
     const [translate] = useTranslation()
@@ -51,13 +54,20 @@ export function AddressSetupPage({
     async function handleSave() {
         setIsRegistrationPending(true)
 
-        // TODO: handle errors
         try {
             const notificationsResult = await initializeNotifications()
 
             if (!notificationsResult.ok) {
-                // TODO: handle errors
-                console.error(notificationsResult.error)
+                showSnackbar(
+                    {
+                        text: translate(
+                            'onboarding.addressSetupPage.permissionDeniedError',
+                        ),
+                        variant: 'critical',
+                    },
+                    3500,
+                )
+
                 return
             }
 

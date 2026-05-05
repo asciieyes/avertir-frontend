@@ -8,7 +8,8 @@
             "addressSetupPage": {
                 "heading": "Add an address",
                 "searchInputPlaceholder": "Street name, number",
-                "saveButton": "Save"
+                "saveButton": "Save",
+                "permissionDeniedError": "You have to allow notifications"
             }
         },
         "cities": {

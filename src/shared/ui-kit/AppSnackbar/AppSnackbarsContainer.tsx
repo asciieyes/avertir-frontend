@@ -1,6 +1,4 @@
-import { StyleSheet, View } from 'react-native'
 import { AppSnackbar, AppSnackbarPayload } from './AppSnackbar'
-import { StylesParameters, useStyles } from '@/shared/styles'
 
 interface AppSnackbarsContainerProps {
     snackbars: AppSnackbarPayload[]
