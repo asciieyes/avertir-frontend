@@ -1,6 +1,7 @@
-import Svg, { Path, SvgProps } from 'react-native-svg'
+import Svg, { Path } from 'react-native-svg'
+import { IconProps } from './types'
 
-export function IconLoader(props: SvgProps) {
+export function IconLoader(props: IconProps) {
     return (
         <Svg
             width={24}

@@ -10,7 +10,7 @@ const RootStack = createBlankStackNavigator({
         [NAVIGATOR_NAMES.ONBOARDING]: onboardingNavigator,
         [NAVIGATOR_NAMES.HOME]: homeNavigator,
     },
-    layout: RootLayout
+    layout: RootLayout,
 })
 
 export const Navigation = createStaticNavigation(RootStack)
