@@ -11,7 +11,6 @@ type Story = StoryObj<typeof AppSnackbar>
 
 export const Default: Story = {
     args: {
-        isShown: true,
         variant: 'critical',
         text: 'Error occurred'
     },
