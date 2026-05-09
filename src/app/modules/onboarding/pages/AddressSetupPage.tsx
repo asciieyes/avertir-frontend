@@ -64,8 +64,8 @@ export function AddressSetupPage({
                         'onboarding.addressSetupPage.permissionDeniedError',
                     ),
                     variant: 'critical',
+                    durationMilliseconds: 3500,
                 },
-                3500,
             )
 
             setIsRegistrationPending(false)
@@ -89,8 +89,8 @@ export function AddressSetupPage({
                 {
                     text: translate('onboarding.addressSetupPage.genericError'),
                     variant: 'critical',
+                    durationMilliseconds: 3500,
                 },
-                3500,
             )
 
             console.error(

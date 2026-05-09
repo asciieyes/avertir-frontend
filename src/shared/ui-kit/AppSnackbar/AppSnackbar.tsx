@@ -1,9 +1,17 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated'
+import Animated, {
+    FadeInDown,
+    FadeOutDown,
+    interpolate,
+    useAnimatedStyle,
+    useSharedValue,
+} from 'react-native-reanimated'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { IconClose, IconComponent, IconShieldAlert } from '@/shared/ui-kit/icons'
 import { AppText } from '@/shared/ui-kit/AppText'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { LinearGradient } from 'expo-linear-gradient'
+import { useAppTheme } from '@/shared/theme'
 
 type AppSnackbarVariant = 'critical'
 
@@ -11,6 +19,7 @@ export interface AppSnackbarPayload {
     id: number
     text: string
     variant: AppSnackbarVariant
+    durationMilliseconds: number
 }
 
 export interface AppSnackbarProps extends AppSnackbarPayload {
@@ -21,8 +30,14 @@ const ICON_BY_VARIANT = {
     critical: IconShieldAlert,
 } satisfies Record<AppSnackbarVariant, IconComponent>
 
-export function AppSnackbar({ variant, text, onClose }: AppSnackbarProps) {
+export function AppSnackbar({
+    variant,
+    text,
+    durationMilliseconds,
+    onClose,
+}: AppSnackbarProps) {
     const styles = useStyles(stylesheet)
+    const { theme } = useAppTheme()
 
     const safeArea = useSafeAreaInsets()
 
@@ -61,6 +76,35 @@ export function AppSnackbar({ variant, text, onClose }: AppSnackbarProps) {
                         ]}
                     />
                 </Pressable>
+
+                <View style={styles['snackbar-duration-bar-layout']}>
+                    <Animated.View
+                        style={[
+                            styles['snackbar-duration-bar-container'],
+                            {
+                                animationName: {
+                                    '95%': { opacity: 1 },
+                                    '100%': { width: `10%`, opacity: 0.0 },
+                                },
+                                animationDuration: `${durationMilliseconds}ms`,
+                                animationFillMode: 'both',
+                                animationTimingFunction: 'linear',
+                            },
+                        ]}
+                    >
+                        <LinearGradient
+                            style={styles['snackbar-duration-bar']}
+                            colors={[
+                                'transparent',
+                                theme.colors.critical,
+                                'transparent',
+                            ]}
+                            locations={[0, 0.5, 1]}
+                            start={{ x: 0, y: 0 }}
+                            end={{ x: 1, y: 0 }}
+                        />
+                    </Animated.View>
+                </View>
             </View>
         </Animated.View>
     )
@@ -122,5 +166,24 @@ const stylesheet = ({ theme }: StylesParameters) =>
         'snackbar-close-icon': {
             width: 20,
             height: 20,
+        },
+
+        'snackbar-duration-bar-layout': {
+            position: 'absolute',
+            bottom: 1,
+            left: 0,
+            right: 0,
+            display: 'flex',
+            flexDirection: 'row',
+            justifyContent: 'center',
+        },
+
+        'snackbar-duration-bar-container': {
+            width: "94%",
+        },
+
+        'snackbar-duration-bar': {
+            width: '100%',
+            height: 2,
         },
     })

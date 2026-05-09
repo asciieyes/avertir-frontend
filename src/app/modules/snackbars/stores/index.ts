@@ -5,13 +5,14 @@ import { CreateSnackbarPayload } from '../types'
 export const useSnackbarsStore = create<{
     snackbars: AppSnackbarPayload[]
 
-    showSnackbar(snackbar: CreateSnackbarPayload, hideAfterMilliseconds: number): void
+    showSnackbar(snackbar: CreateSnackbarPayload): void
     removeSnackbar(id: number): void
 }>((set, get) => ({
     snackbars: [],
 
-    showSnackbar(snackbar, hideAfterMilliseconds) {
+    showSnackbar(snackbar) {
         const state = get()
+
         const newSnackbar = {
             id: (state.snackbars.at(-1)?.id ?? 0) + 1,
             ...snackbar,
@@ -23,7 +24,7 @@ export const useSnackbarsStore = create<{
 
         setTimeout(() => {
             state.removeSnackbar(newSnackbar.id)
-        }, hideAfterMilliseconds)
+        }, snackbar.durationMilliseconds)
     },
 
     removeSnackbar(id) {
