@@ -13,7 +13,7 @@ export function AppSnackbarsContainer({
 
     return (
         lastSnackbar && (
-            <AppSnackbar {...lastSnackbar} onClose={() => onClose(lastSnackbar.id)} />
+            <AppSnackbar {...lastSnackbar} key={lastSnackbar.id} onClose={() => onClose(lastSnackbar.id)} />
         )
     )
 }
