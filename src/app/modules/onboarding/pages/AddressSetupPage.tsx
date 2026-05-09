@@ -17,6 +17,7 @@ import { appStorage } from '@/app/utils/storage'
 import { NAVIGATOR_NAMES } from '@/app/utils/navigation/constants'
 import { useAddressesQuery } from '../api/addresses'
 import { useRegistrationMutation } from '../api/registration'
+import { tryCatchAsync } from '@/shared/result-pattern'
 
 export type AddressSetupPageParams = {
     city: City
@@ -54,41 +55,63 @@ export function AddressSetupPage({
     async function handleSave() {
         setIsRegistrationPending(true)
 
-        try {
-            const notificationsResult = await initializeNotifications()
+        const notificationsResult = await initializeNotifications()
 
-            if (!notificationsResult.ok) {
-                showSnackbar(
-                    {
-                        text: translate(
-                            'onboarding.addressSetupPage.permissionDeniedError',
-                        ),
-                        variant: 'critical',
-                    },
-                    3500,
-                )
+        if (!notificationsResult.ok) {
+            showSnackbar(
+                {
+                    text: translate(
+                        'onboarding.addressSetupPage.permissionDeniedError',
+                    ),
+                    variant: 'critical',
+                },
+                3500,
+            )
 
-                return
-            }
+            setIsRegistrationPending(false)
 
-            const { notificationToken } = notificationsResult.value
+            return
+        }
 
-            await registrationMutation.mutateAsync({
-                body: { notificationToken, subscribedAddresses: selectedAddresses },
-            })
+        const { notificationToken } = notificationsResult.value
 
-            if (registrationMutation.data?.id) {
-                await appStorage.setMultipleItems({
-                    isOnboardingCompleted: true,
+        const registrationResult = await tryCatchAsync(() =>
+            registrationMutation.mutateAsync({
+                body: {
                     notificationToken,
                     subscribedAddresses: selectedAddresses,
-                })
+                },
+            }),
+        )
 
-                reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
-            }
-        } finally {
+        if (!registrationResult.ok) {
+            showSnackbar(
+                {
+                    text: translate('onboarding.addressSetupPage.genericError'),
+                    variant: 'critical',
+                },
+                3500,
+            )
+
+            console.error(
+                'Failed to send registration request:',
+                registrationResult.error,
+            )
+
             setIsRegistrationPending(false)
+
+            return
         }
+
+        await appStorage.setMultipleItems({
+            isOnboardingCompleted: true,
+            notificationToken,
+            subscribedAddresses: selectedAddresses,
+        })
+
+        reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
+
+        setIsRegistrationPending(false)
     }
 
     return (
@@ -152,11 +175,10 @@ export function AddressSetupPage({
             <View style={styles.nextButtonContainer}>
                 <AppButton
                     isDisabled={selectedAddresses.length === 0}
+                    isLoading={isRegistrationPending}
                     onPress={handleSave}
                 >
-                    {isRegistrationPending
-                        ? translate('onboarding.addressSetupPage.saveButton')
-                        : 'TODO'}
+                    {translate('onboarding.addressSetupPage.saveButton')}
                 </AppButton>
             </View>
         </>

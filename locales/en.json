@@ -9,7 +9,8 @@
                 "heading": "Add an address",
                 "searchInputPlaceholder": "Street name, number",
                 "saveButton": "Save",
-                "permissionDeniedError": "You have to allow notifications"
+                "permissionDeniedError": "You have to allow notifications",
+                "genericError": "An unexpected error occurred"
             }
         },
         "cities": {

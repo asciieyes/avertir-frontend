@@ -13,6 +13,7 @@ export interface AppLocale {
                 searchInputPlaceholder: string
                 saveButton: string
                 permissionDeniedError: string
+                genericError: string
             }
         }
 
