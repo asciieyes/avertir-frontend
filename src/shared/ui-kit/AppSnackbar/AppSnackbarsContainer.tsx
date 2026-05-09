@@ -9,11 +9,15 @@ export function AppSnackbarsContainer({
     snackbars,
     onClose,
 }: AppSnackbarsContainerProps) {
-    const lastSnackbar = snackbars.at(-1)
-
     return (
-        lastSnackbar && (
-            <AppSnackbar {...lastSnackbar} key={lastSnackbar.id} onClose={() => onClose(lastSnackbar.id)} />
-        )
+        <>
+            {snackbars.map(snackbar => (
+                <AppSnackbar
+                    {...snackbar}
+                    key={snackbar.id}
+                    onClose={() => onClose(snackbar.id)}
+                />
+            ))}
+        </>
     )
 }
