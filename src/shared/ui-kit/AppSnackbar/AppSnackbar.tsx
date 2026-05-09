@@ -77,6 +77,7 @@ export function AppSnackbar({
                             styles['snackbar-duration-bar-container'],
                             {
                                 animationName: {
+                                    '0%': { width: '94%', opacity: 1 },
                                     '95%': { opacity: 1 },
                                     '100%': { width: `10%`, opacity: 0.0 },
                                 },
@@ -173,7 +174,8 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         'snackbar-duration-bar-container': {
-            width: '94%',
+            width: '0%',
+            opacity: 0,
         },
 
         'snackbar-duration-bar': {
