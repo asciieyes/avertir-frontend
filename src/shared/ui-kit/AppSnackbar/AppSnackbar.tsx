@@ -1,11 +1,5 @@
 import { Pressable, StyleSheet, View } from 'react-native'
-import Animated, {
-    FadeInDown,
-    FadeOutDown,
-    interpolate,
-    useAnimatedStyle,
-    useSharedValue,
-} from 'react-native-reanimated'
+import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { IconClose, IconComponent, IconShieldAlert } from '@/shared/ui-kit/icons'
 import { AppText } from '@/shared/ui-kit/AppText'
@@ -179,7 +173,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         'snackbar-duration-bar-container': {
-            width: "94%",
+            width: '94%',
         },
 
         'snackbar-duration-bar': {

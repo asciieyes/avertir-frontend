@@ -13,6 +13,6 @@ export const Default: Story = {
     args: {
         variant: 'critical',
         text: 'Error occurred',
-        durationMilliseconds: 4000
+        durationMilliseconds: 4000,
     },
 }

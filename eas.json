@@ -1,32 +1,32 @@
 {
-  "cli": {
-    "version": ">= 16.28.0",
-    "appVersionSource": "remote"
-  },
-  "build": {
-    "base": {
-      "env": {
-        "GRADLE_OPTS": "-Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.parallel=true",
-        "JOBS": "2"
-      },
-      "android": {
-        "gradleCommand": ":app:assembleRelease -x lint --max-workers=2"
-      }
+    "cli": {
+        "version": ">= 16.28.0",
+        "appVersionSource": "remote"
     },
-    "development": {
-      "extends": "base",
-      "developmentClient": true,
-      "distribution": "internal"
-    },
-    "preview": {
-      "extends": "base",
-      "android": {
-        "buildType": "apk"
-      }
-    },
-    "production": {
-      "extends": "base",
-      "autoIncrement": true
+    "build": {
+        "base": {
+            "env": {
+                "GRADLE_OPTS": "-Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.parallel=true",
+                "JOBS": "2"
+            },
+            "android": {
+                "gradleCommand": ":app:assembleRelease -x lint --max-workers=2"
+            }
+        },
+        "development": {
+            "extends": "base",
+            "developmentClient": true,
+            "distribution": "internal"
+        },
+        "preview": {
+            "extends": "base",
+            "android": {
+                "buildType": "apk"
+            }
+        },
+        "production": {
+            "extends": "base",
+            "autoIncrement": true
+        }
     }
-  }
 }

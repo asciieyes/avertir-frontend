@@ -58,15 +58,11 @@ export function AddressSetupPage({
         const notificationsResult = await initializeNotifications()
 
         if (!notificationsResult.ok) {
-            showSnackbar(
-                {
-                    text: translate(
-                        'onboarding.addressSetupPage.permissionDeniedError',
-                    ),
-                    variant: 'critical',
-                    durationMilliseconds: 3500,
-                },
-            )
+            showSnackbar({
+                text: translate('onboarding.addressSetupPage.permissionDeniedError'),
+                variant: 'critical',
+                durationMilliseconds: 3500,
+            })
 
             setIsRegistrationPending(false)
 
@@ -85,13 +81,11 @@ export function AddressSetupPage({
         )
 
         if (!registrationResult.ok) {
-            showSnackbar(
-                {
-                    text: translate('onboarding.addressSetupPage.genericError'),
-                    variant: 'critical',
-                    durationMilliseconds: 3500,
-                },
-            )
+            showSnackbar({
+                text: translate('onboarding.addressSetupPage.genericError'),
+                variant: 'critical',
+                durationMilliseconds: 3500,
+            })
 
             console.error(
                 'Failed to send registration request:',
