@@ -1,5 +1,6 @@
 import { registerRootComponent } from 'expo'
 import * as Sentry from '@sentry/react-native'
+import { captureConsoleIntegration } from '@sentry/core'
 import { initializeI18n } from '@/app/modules/i18n'
 import App from './App'
 
@@ -12,6 +13,7 @@ async function initializeApp() {
             process.env.EXPO_PUBLIC_SENTRY_PROFILES_SAMPLE_RATE,
         ),
         enableLogs: true,
+        integrations: [captureConsoleIntegration({ levels: ['error'] })],
     })
 
     const RootComponent = Sentry.wrap(App)

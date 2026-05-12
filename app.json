@@ -14,10 +14,10 @@
         },
         "ios": {
             "supportsTablet": true,
-            "bundleIdentifier": "net.avertir.avertir"
+            "bundleIdentifier": "com.avertir.avertir"
         },
         "android": {
-            "package": "net.avertir.avertir",
+            "package": "com.avertir.avertir",
             "adaptiveIcon": {
                 "foregroundImage": "./assets/icons/adaptive-icon.png",
                 "backgroundColor": "#ffffff"
