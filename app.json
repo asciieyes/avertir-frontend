@@ -28,6 +28,6 @@
         "web": {
             "favicon": "./assets/icons/favicon.png"
         },
-        "plugins": ["expo-font", "@react-native-firebase/app"]
+        "plugins": ["expo-font", "@react-native-firebase/app", "expo-secure-store"]
     }
 }

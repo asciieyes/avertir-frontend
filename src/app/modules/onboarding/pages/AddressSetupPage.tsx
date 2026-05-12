@@ -13,11 +13,11 @@ import { initializeNotifications } from '@/app/modules/push-notifications'
 import { useSnackbarsStore } from '@/app/modules/snackbars'
 import { AppButton } from '@/shared/ui-kit/AppButton'
 import { useAddressSelection } from '../hooks/address-selection'
-import { appStorage } from '@/app/utils/storage'
 import { NAVIGATOR_NAMES } from '@/app/utils/navigation/constants'
 import { useAddressesQuery } from '../api/addresses'
 import { useRegistrationMutation } from '../api/registration'
 import { tryCatchAsync } from '@/shared/result-pattern'
+import { defaultAppStorage, secureAppStorage } from '@/app/utils/storage'
 
 export type AddressSetupPageParams = {
     city: City
@@ -97,11 +97,12 @@ export function AddressSetupPage({
             return
         }
 
-        await appStorage.setMultipleItems({
+        await defaultAppStorage.setMultipleItems({
             isOnboardingCompleted: true,
             notificationToken,
             subscribedAddresses: selectedAddresses,
         })
+        await secureAppStorage.setItem('guestKey', registrationResult.value.guestKey)
 
         reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
 

@@ -81,8 +81,10 @@ export interface components {
         }
         /** RegistrationResponse */
         RegistrationResponse: {
-            /** Id */
-            id: number
+            /** Newuserid */
+            newUserId: number
+            /** Guestkey */
+            guestKey: string
         }
         /** ValidationError */
         ValidationError: {
