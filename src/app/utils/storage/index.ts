@@ -1,4 +1,4 @@
-import { FrontendApiAddress } from '@/shared/frontend-api-client/v1'
+import { FrontendApiAddress } from '@/core/frontend-api-client/v1'
 import { DefaultStorage } from './default-storage'
 import { SecureStorage } from './secure-storage'
 

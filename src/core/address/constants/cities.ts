@@ -1,4 +1,4 @@
-import { City } from '@/shared/frontend-api-client/v1'
+import { City } from '@/core/frontend-api-client/v1'
 
 export const CITIES: Record<Uppercase<City>, City> = {
     AMSTERDAM: 'Amsterdam',

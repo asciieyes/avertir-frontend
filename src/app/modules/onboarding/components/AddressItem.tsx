@@ -5,7 +5,7 @@ import Animated, {
     withSpring,
 } from 'react-native-reanimated'
 import { AppText } from '@/shared/ui-kit/AppText'
-import { FrontendApiAddress } from '@/shared/frontend-api-client/v1'
+import { FrontendApiAddress } from '@/core/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { Pressable, StyleSheet } from 'react-native'
 import { useAppTheme } from '@/shared/theme'

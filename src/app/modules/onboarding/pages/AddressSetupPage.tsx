@@ -1,7 +1,7 @@
 import { AppText } from '@/shared/ui-kit/AppText'
 import { AppTextInput } from '@/shared/ui-kit/AppTextInput'
 import { useDebouncedValue } from '@/app/utils/debounce'
-import { City } from '@/shared/frontend-api-client/v1'
+import { City } from '@/core/frontend-api-client/v1'
 import { useStyles } from '@/shared/styles'
 import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useState } from 'react'

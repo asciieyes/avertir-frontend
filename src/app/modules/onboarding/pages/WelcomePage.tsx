@@ -9,7 +9,7 @@ import { AppButton } from '@/shared/ui-kit/AppButton'
 import { PAGE_NAMES } from '@/app/utils/navigation'
 import { useNavigation } from '@react-navigation/native'
 import { NAVIGATOR_NAMES } from '@/app/utils/navigation/constants'
-import { City } from '@/shared/frontend-api-client/v1'
+import { City } from '@/core/frontend-api-client/v1'
 
 export function WelcomePage() {
     const styles = useStyles(stylesheet)
