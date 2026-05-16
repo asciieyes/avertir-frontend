@@ -1,20 +1,41 @@
 import { SafeAreaProvider } from 'react-native-safe-area-context'
-import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import {
+    MutationCache,
+    QueryCache,
+    QueryClient,
+    QueryClientProvider,
+} from '@tanstack/react-query'
 import { AppThemeContextProvider } from '@/shared/theme'
 import { useAppFonts } from '@/shared/fonts'
 import { Navigation } from '@/app/utils/navigation/initialize'
+import { Logger } from '@/shared/logging'
+import { AppLoggingAttributes, formatUnknownError } from '@/app/utils/logging'
+
+const logger = new Logger<AppLoggingAttributes>('app')
 
 const queryClient = new QueryClient({
-    defaultOptions: {
-        queries: {
-            retry: 2,
-            throwOnError(error) {
-                // Log errors here
-                console.error(error)
-                return false
-            },
+    defaultOptions: { queries: { retry: 2 } },
+    queryCache: new QueryCache({
+        onError(error, query) {
+            logger.logError(
+                `Query error. ${query.meta?.loggingBaseErrorMessage || ''}. ${formatUnknownError(error)}`,
+                {
+                    queryKey: JSON.stringify(query.options.queryKey),
+                },
+            )
         },
-    },
+    }),
+
+    mutationCache: new MutationCache({
+        onError(error, _, __, mutation) {
+            logger.logError(
+                `Mutation error. ${mutation.meta?.loggingBaseErrorMessage || ''}. ${formatUnknownError(error)}`,
+                {
+                    mutationKey: JSON.stringify(mutation.options.mutationKey),
+                },
+            )
+        },
+    }),
 })
 
 export default function App() {

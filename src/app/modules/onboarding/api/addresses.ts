@@ -12,7 +12,10 @@ export function useAddressesQuery(search_query: string, city: City) {
                 },
             },
         },
-        { enabled: search_query.length > 2, retry: 2 },
+        {
+            enabled: search_query.length > 2,
+            meta: { loggingBaseErrorMessage: 'Address search failed' },
+        },
     )
 
     return addressesQuery

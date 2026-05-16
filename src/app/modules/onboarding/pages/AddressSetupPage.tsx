@@ -37,13 +37,9 @@ export function AddressSetupPage({
     const [addressSearchQuery, setAddressSearchQuery] = useState('')
     const debouncedAddressSearchQuery = useDebouncedValue(addressSearchQuery, 600)
 
-    const addressesQuery = useAddressesQuery(
-        debouncedAddressSearchQuery,
-        route.params.city,
-    )
-    const registrationMutation = useRegistrationMutation()
+    const addressesQuery = useAddressesQuery(debouncedAddressSearchQuery, 'Belgrade')
 
-    const [isRegistrationPending, setIsRegistrationPending] = useState(false)
+    const registrationMutation = useRegistrationMutation()
 
     const {
         selectedAddresses,
@@ -53,8 +49,6 @@ export function AddressSetupPage({
     } = useAddressSelection(addressesQuery.data?.addressSuggestions)
 
     async function handleSave() {
-        setIsRegistrationPending(true)
-
         const notificationsResult = await initializeNotifications()
 
         if (!notificationsResult.ok) {
@@ -63,8 +57,6 @@ export function AddressSetupPage({
                 variant: 'critical',
                 durationMilliseconds: 3500,
             })
-
-            setIsRegistrationPending(false)
 
             return
         }
@@ -87,13 +79,6 @@ export function AddressSetupPage({
                 durationMilliseconds: 3500,
             })
 
-            console.error(
-                'Failed to send registration request:',
-                registrationResult.error,
-            )
-
-            setIsRegistrationPending(false)
-
             return
         }
 
@@ -105,8 +90,6 @@ export function AddressSetupPage({
         await secureAppStorage.setItem('guestKey', registrationResult.value.guestKey)
 
         reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
-
-        setIsRegistrationPending(false)
     }
 
     return (
@@ -170,7 +153,7 @@ export function AddressSetupPage({
             <View style={styles.nextButtonContainer}>
                 <AppButton
                     isDisabled={selectedAddresses.length === 0}
-                    isLoading={isRegistrationPending}
+                    isLoading={registrationMutation.isPending}
                     onPress={handleSave}
                 >
                     {translate('onboarding.addressSetupPage.saveButton')}
