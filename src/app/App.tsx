@@ -9,7 +9,7 @@ import { AppThemeContextProvider } from '@/shared/theme'
 import { useAppFonts } from '@/shared/fonts'
 import { Navigation } from '@/app/utils/navigation/initialize'
 import { Logger } from '@/shared/logging'
-import { AppLoggingAttributes, formatUnknownError } from '@/app/utils/logging'
+import { AppLoggingAttributes } from '@/app/utils/logging'
 
 const logger = new Logger<AppLoggingAttributes>('app')
 
@@ -18,8 +18,9 @@ const queryClient = new QueryClient({
     queryCache: new QueryCache({
         onError(error, query) {
             logger.logError(
-                `Query error. ${query.meta?.loggingBaseErrorMessage || ''}. ${formatUnknownError(error)}`,
+                `Query error. ${query.meta?.loggingBaseErrorMessage || ''}`,
                 {
+                    queryError: error,
                     queryKey: JSON.stringify(query.options.queryKey),
                 },
             )
@@ -29,8 +30,9 @@ const queryClient = new QueryClient({
     mutationCache: new MutationCache({
         onError(error, _, __, mutation) {
             logger.logError(
-                `Mutation error. ${mutation.meta?.loggingBaseErrorMessage || ''}. ${formatUnknownError(error)}`,
+                `Mutation error. ${mutation.meta?.loggingBaseErrorMessage || ''}`,
                 {
+                    mutationError: error,
                     mutationKey: JSON.stringify(mutation.options.mutationKey),
                 },
             )

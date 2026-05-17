@@ -1,4 +1,9 @@
-export type LoggingAttributes = Record<string, string | boolean | number>
+export type LoggingAttributes = Record<string, unknown>
+
+/**
+ * Also known as tags (e.g. in Sentry)
+ */
+export type LoggingSearchableAttributes = Record<string, string | boolean | number>
 
 export interface LoggingChannel {
     logDebug(
