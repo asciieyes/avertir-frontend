@@ -13,10 +13,11 @@
             "backgroundColor": "#ffffff"
         },
         "ios": {
-            "supportsTablet": true
+            "supportsTablet": true,
+            "bundleIdentifier": "com.avertir.avertir"
         },
         "android": {
-            "package": "net.avertir.avertir",
+            "package": "com.avertir.avertir",
             "adaptiveIcon": {
                 "foregroundImage": "./assets/icons/adaptive-icon.png",
                 "backgroundColor": "#ffffff"
@@ -28,6 +29,19 @@
         "web": {
             "favicon": "./assets/icons/favicon.png"
         },
-        "plugins": ["expo-font", "@react-native-firebase/app", "expo-secure-store"]
+        "plugins": [
+            "expo-font",
+            "@react-native-firebase/app",
+            "expo-secure-store",
+            [
+                "@sentry/react-native/expo",
+                {
+                    "url": "https://sentry.io/",
+                    "note": "Use SENTRY_AUTH_TOKEN env to authenticate with Sentry.",
+                    "project": "frontend-app",
+                    "organization": "fsd9ghu9e"
+                }
+            ]
+        ]
     }
 }
