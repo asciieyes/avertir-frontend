@@ -37,7 +37,10 @@ export function AddressSetupPage({
     const [addressSearchQuery, setAddressSearchQuery] = useState('')
     const debouncedAddressSearchQuery = useDebouncedValue(addressSearchQuery, 600)
 
-    const addressesQuery = useAddressesQuery(debouncedAddressSearchQuery, 'Belgrade')
+    const addressesQuery = useAddressesQuery(
+        debouncedAddressSearchQuery,
+        route.params.city,
+    )
 
     const registrationMutation = useRegistrationMutation()
 

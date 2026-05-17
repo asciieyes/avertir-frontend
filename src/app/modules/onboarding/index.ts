@@ -20,5 +20,5 @@ export const onboardingNavigator = createBlankStackNavigator({
             },
         },
     },
-    initialRouteName: PAGE_NAMES.ADDRESS_SETUP,
+    initialRouteName: PAGE_NAMES.WELCOME,
 })
