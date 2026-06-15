@@ -71,6 +71,8 @@ export function AddressSetupPage({
                 body: {
                     notificationToken,
                     subscribedAddresses: selectedAddresses,
+                    appLanguage: 'en', // TODO: pass actual language
+                    deviceTimezone: 'Europe/Belgrade', // TODO: pass actual timezone
                 },
             }),
         )
