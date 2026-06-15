@@ -3,7 +3,12 @@ import { SentryLoggingChannel } from './channels/sentry'
 import { LoggingAttributes, LoggingChannel, LogLevel } from './types'
 import { formatErrorForLogging } from './utils'
 
-export { LogLevel, ConsoleLoggingChannel, SentryLoggingChannel, formatErrorForLogging }
+export {
+    LogLevel,
+    ConsoleLoggingChannel,
+    SentryLoggingChannel,
+    formatErrorForLogging,
+}
 
 export interface LoggingConfig {
     level: LogLevel
