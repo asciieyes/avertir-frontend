@@ -8,7 +8,7 @@ import {
 import { AppThemeContextProvider } from '@/shared/theme'
 import { useAppFonts } from '@/shared/fonts'
 import { Navigation } from '@/app/utils/navigation/initialize'
-import { Logger } from '@/shared/logging'
+import { formatErrorForLogging, Logger } from '@/shared/logging'
 import { AppLoggingAttributes } from '@/app/utils/logging'
 
 const logger = new Logger<AppLoggingAttributes>('app')
@@ -20,7 +20,7 @@ const queryClient = new QueryClient({
             logger.logError(
                 `Query error. ${query.meta?.loggingBaseErrorMessage || ''}`,
                 {
-                    queryError: error,
+                    queryError: formatErrorForLogging(error),
                     queryKey: JSON.stringify(query.options.queryKey),
                 },
             )
@@ -32,7 +32,7 @@ const queryClient = new QueryClient({
             logger.logError(
                 `Mutation error. ${mutation.meta?.loggingBaseErrorMessage || ''}`,
                 {
-                    mutationError: error,
+                    mutationError: formatErrorForLogging(error),
                     mutationKey: JSON.stringify(mutation.options.mutationKey),
                 },
             )
