@@ -18,10 +18,14 @@ import { useAddressesQuery } from '../api/addresses'
 import { useRegistrationMutation } from '../api/registration'
 import { tryCatchAsync } from '@/shared/result-pattern'
 import { defaultAppStorage, secureAppStorage } from '@/app/utils/storage'
+import { Logger } from '@/shared/logging'
+import { AppLoggingAttributes } from '@/app/utils/logging'
 
 export type AddressSetupPageParams = {
     city: City
 }
+
+const logger = new Logger<AppLoggingAttributes>('app/onboarding/address-setup');
 
 export function AddressSetupPage({
     route,
@@ -54,12 +58,24 @@ export function AddressSetupPage({
     async function handleSave() {
         const notificationsResult = await initializeNotifications()
 
-        if (!notificationsResult.ok) {
+        if (!notificationsResult.ok && notificationsResult.error.name === 'persmission-denied-error') {
             showSnackbar({
                 text: translate('onboarding.addressSetupPage.permissionDeniedError'),
                 variant: 'critical',
                 durationMilliseconds: 3500,
             })
+
+            return
+        }
+
+        if (!notificationsResult.ok) {
+            showSnackbar({
+                text: translate('onboarding.addressSetupPage.genericError'),
+                variant: 'critical',
+                durationMilliseconds: 3500,
+            })
+
+            logger.logError(`${notificationsResult.error.name}: ${notificationsResult.error.debugMessage}`)
 
             return
         }
