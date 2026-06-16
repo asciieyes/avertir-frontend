@@ -25,7 +25,7 @@ export type AddressSetupPageParams = {
     city: City
 }
 
-const logger = new Logger<AppLoggingAttributes>('app/onboarding/address-setup');
+const logger = new Logger<AppLoggingAttributes>('app/onboarding/address-setup')
 
 export function AddressSetupPage({
     route,
@@ -58,7 +58,10 @@ export function AddressSetupPage({
     async function handleSave() {
         const notificationsResult = await initializeNotifications()
 
-        if (!notificationsResult.ok && notificationsResult.error.name === 'persmission-denied-error') {
+        if (
+            !notificationsResult.ok &&
+            notificationsResult.error.name === 'persmission-denied-error'
+        ) {
             showSnackbar({
                 text: translate('onboarding.addressSetupPage.permissionDeniedError'),
                 variant: 'critical',
@@ -75,7 +78,9 @@ export function AddressSetupPage({
                 durationMilliseconds: 3500,
             })
 
-            logger.logError(`${notificationsResult.error.name}: ${notificationsResult.error.debugMessage}`)
+            logger.logError(
+                `${notificationsResult.error.name}: ${notificationsResult.error.debugMessage}`,
+            )
 
             return
         }

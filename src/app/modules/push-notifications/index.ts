@@ -56,7 +56,7 @@ export async function initializeNotifications(): Promise<
             error: {
                 name: 'android-notification-channel-error',
                 debugMessage: `Failed to create Android notification channel "${PushNotificationChannelId.INCIDENTS}"`,
-                channelId: PushNotificationChannelId.INCIDENTS
+                channelId: PushNotificationChannelId.INCIDENTS,
             },
         }
     }
