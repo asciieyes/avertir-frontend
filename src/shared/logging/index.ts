@@ -25,11 +25,16 @@ export function configureLogging(config: LoggingConfig) {
     loggingConfig = config
 }
 
-export class Logger<TAttributes extends LoggingAttributes, TTags extends LoggingTags> {
+export class Logger<
+    TAttributes extends LoggingAttributes,
+    TTags extends LoggingTags,
+> {
     constructor(private readonly name: string) {}
 
     setContext(key: string, value: TAttributes) {
-        loggingConfig.loggingChannels.forEach(channel => channel.setContext?.(key, value))
+        loggingConfig.loggingChannels.forEach(channel =>
+            channel.setContext?.(key, value),
+        )
     }
 
     setTag(key: StringKeyOf<TTags>, value: TTags[keyof TTags]) {

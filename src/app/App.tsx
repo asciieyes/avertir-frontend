@@ -7,11 +7,11 @@ import {
 } from '@tanstack/react-query'
 import { AppThemeContextProvider } from '@/shared/theme'
 import { useAppFonts } from '@/shared/fonts'
+import { formatErrorForLogging } from '@/shared/logging'
 import { Navigation } from '@/app/utils/navigation/initialize'
-import { formatErrorForLogging, Logger } from '@/shared/logging'
-import { AppLoggingAttributes } from '@/app/utils/logging'
+import { AppLogger } from '@/app/utils/logging'
 
-const logger = new Logger<AppLoggingAttributes>('app')
+const logger = new AppLogger('app')
 
 const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: 2 } },
