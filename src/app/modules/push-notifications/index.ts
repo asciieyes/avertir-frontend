@@ -1,10 +1,11 @@
 import * as Notifications from 'expo-notifications'
+import { Platform } from 'react-native'
 
 import { Result, ResultError } from '@/shared/result-pattern'
 import { PushNotificationChannelId } from './types'
 
 interface PermissionDeniedError extends ResultError {
-    name: 'persmission-denied-error'
+    name: 'permission-denied-error'
 }
 
 interface AndroidNotificationChannelError extends ResultError {
@@ -30,34 +31,36 @@ export async function initializeNotifications(): Promise<
         return {
             ok: false,
             error: {
-                name: 'persmission-denied-error',
+                name: 'permission-denied-error',
                 debugMessage: `Push notification permission denied. Status: ${updatedPermissions.status}`,
             },
         }
     }
 
-    const incidentsChannel = await Notifications.setNotificationChannelAsync(
-        PushNotificationChannelId.INCIDENTS,
-        {
-            importance: Notifications.AndroidImportance.HIGH,
-            description: 'Important incident notifications',
-            name: 'Incidents',
-            bypassDnd: true,
-            enableLights: true,
-            enableVibrate: true,
-            sound: 'default',
-            showBadge: true,
-        },
-    )
-
-    if (incidentsChannel === null) {
-        return {
-            ok: false,
-            error: {
-                name: 'android-notification-channel-error',
-                debugMessage: `Failed to create Android notification channel "${PushNotificationChannelId.INCIDENTS}"`,
-                channelId: PushNotificationChannelId.INCIDENTS,
+    if (Platform.OS === 'android') {
+        const incidentsChannel = await Notifications.setNotificationChannelAsync(
+            PushNotificationChannelId.INCIDENTS,
+            {
+                importance: Notifications.AndroidImportance.HIGH,
+                description: 'Important incident notifications',
+                name: 'Incidents',
+                bypassDnd: true,
+                enableLights: true,
+                enableVibrate: true,
+                sound: 'default',
+                showBadge: true,
             },
+        )
+
+        if (incidentsChannel === null) {
+            return {
+                ok: false,
+                error: {
+                    name: 'android-notification-channel-error',
+                    debugMessage: `Failed to create Android notification channel "${PushNotificationChannelId.INCIDENTS}"`,
+                    channelId: PushNotificationChannelId.INCIDENTS,
+                },
+            }
         }
     }
 

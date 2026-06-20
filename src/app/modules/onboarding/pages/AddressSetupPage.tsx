@@ -60,7 +60,7 @@ export function AddressSetupPage({
 
         if (
             !notificationsResult.ok &&
-            notificationsResult.error.name === 'persmission-denied-error'
+            notificationsResult.error.name === 'permission-denied-error'
         ) {
             showSnackbar({
                 text: translate('onboarding.addressSetupPage.permissionDeniedError'),
