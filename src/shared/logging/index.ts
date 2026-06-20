@@ -1,6 +1,7 @@
+import { StringKeyOf } from '@/shared/types'
 import { ConsoleLoggingChannel } from './channels/console'
 import { SentryLoggingChannel } from './channels/sentry'
-import { LoggingAttributes, LoggingChannel, LogLevel } from './types'
+import { LoggingAttributes, LoggingChannel, LoggingTags, LogLevel } from './types'
 import { formatErrorForLogging } from './utils'
 
 export {
@@ -24,8 +25,16 @@ export function configureLogging(config: LoggingConfig) {
     loggingConfig = config
 }
 
-export class Logger<TAttributes extends LoggingAttributes> {
+export class Logger<TAttributes extends LoggingAttributes, TTags extends LoggingTags> {
     constructor(private readonly name: string) {}
+
+    setContext(key: string, value: TAttributes) {
+        loggingConfig.loggingChannels.forEach(channel => channel.setContext?.(key, value))
+    }
+
+    setTag(key: StringKeyOf<TTags>, value: TTags[keyof TTags]) {
+        loggingConfig.loggingChannels.forEach(channel => channel.setTag?.(key, value))
+    }
 
     logDebug(message: string, attributes: Partial<TAttributes> = {}): void {
         if (loggingConfig.level <= LogLevel.DEBUG) {

@@ -1,11 +1,19 @@
 import * as Sentry from '@sentry/react-native'
-import { LoggingAttributes, LoggingChannel } from '../types'
+import { LoggingAttributes, LoggingChannel, LoggingTagValue } from '../types'
 
 export class SentryLoggingChannel implements LoggingChannel {
+    setContext(key: string, value: LoggingAttributes): void {
+        Sentry.setContext(key, value)
+    }
+
+    setTag(key: string, value: LoggingTagValue): void {
+        Sentry.setTag(key, value)
+    }
+
     logDebug(
         loggerName: string,
         message: string,
-        attributes: Partial<LoggingAttributes>,
+        attributes: Partial<LoggingAttributes> = {},
     ): void {
         Sentry.logger.debug(message, this.constructAttributes(loggerName, attributes))
     }
@@ -13,7 +21,7 @@ export class SentryLoggingChannel implements LoggingChannel {
     logInfo(
         loggerName: string,
         message: string,
-        attributes: Partial<LoggingAttributes>,
+        attributes: Partial<LoggingAttributes> = {},
     ): void {
         Sentry.logger.info(message, this.constructAttributes(loggerName, attributes))
     }
@@ -21,7 +29,7 @@ export class SentryLoggingChannel implements LoggingChannel {
     logWarning(
         loggerName: string,
         message: string,
-        attributes: Partial<LoggingAttributes>,
+        attributes: Partial<LoggingAttributes> = {},
     ): void {
         Sentry.logger.warn(message, this.constructAttributes(loggerName, attributes))
     }
@@ -29,7 +37,7 @@ export class SentryLoggingChannel implements LoggingChannel {
     logError(
         loggerName: string,
         message: string,
-        attributes: Partial<LoggingAttributes>,
+        attributes: Partial<LoggingAttributes> = {},
     ): void {
         Sentry.captureMessage(message, {
             extra: this.constructAttributes(loggerName, attributes),

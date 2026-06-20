@@ -4,7 +4,7 @@ export class ConsoleLoggingChannel implements LoggingChannel {
     logDebug(
         loggerName: string,
         message: string,
-        attributes: Partial<LoggingAttributes>,
+        attributes: Partial<LoggingAttributes> = {},
     ): void {
         console.debug(`[${loggerName}]`, message, attributes)
     }
@@ -12,7 +12,7 @@ export class ConsoleLoggingChannel implements LoggingChannel {
     logInfo(
         loggerName: string,
         message: string,
-        attributes: Partial<LoggingAttributes>,
+        attributes: Partial<LoggingAttributes> = {},
     ): void {
         console.info(`[${loggerName}]`, message, attributes)
     }
@@ -20,7 +20,7 @@ export class ConsoleLoggingChannel implements LoggingChannel {
     logWarning(
         loggerName: string,
         message: string,
-        attributes: Partial<LoggingAttributes>,
+        attributes: Partial<LoggingAttributes> = {},
     ): void {
         console.warn(`[${loggerName}]`, message, attributes)
     }
@@ -28,7 +28,7 @@ export class ConsoleLoggingChannel implements LoggingChannel {
     logError(
         loggerName: string,
         message: string,
-        attributes: Partial<LoggingAttributes>,
+        attributes: Partial<LoggingAttributes> = {},
     ): void {
         console.error(`[${loggerName}]`, message, attributes)
     }
