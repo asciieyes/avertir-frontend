@@ -1,3 +1,4 @@
+import { getTimeZone } from 'react-native-localize'
 import { AppText } from '@/shared/ui-kit/AppText'
 import { AppTextInput } from '@/shared/ui-kit/AppTextInput'
 import { useDebouncedValue } from '@/app/utils/debounce'
@@ -20,7 +21,7 @@ import { tryCatchAsync } from '@/shared/result-pattern'
 import { defaultAppStorage, secureAppStorage } from '@/app/utils/storage'
 import { AppLogger } from '@/app/utils/logging'
 import { useAddressSelection } from '../hooks/address-selection'
-import { useDeviceTimezone } from '../hooks/timezone'
+import { TimezoneName } from '@/shared/types'
 
 export type AddressSetupPageParams = {
     city: City
@@ -36,8 +37,6 @@ export function AddressSetupPage({
     const styles = useStyles(stylesheet)
 
     const [translate, i18n] = useTranslation()
-
-    const { deviceTimezone } = useDeviceTimezone()
 
     const { reset } = useNavigation()
 
@@ -60,6 +59,8 @@ export function AddressSetupPage({
 
     async function handleSave() {
         const language = i18n.language as AppLanguage
+
+        const deviceTimezone = getTimeZone() as TimezoneName // TODO: validate instead of naive casting
 
         if (!deviceTimezone) {
             logger.logError('Failed to get device timezone')
