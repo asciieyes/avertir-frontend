@@ -1,5 +1,8 @@
+export { IconClock } from './Clock'
 export { IconClose } from './Close'
 export { IconLoader } from './Loader'
 export { IconPlus } from './Plus'
+export { IconPowerOutage } from './PowerOutage'
 export { IconShieldAlert } from './ShieldAlert'
+export { IconWaterOutage } from './WaterOutage'
 export { IconComponent } from './types'

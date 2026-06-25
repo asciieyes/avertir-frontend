@@ -7,6 +7,7 @@ export const NORMAL_LIGHT_THEME = {
         backgroundContrast: '#000000',
         backgroudSecondary: '#EFEFEF',
         backgroundTertiary: '#FAFAFA',
+        backgroundTinted: '#F9F0F3',
         textPrimary: '#000000',
         textPrimaryInverse: '#FFFFFF',
         textSecondary: '#8C8C8C',

@@ -90,10 +90,39 @@ export interface components {
             detail?: components["schemas"]["ValidationError"][];
         };
         /**
+         * IncidentStatus
+         * @enum {string}
+         */
+        IncidentStatus: "ONGOING" | "RESOLVED";
+        /**
+         * IncidentType
+         * @enum {string}
+         */
+        IncidentType: "WATER_OUTAGE" | "POWER_OUTAGE";
+        /**
          * Language
          * @enum {string}
          */
         Language: "en";
+        /** RawIncident */
+        RawIncident: {
+            /** Id */
+            id: string;
+            type: components["schemas"]["IncidentType"];
+            /**
+             * Start Date
+             * Format: date-time
+             */
+            start_date: string;
+            /** End Date */
+            end_date?: string | null;
+            /** Data Source Url */
+            data_source_url: string;
+            status: components["schemas"]["IncidentStatus"];
+            impacted_city: components["schemas"]["City"];
+            /** Raw Impacted Addresses List */
+            raw_impacted_addresses_list: string;
+        };
         /** RegistrationRequestBody */
         RegistrationRequestBody: {
             /** Notificationtoken */
@@ -216,7 +245,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": unknown;
+                    "application/json": components["schemas"]["RawIncident"][];
                 };
             };
         };
