@@ -6,22 +6,27 @@ import { useStyles } from '@/shared/styles'
 import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { AppLanguage } from '@/app/modules/i18n'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { AddressItem } from '../components/AddressItem'
 import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 import { initializeNotifications } from '@/app/modules/push-notifications'
 import { useSnackbarsStore } from '@/app/modules/snackbars'
 import { AppButton } from '@/shared/ui-kit/AppButton'
-import { useAddressSelection } from '../hooks/address-selection'
 import { NAVIGATOR_NAMES } from '@/app/utils/navigation/constants'
 import { useAddressesQuery } from '../api/addresses'
 import { useRegistrationMutation } from '../api/registration'
 import { tryCatchAsync } from '@/shared/result-pattern'
 import { defaultAppStorage, secureAppStorage } from '@/app/utils/storage'
+import { AppLogger } from '@/app/utils/logging'
+import { useAddressSelection } from '../hooks/address-selection'
+import { useDeviceTimezone } from '../hooks/timezone'
 
 export type AddressSetupPageParams = {
     city: City
 }
+
+const logger = new AppLogger('app/onboarding/address-setup')
 
 export function AddressSetupPage({
     route,
@@ -30,7 +35,9 @@ export function AddressSetupPage({
 
     const styles = useStyles(stylesheet)
 
-    const [translate] = useTranslation()
+    const [translate, i18n] = useTranslation()
+
+    const { deviceTimezone } = useDeviceTimezone()
 
     const { reset } = useNavigation()
 
@@ -52,11 +59,47 @@ export function AddressSetupPage({
     } = useAddressSelection(addressesQuery.data?.addressSuggestions)
 
     async function handleSave() {
+        const language = i18n.language as AppLanguage
+
+        if (!deviceTimezone) {
+            logger.logError('Failed to get device timezone')
+
+            showSnackbar({
+                text: translate('onboarding.addressSetupPage.timezoneError'),
+                variant: 'critical',
+                durationMilliseconds: 3500,
+            })
+
+            return
+        }
+
+        logger.setTag('timezone', deviceTimezone)
+        logger.setTag('language', language)
+        logger.setContext('device', { timezone: deviceTimezone })
+        logger.setContext('user', { language })
+
         const notificationsResult = await initializeNotifications()
 
-        if (!notificationsResult.ok) {
+        if (
+            !notificationsResult.ok &&
+            notificationsResult.error.name === 'permission-denied-error'
+        ) {
             showSnackbar({
                 text: translate('onboarding.addressSetupPage.permissionDeniedError'),
+                variant: 'critical',
+                durationMilliseconds: 3500,
+            })
+
+            return
+        }
+
+        if (!notificationsResult.ok) {
+            logger.logError(
+                `${notificationsResult.error.name}: ${notificationsResult.error.debugMessage}`,
+            )
+
+            showSnackbar({
+                text: translate('onboarding.addressSetupPage.genericError'),
                 variant: 'critical',
                 durationMilliseconds: 3500,
             })
@@ -71,6 +114,8 @@ export function AddressSetupPage({
                 body: {
                     notificationToken,
                     subscribedAddresses: selectedAddresses,
+                    appLanguage: language,
+                    deviceTimezone,
                 },
             }),
         )
@@ -84,6 +129,9 @@ export function AddressSetupPage({
 
             return
         }
+
+        logger.setContext('user', { userId: registrationResult.value.newUserId })
+        logger.logInfo('Successful registration')
 
         await defaultAppStorage.setMultipleItems({
             isOnboardingCompleted: true,

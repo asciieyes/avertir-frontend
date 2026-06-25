@@ -14,6 +14,7 @@ export interface AppLocale {
                 saveButton: string
                 permissionDeniedError: string
                 genericError: string
+                timezoneError: string
             }
         }
 

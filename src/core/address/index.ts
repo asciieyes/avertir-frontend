@@ -1,1 +1,1 @@
-export { CITIES } from './constants/cities'
+export { CITY_LIST } from './constants/cities'

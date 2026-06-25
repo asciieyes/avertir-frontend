@@ -9,8 +9,9 @@
                 "heading": "Add an address",
                 "searchInputPlaceholder": "Street name, number",
                 "saveButton": "Save",
-                "permissionDeniedError": "You have to allow notifications",
-                "genericError": "An unexpected error occurred"
+                "permissionDeniedError": "You have to allow notifications. Reset the app permissions and try again",
+                "genericError": "An unexpected error occurred",
+                "timezoneError": "Failed to get your device timezone"
             }
         },
         "cities": {
