@@ -2,14 +2,14 @@ import { AppText } from '@/shared/ui-kit/AppText'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { Incident } from '@/core/incidents/types'
+import { DetailedIncident } from '@/core/incidents'
 import { IncidentCard } from '../components/IncidentCard'
 
 // TODO: replace with incidents loaded from the API (data loading out of scope)
 const HOUR = 60 * 60 * 1000
 const now = Date.now()
 
-const SAMPLE_INCIDENTS: Incident[] = [
+const SAMPLE_INCIDENTS: DetailedIncident[] = [
     {
         id: '1',
         type: 'WATER_OUTAGE',
@@ -43,6 +43,34 @@ const SAMPLE_INCIDENTS: Incident[] = [
                 country: 'Serbia',
                 street: 'Terazije',
                 addressNumber: '31',
+            },
+            {
+                id: 'a3',
+                city: 'Belgrade',
+                country: 'Serbia',
+                street: 'Knez Mihailova',
+                addressNumber: '4',
+            },
+            {
+                id: 'a4',
+                city: 'Belgrade',
+                country: 'Serbia',
+                street: 'Cara Dušana',
+                addressNumber: '12',
+            },
+            {
+                id: 'a5',
+                city: 'Belgrade',
+                country: 'Serbia',
+                street: 'Kralja Petra',
+                addressNumber: '8',
+            },
+            {
+                id: 'a6',
+                city: 'Belgrade',
+                country: 'Serbia',
+                street: 'Skadarska',
+                addressNumber: '29',
             },
         ],
     },
@@ -107,6 +135,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         incidentsList: {
-            gap: 14,
+            gap: 8,
         },
     })
