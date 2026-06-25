@@ -11,7 +11,7 @@ type DefaultStorageData = {
 }
 
 type SecureStoragedata = {
-    guestKey: string
+    sessionToken: string
 }
 
 export const defaultAppStorage = new DefaultStorage<DefaultStorageData>()

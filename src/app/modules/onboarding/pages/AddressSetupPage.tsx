@@ -138,7 +138,7 @@ export function AddressSetupPage({
             notificationToken,
             subscribedAddresses: selectedAddresses,
         })
-        await secureAppStorage.setItem('guestKey', registrationResult.value.guestKey)
+        await secureAppStorage.setItem('sessionToken', registrationResult.value.sessionToken)
 
         reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
     }
