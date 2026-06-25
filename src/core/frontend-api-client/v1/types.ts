@@ -103,7 +103,7 @@ export interface components {
          * Language
          * @enum {string}
          */
-        Language: "en";
+        Language: "en-US";
         /** RawIncident */
         RawIncident: {
             /** Id */

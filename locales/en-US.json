@@ -14,9 +14,15 @@
                 "timezoneError": "Failed to get your device timezone"
             }
         },
+
         "cities": {
             "Belgrade": "Belgrade",
             "Amsterdam": "Amsterdam"
+        },
+
+        "incidentCard": {
+            "dateLabelNow": "Now",
+            "dateLabelToday": "Today",
         }
     }
 }

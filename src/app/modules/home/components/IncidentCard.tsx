@@ -1,6 +1,10 @@
 import { StyleSheet, View } from 'react-native'
-import { Incident } from '@/core/incidents/types'
-import { getIncidentSchedule } from '@/core/incidents/incident-schedule'
+import {
+    DetailedIncident,
+    getIncidentTime,
+    IncidentDateLabelType,
+    IncidentType,
+} from '@/core/incidents'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { useAppTheme } from '@/shared/theme'
 import { AppText } from '@/shared/ui-kit/AppText'
@@ -10,51 +14,78 @@ import {
     IconPowerOutage,
     IconWaterOutage,
 } from '@/shared/ui-kit/icons'
+import { useDeviceTimezone } from '@/shared/utils/timezone'
+import { useTranslation } from 'react-i18next'
 
 export interface IncidentCardProps {
-    incident: Incident
+    incident: DetailedIncident
 }
 
-const INCIDENT_TYPE_ICONS: Record<Incident['type'], IconComponent> = {
+const INCIDENT_TYPE_ICONS: Record<IncidentType, IconComponent> = {
     WATER_OUTAGE: IconWaterOutage,
     POWER_OUTAGE: IconPowerOutage,
 }
 
+const INCIDENT_DATE_LABEL_TRANSLATION_KEYS = {
+    [IncidentDateLabelType.NOW]: 'incidentCard.dateLabelNow',
+    [IncidentDateLabelType.TODAY]: 'incidentCard.dateLabelToday', // TODO: move to core?
+} as const
+
 export function IncidentCard({ incident }: IncidentCardProps) {
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
+    const [translate] = useTranslation()
 
-    const TypeIcon = INCIDENT_TYPE_ICONS[incident.type]
+    const timezone = useDeviceTimezone()
+
+    const IncidentTypeIcon = INCIDENT_TYPE_ICONS[incident.type]
+
     const address = incident.impactedAddresses[0]
     const addressTitle = address
         ? [address.street, address.addressNumber].filter(Boolean).join(' ')
         : incident.impactedCity
 
-    const { dateLabel, isHappeningNow, timeRange } = getIncidentSchedule(incident)
+    const { dateLabelType, formattedDate, timeRange } = getIncidentTime(
+        incident,
+        'en-US', // TODO: pass a language
+        timezone ?? 'UTC',
+    )
+
+    const dateLabel =
+        dateLabelType === IncidentDateLabelType.BASIC_DATE
+            ? formattedDate
+            : translate(INCIDENT_DATE_LABEL_TRANSLATION_KEYS[dateLabelType])
 
     return (
         <View style={styles.card}>
             <View style={styles.header}>
-                <TypeIcon color={theme.colors.textPrimary} />
+                <IncidentTypeIcon color={theme.colors.textPrimary} />
+
                 <AppText style={styles.title}>{addressTitle}</AppText>
             </View>
 
             <View style={styles.details}>
                 <AppText style={styles.city}>{incident.impactedCity}</AppText>
 
-                <View style={styles.schedule}>
+                <View style={styles.dateTimeRow}>
                     <IconClock
                         color={
-                            isHappeningNow
+                            dateLabelType === IncidentDateLabelType.NOW
                                 ? theme.colors.critical
                                 : theme.colors.textPrimary
                         }
                     />
+
                     <AppText
-                        style={[styles.dateLabel, isHappeningNow && styles.dateLabelNow]}
+                        style={[
+                            styles.dateLabel,
+                            dateLabelType === IncidentDateLabelType.NOW &&
+                                styles.dateLabelNow,
+                        ]}
                     >
                         {dateLabel}
                     </AppText>
+
                     <AppText style={styles.timeRange}>{timeRange}</AppText>
                 </View>
             </View>
@@ -83,11 +114,9 @@ const stylesheet = ({ theme }: StylesParameters) =>
             color: theme.colors.textPrimary,
         },
 
-        // Aligned under the title text (icon width + header gap)
         details: {
-            marginTop: 8,
+            marginTop: 4,
             marginLeft: 30,
-            gap: 8,
         },
 
         city: {
@@ -95,14 +124,13 @@ const stylesheet = ({ theme }: StylesParameters) =>
             color: theme.colors.textSecondary,
         },
 
-        schedule: {
+        dateTimeRow: {
             flexDirection: 'row',
             alignItems: 'center',
             gap: 6,
+            marginTop: 14,
         },
 
-        // Reserve a fixed width so the time range starts at the same position
-        // regardless of how long the date label ("Now" / "Today" / a date) is
         dateLabel: {
             minWidth: 64,
             color: theme.colors.textPrimary,
@@ -114,5 +142,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         timeRange: {
             color: theme.colors.textPrimary,
+            fontFamily: theme.fonts.primaryRegular,
         },
     })

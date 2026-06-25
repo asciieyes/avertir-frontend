@@ -19,7 +19,12 @@ export interface AppLocale {
         }
 
         cities: Record<City, string>
+
+        incidentCard: {
+            dateLabelNow: string
+            dateLabelToday: string
+        }
     }
 }
 
-export type AppLanguage = 'en'
+export type AppLanguage = 'en-US'

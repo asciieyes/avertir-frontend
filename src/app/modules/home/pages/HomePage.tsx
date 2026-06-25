@@ -13,7 +13,7 @@ const SAMPLE_INCIDENTS: Incident[] = [
     {
         id: '1',
         type: 'WATER_OUTAGE',
-        startDate: new Date(now - HOUR).toISOString(),
+        startDate: '2026-06-25T06:00:00Z',
         endDate: new Date(now + 2 * HOUR).toISOString(),
         dataSourceUrl: 'https://example.com',
         status: 'ONGOING',
