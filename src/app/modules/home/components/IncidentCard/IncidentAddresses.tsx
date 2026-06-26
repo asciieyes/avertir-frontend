@@ -25,7 +25,9 @@ export function IncidentAddresses({ incident }: { incident: DetailedIncident }) 
     if (visibleAddresses.length == 0) {
         return (
             <View style={styles.addresses}>
-                <AppText style={styles.title}>{ translate(`cities.${incident.impactedCity}`) }</AppText>
+                <AppText style={styles.title}>
+                    {translate(`cities.${incident.impactedCity}`)}
+                </AppText>
             </View>
         )
     }

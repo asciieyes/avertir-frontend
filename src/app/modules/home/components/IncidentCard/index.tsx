@@ -61,7 +61,9 @@ export function IncidentCard({ incident }: IncidentCardProps) {
             </View>
 
             <View style={styles.details}>
-                <AppText style={styles.city}>{translate(`cities.${incident.impactedCity}`)}</AppText>
+                <AppText style={styles.city}>
+                    {translate(`cities.${incident.impactedCity}`)}
+                </AppText>
 
                 <View style={styles.dateTimeRow}>
                     <IconClock

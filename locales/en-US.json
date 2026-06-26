@@ -22,7 +22,7 @@
 
         "incidentCard": {
             "dateLabelNow": "Now",
-            "dateLabelToday": "Today",
+            "dateLabelToday": "Today"
         }
     }
 }

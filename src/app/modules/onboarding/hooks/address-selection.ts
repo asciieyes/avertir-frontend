@@ -2,9 +2,7 @@ import { Address } from '@/core/address'
 import { useState } from 'react'
 
 export function useAddressSelection(addresses: Address[] | undefined) {
-    const [selectedAddresses, setSelectedAddresses] = useState<Address[]>(
-        [],
-    )
+    const [selectedAddresses, setSelectedAddresses] = useState<Address[]>([])
     function selectAddress(addressToSelect: Address) {
         setSelectedAddresses([...selectedAddresses, addressToSelect])
     }

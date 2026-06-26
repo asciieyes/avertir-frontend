@@ -14,9 +14,7 @@ export function HomePage() {
                         Incidents
                     </AppText>
 
-                    <View style={styles.incidentsList}>
-
-                    </View>
+                    <View style={styles.incidentsList}></View>
                 </View>
             </SafeAreaView>
         </View>

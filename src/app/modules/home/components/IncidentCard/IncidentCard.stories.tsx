@@ -12,7 +12,9 @@ function makeAddressMock(
     return { city: City.AMSTERDAM, country: Country.NETHERLANDS, ...address }
 }
 
-function makeIncidentMock(overrides: Partial<DetailedIncident> = {}): DetailedIncident {
+function makeIncidentMock(
+    overrides: Partial<DetailedIncident> = {},
+): DetailedIncident {
     return {
         id: '1',
         type: IncidentType.WATER_OUTAGE,
@@ -82,7 +84,11 @@ export const TwoAddresses: Story = {
         incident: makeIncidentMock({
             impactedAddresses: [
                 makeAddressMock({ id: 'a1', street: 'Plein', addressNumber: '5' }),
-                makeAddressMock({ id: 'a2', street: 'Museumstraat', addressNumber: '31' }),
+                makeAddressMock({
+                    id: 'a2',
+                    street: 'Museumstraat',
+                    addressNumber: '31',
+                }),
             ],
         }),
     },
@@ -94,10 +100,26 @@ export const ManyAddresses: Story = {
         incident: makeIncidentMock({
             impactedAddresses: [
                 makeAddressMock({ id: 'a1', street: 'Plein', addressNumber: '31' }),
-                makeAddressMock({ id: 'a2', street: 'Knez Mihailova', addressNumber: '4' }),
-                makeAddressMock({ id: 'a3', street: 'Cara Dušana', addressNumber: '12' }),
-                makeAddressMock({ id: 'a4', street: 'Kralja Petra', addressNumber: '8' }),
-                makeAddressMock({ id: 'a5', street: 'Skadarska', addressNumber: '29' }),
+                makeAddressMock({
+                    id: 'a2',
+                    street: 'Knez Mihailova',
+                    addressNumber: '4',
+                }),
+                makeAddressMock({
+                    id: 'a3',
+                    street: 'Cara Dušana',
+                    addressNumber: '12',
+                }),
+                makeAddressMock({
+                    id: 'a4',
+                    street: 'Kralja Petra',
+                    addressNumber: '8',
+                }),
+                makeAddressMock({
+                    id: 'a5',
+                    street: 'Skadarska',
+                    addressNumber: '29',
+                }),
             ],
         }),
     },
@@ -118,7 +140,11 @@ export const LongAddressNames: Story = {
                     street: 'Bulevar Zorana Đinđića novi gradski prolaz',
                     addressNumber: '64a',
                 }),
-                makeAddressMock({ id: 'a3', street: 'Cara Dušana', addressNumber: '12' }),
+                makeAddressMock({
+                    id: 'a3',
+                    street: 'Cara Dušana',
+                    addressNumber: '12',
+                }),
             ],
         }),
     },

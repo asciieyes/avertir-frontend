@@ -1,14 +1,13 @@
-import { Address, City } from "@/core/address"
-
+import { Address, City } from '@/core/address'
 
 export enum IncidentStatus {
     ONGOING = 'ONGOING',
-    RESOLVED = 'RESOLVED'
+    RESOLVED = 'RESOLVED',
 }
 
 export enum IncidentType {
     WATER_OUTAGE = 'WATER_OUTAGE',
-    POWER_OUTAGE = 'POWER_OUTAGE'
+    POWER_OUTAGE = 'POWER_OUTAGE',
 }
 
 export interface Incident {

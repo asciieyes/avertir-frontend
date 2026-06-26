@@ -1,11 +1,11 @@
 export enum Country {
     SERBIA = 'SERBIA',
-    NETHERLANDS = 'NETHERLANDS'
+    NETHERLANDS = 'NETHERLANDS',
 }
 
 export enum City {
     BELGRADE = 'BELGRADE',
-    AMSTERDAM = 'AMSTERDAM'
+    AMSTERDAM = 'AMSTERDAM',
 }
 
 export interface Address {

@@ -6,7 +6,7 @@ import { Incident } from './types'
 export enum IncidentDateLabelType {
     NOW = 'NOW',
     TODAY = 'TODAY',
-    BASIC_DATE = 'BASIC_DATE'
+    BASIC_DATE = 'BASIC_DATE',
 }
 
 export interface IncidentTime {
@@ -35,7 +35,11 @@ function formatTime(date: Date) {
 }
 
 function formatDate(date: Date, locale: string, timeZone: TimezoneName) {
-    return date.toLocaleDateString(locale, { month: 'long', day: 'numeric', timeZone })
+    return date.toLocaleDateString(locale, {
+        month: 'long',
+        day: 'numeric',
+        timeZone,
+    })
 }
 
 /**

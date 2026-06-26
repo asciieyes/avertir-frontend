@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react"
-import { getTimeZone } from "react-native-localize"
+import { useEffect, useState } from 'react'
+import { getTimeZone } from 'react-native-localize'
 
 /**
  * IANA timezone name
