@@ -1,11 +1,11 @@
-import { FrontendApiAddress } from '@/core/frontend-api-client/v1'
+import { Address } from '@/core/address'
 import { DefaultStorage } from './default-storage'
 import { SecureStorage } from './secure-storage'
 
 export { useAppStorageItem } from './hooks'
 
 type DefaultStorageData = {
-    subscribedAddresses: FrontendApiAddress[]
+    subscribedAddresses: Address[]
     isOnboardingCompleted: boolean
     notificationToken: string
 }

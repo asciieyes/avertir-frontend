@@ -1,10 +1,10 @@
+import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 import {
     DetailedIncident,
-    getIncidentTime,
-    IncidentDateLabelType,
     IncidentType,
 } from '@/core/incidents'
+import { getIncidentTime, IncidentDateLabelType } from '@/core/features/user-incidents-listing'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { useAppTheme } from '@/shared/theme'
 import { AppText } from '@/shared/ui-kit/AppText'
@@ -15,7 +15,6 @@ import {
     IconWaterOutage,
 } from '@/shared/ui-kit/icons'
 import { useDeviceTimezone } from '@/shared/utils/timezone'
-import { useTranslation } from 'react-i18next'
 import { IncidentAddresses } from './IncidentAddresses'
 
 export interface IncidentCardProps {

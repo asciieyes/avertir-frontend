@@ -1,7 +1,5 @@
+import { Incident } from '@/core/incidents'
 import { TimezoneName } from '@/shared/utils/timezone'
-import { Incident } from './types'
-
-// TODO: move to a feature
 
 export enum IncidentDateLabelType {
     NOW = 'NOW',
@@ -46,7 +44,7 @@ function formatDate(date: Date, locale: string, timeZone: TimezoneName) {
  * Derives display-ready schedule info for an incident. Dates are stored in UTC
  * and converted to the device's local time by the platform formatters.
  */
-export function getIncidentTime(
+export function formatIncidentTime(
     incident: Incident,
     locale: string,
     timezone: TimezoneName,

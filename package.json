@@ -10,7 +10,7 @@
         "format": "prettier -w .",
         "lint": "eslint src --fix",
         "type-check": "tsc --noEmit",
-        "generate-openapi-types": "npx openapi-typescript $API_SCHEMA_URL -o ./src/core/frontend-api-client/v1/types.ts",
+        "generate-openapi-types": "npx openapi-typescript $API_SCHEMA_URL -o ./src/shared/frontend-api-client/v1/types.ts",
         "storybook-generate": "sb-rn-get-stories",
         "storybook": "EXPO_PUBLIC_STORYBOOK_ENABLED='true' expo start",
         "storybook:ios": "EXPO_PUBLIC_STORYBOOK_ENABLED='true' expo ios",
