@@ -2,7 +2,7 @@ import { StyleSheet, View } from 'react-native'
 import { Address } from '@/core/address'
 import { DetailedIncident } from '@/core/incidents'
 import { StylesParameters, useStyles } from '@/shared/styles'
-import { AppText } from '@/shared/ui-kit/AppText'
+import { AppText } from '@/ui-kit/AppText'
 import { useTranslation } from 'react-i18next'
 
 const VISIBLE_ADDRESSES_LIMIT = 2

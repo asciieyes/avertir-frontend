@@ -1,4 +1,4 @@
-import { AppSnackbarsContainer } from '@/shared/ui-kit/AppSnackbar/AppSnackbarsContainer'
+import { AppSnackbarsContainer } from '@/ui-kit/AppSnackbar/AppSnackbarsContainer'
 import { useSnackbarsStore } from '../stores'
 
 export function SnackbarsView() {

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { StyleSheet } from 'react-native'
-import { AppTheme, useAppTheme } from '@/shared/theme'
+import { AppTheme, useAppTheme } from '@/app/utils/theme'
 
 export interface StylesParameters {
     theme: AppTheme

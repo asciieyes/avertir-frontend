@@ -12,8 +12,8 @@ import Animated, {
     withTiming,
 } from 'react-native-reanimated'
 import { StylesParameters, useStyles } from '@/shared/styles'
-import { useAppTheme } from '@/shared/theme'
-import { IconLoader } from '@/shared/ui-kit/icons'
+import { useAppTheme } from '@/app/utils/theme'
+import { IconLoader } from '@/ui-kit/icons'
 
 interface AppButtonProps {
     children: ReactNode

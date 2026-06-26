@@ -6,14 +6,14 @@ import {
 } from '@/core/incidents'
 import { getIncidentTime, IncidentDateLabelType } from '@/core/features/user-incidents-listing'
 import { StylesParameters, useStyles } from '@/shared/styles'
-import { useAppTheme } from '@/shared/theme'
-import { AppText } from '@/shared/ui-kit/AppText'
+import { useAppTheme } from '@/app/utils/theme'
+import { AppText } from '@/ui-kit/AppText'
 import {
     IconClock,
     IconComponent,
     IconPowerOutage,
     IconWaterOutage,
-} from '@/shared/ui-kit/icons'
+} from '@/ui-kit/icons'
 import { useDeviceTimezone } from '@/shared/utils/timezone'
 import { IncidentAddresses } from './IncidentAddresses'
 

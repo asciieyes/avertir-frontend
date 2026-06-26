@@ -1,5 +1,5 @@
 import { create } from 'zustand'
-import { AppSnackbarPayload } from '@/shared/ui-kit/AppSnackbar/AppSnackbar'
+import { AppSnackbarPayload } from '@/ui-kit/AppSnackbar/AppSnackbar'
 import { CreateSnackbarPayload } from '../types'
 
 export const useSnackbarsStore = create<{

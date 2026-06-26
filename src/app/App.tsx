@@ -1,3 +1,4 @@
+import { useFonts } from 'expo-font'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import {
     MutationCache,
@@ -5,9 +6,9 @@ import {
     QueryClient,
     QueryClientProvider,
 } from '@tanstack/react-query'
-import { AppThemeContextProvider } from '@/shared/theme'
-import { useAppFonts } from '@/shared/fonts'
 import { formatErrorForLogging } from '@/shared/logging'
+import { FONTS } from '@/ui-kit/tokens'
+import { AppThemeContextProvider } from '@/app/utils/theme'
 import { Navigation } from '@/app/utils/navigation/initialize'
 import { AppLogger } from '@/app/utils/logging'
 
@@ -41,7 +42,7 @@ const queryClient = new QueryClient({
 })
 
 export default function App() {
-    const { areFontsLoaded } = useAppFonts()
+    const [areFontsLoaded] = useFonts(FONTS)
 
     if (!areFontsLoaded) {
         return <></>

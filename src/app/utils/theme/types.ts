@@ -1,4 +1,4 @@
-import { NORMAL_LIGHT_THEME } from './constants/normal-light-theme'
+import { NORMAL_LIGHT_THEME } from "@/ui-kit/tokens"
 
 export type AppTheme = typeof NORMAL_LIGHT_THEME
 

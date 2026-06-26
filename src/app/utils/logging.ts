@@ -1,5 +1,5 @@
+import { Language } from '@/core/i18n'
 import { Logger } from '@/shared/logging'
-import { AppLanguage } from '@/app/modules/i18n'
 import { TimezoneName } from '@/shared/utils/timezone'
 
 export type AppLoggingAttributes = Partial<{
@@ -12,12 +12,12 @@ export type AppLoggingAttributes = Partial<{
 
     userId: number
 
-    language: AppLanguage
+    language: Language
 }>
 
 export type AppLoggingTags = Partial<{
     timezone: TimezoneName
-    language: AppLanguage
+    language: Language
 }>
 
 export const AppLogger = Logger<AppLoggingAttributes, AppLoggingTags>

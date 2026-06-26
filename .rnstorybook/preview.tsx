@@ -1,13 +1,14 @@
+import { useFonts } from 'expo-font'
 import { View } from 'react-native'
 import { type Preview } from '@storybook/react-native'
-import { AppThemeContextProvider } from '@/shared/theme'
-import { useAppFonts } from '@/shared/fonts'
+import { FONTS } from '@/ui-kit/tokens'
+import { AppThemeContextProvider } from '@/app/utils/theme'
 
 const preview: Preview = {
     parameters: {},
     decorators: [
         Story => {
-            useAppFonts()
+            useFonts(FONTS)
 
             return (
                 <AppThemeContextProvider>

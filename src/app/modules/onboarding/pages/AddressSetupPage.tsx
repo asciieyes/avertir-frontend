@@ -1,19 +1,19 @@
 import { getTimeZone } from 'react-native-localize'
-import { AppText } from '@/shared/ui-kit/AppText'
-import { AppTextInput } from '@/shared/ui-kit/AppTextInput'
+import { AppText } from '@/ui-kit/AppText'
+import { AppTextInput } from '@/ui-kit/AppTextInput'
 import { useDebouncedValue } from '@/app/utils/debounce'
 import { useStyles } from '@/shared/styles'
 import { City } from '@/core/address'
 import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { AppLanguage } from '@/app/modules/i18n'
+import { Language } from '@/core/i18n'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { AddressItem } from '../components/AddressItem'
 import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 import { initializeNotifications } from '@/app/modules/push-notifications'
 import { useSnackbarsStore } from '@/app/modules/snackbars'
-import { AppButton } from '@/shared/ui-kit/AppButton'
+import { AppButton } from '@/ui-kit/AppButton'
 import { NAVIGATOR_NAMES } from '@/app/utils/navigation/constants'
 import { useAddressesQuery } from '../api/addresses'
 import { useRegistrationMutation } from '../api/registration'
@@ -58,7 +58,7 @@ export function AddressSetupPage({
     } = useAddressSelection(addressesQuery.data)
 
     async function handleSave() {
-        const language = i18n.language as AppLanguage
+        const language = i18n.language as Language // TODO: manage typed language in a store
 
         const deviceTimezone = getTimeZone() as TimezoneName // TODO: validate instead of naive casting
 

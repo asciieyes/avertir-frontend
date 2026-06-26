@@ -1,4 +1,4 @@
-import { useAppTheme } from '@/shared/theme'
+import { useAppTheme } from '@/app/utils/theme'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { Image, StyleSheet, View } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient'

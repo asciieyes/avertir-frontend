@@ -1,6 +1,6 @@
 import { createContext, ReactNode, useContext } from 'react'
+import { NORMAL_LIGHT_THEME } from '@/ui-kit/tokens'
 import { AppThemeContextData } from './types'
-import { NORMAL_LIGHT_THEME } from './constants/normal-light-theme'
 
 export { AppTheme } from './types'
 

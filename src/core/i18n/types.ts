@@ -1,6 +1,6 @@
 import { City } from '@/core/address/types'
 
-export interface AppLocale {
+export interface Locale {
     translation: {
         onboarding: {
             welcomePage: {
@@ -27,4 +27,4 @@ export interface AppLocale {
     }
 }
 
-export type AppLanguage = 'en-US'
+export type Language = 'en-US'

@@ -1,4 +1,10 @@
-import { SUISSE_INTL_BOLD, SUISSE_INTL_REGULAR } from '@/shared/fonts'
+export const SUISSE_INTL_BOLD = 'SuisseIntl-Bold'
+export const SUISSE_INTL_REGULAR = 'SuisseIntl-Regular'
+
+export const FONTS = {
+    [SUISSE_INTL_BOLD]: require('@assets/fonts/suisse-intl-bold.ttf'),
+    [SUISSE_INTL_REGULAR]: require('@assets/fonts/suisse-intl-regular.ttf'),
+}
 
 export const NORMAL_LIGHT_THEME = {
     colors: {

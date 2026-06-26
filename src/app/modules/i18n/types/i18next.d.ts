@@ -1,8 +1,8 @@
 import 'i18next'
-import { AppLocale } from './index.js'
+import { Locale } from '@/core/i18n'
 
 declare module 'i18next' {
     interface CustomTypeOptions {
-        resources: AppLocale
+        resources: Locale
     }
 }

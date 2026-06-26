@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { AppButton } from '@/shared/ui-kit/AppButton'
+import { AppButton } from '@/ui-kit/AppButton'
 import { SnackbarsView } from './SnackbarsView'
 import { useSnackbarsStore } from '../stores'
 import { CreateSnackbarPayload } from '../types'
