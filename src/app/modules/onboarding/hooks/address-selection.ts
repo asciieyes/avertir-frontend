@@ -1,14 +1,14 @@
-import { FrontendApiAddress } from '@/core/frontend-api-client/v1'
+import { Address } from '@/core/address'
 import { useState } from 'react'
 
-export function useAddressSelection(addresses: FrontendApiAddress[] | undefined) {
-    const [selectedAddresses, setSelectedAddresses] = useState<FrontendApiAddress[]>(
+export function useAddressSelection(addresses: Address[] | undefined) {
+    const [selectedAddresses, setSelectedAddresses] = useState<Address[]>(
         [],
     )
-    function selectAddress(addressToSelect: FrontendApiAddress) {
+    function selectAddress(addressToSelect: Address) {
         setSelectedAddresses([...selectedAddresses, addressToSelect])
     }
-    function unselectedAddress(addressToUnselected: FrontendApiAddress) {
+    function unselectedAddress(addressToUnselected: Address) {
         setSelectedAddresses(
             selectedAddresses.filter(
                 address => addressToUnselected.id !== address.id,

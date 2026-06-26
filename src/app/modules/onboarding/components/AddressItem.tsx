@@ -1,18 +1,19 @@
+import { useTranslation } from 'react-i18next'
 import Animated, {
     useSharedValue,
     useAnimatedStyle,
     interpolate,
     withSpring,
 } from 'react-native-reanimated'
+import { Address } from '@/core/address'
 import { AppText } from '@/shared/ui-kit/AppText'
-import { FrontendApiAddress } from '@/core/frontend-api-client/v1'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { Pressable, StyleSheet } from 'react-native'
 import { useAppTheme } from '@/shared/theme'
 import { IconClose, IconPlus } from '@/shared/ui-kit/icons'
 
 interface AddressItemProps {
-    address: FrontendApiAddress
+    address: Address
     isSelected: boolean
     onIsSelectedChange: (isSelected: boolean) => void
 }
@@ -24,6 +25,8 @@ export function AddressItem({
 }: AddressItemProps) {
     const { theme } = useAppTheme()
     const styles = useStyles(stylesheet)
+
+    const [translate] = useTranslation()
 
     const pressAnimation = useSharedValue(1)
     function handlePressIn() {
@@ -72,7 +75,7 @@ export function AddressItem({
                     numberOfLines={1}
                     ellipsizeMode="tail"
                 >
-                    {address.city},{' '}
+                    {translate(`cities.${address.city}`)},{' '}
                     {address.street +
                         (address.addressNumber ? `, ${address.addressNumber}` : '')}
                 </AppText>

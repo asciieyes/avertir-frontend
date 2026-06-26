@@ -2,8 +2,8 @@ import { getTimeZone } from 'react-native-localize'
 import { AppText } from '@/shared/ui-kit/AppText'
 import { AppTextInput } from '@/shared/ui-kit/AppTextInput'
 import { useDebouncedValue } from '@/app/utils/debounce'
-import { City } from '@/core/frontend-api-client/v1'
 import { useStyles } from '@/shared/styles'
+import { City } from '@/core/address'
 import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -21,7 +21,7 @@ import { tryCatchAsync } from '@/shared/result-pattern'
 import { defaultAppStorage, secureAppStorage } from '@/app/utils/storage'
 import { AppLogger } from '@/app/utils/logging'
 import { useAddressSelection } from '../hooks/address-selection'
-import { TimezoneName } from '@/shared/types'
+import { TimezoneName } from '@/shared/utils/timezone'
 
 export type AddressSetupPageParams = {
     city: City
@@ -55,7 +55,7 @@ export function AddressSetupPage({
         notSelectedFetchedAddresses,
         selectAddress,
         unselectedAddress,
-    } = useAddressSelection(addressesQuery.data?.addressSuggestions)
+    } = useAddressSelection(addressesQuery.data)
 
     async function handleSave() {
         const language = i18n.language as AppLanguage

@@ -16,8 +16,8 @@
         },
 
         "cities": {
-            "Belgrade": "Belgrade",
-            "Amsterdam": "Amsterdam"
+            "BELGRADE": "Belgrade",
+            "AMSTERDAM": "Amsterdam"
         },
 
         "incidentCard": {

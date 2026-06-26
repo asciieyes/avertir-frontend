@@ -1,4 +1,4 @@
-import { City } from '@/core/frontend-api-client/v1'
+import { City } from "@/core/address/types"
 
 export interface AppLocale {
     translation: {

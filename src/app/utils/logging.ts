@@ -1,6 +1,6 @@
 import { Logger } from '@/shared/logging'
-import { TimezoneName } from '@/shared/types'
 import { AppLanguage } from '@/app/modules/i18n'
+import { TimezoneName } from '@/shared/utils/timezone'
 
 export type AppLoggingAttributes = Partial<{
     queryError: unknown

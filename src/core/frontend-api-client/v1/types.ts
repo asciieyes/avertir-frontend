@@ -68,15 +68,18 @@ export interface components {
          * City
          * @enum {string}
          */
-        City: "Belgrade" | "Amsterdam";
+        City: "BELGRADE" | "AMSTERDAM";
+        /**
+         * Country
+         * @enum {string}
+         */
+        Country: "SERBIA" | "NETHERLANDS";
         /** FrontendApiAddress */
         FrontendApiAddress: {
             /** Id */
             id: string;
-            /** City */
-            city: string;
-            /** Country */
-            country: string;
+            city: components["schemas"]["City"];
+            country: components["schemas"]["Country"];
             /** Street */
             street: string;
             /** Addressnumber */

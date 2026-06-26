@@ -1,5 +1,4 @@
 import { StyleSheet, View } from 'react-native'
-import { Address } from '@/core/address'
 import {
     DetailedIncident,
     getIncidentTime,
@@ -17,6 +16,7 @@ import {
 } from '@/shared/ui-kit/icons'
 import { useDeviceTimezone } from '@/shared/utils/timezone'
 import { useTranslation } from 'react-i18next'
+import { IncidentAddresses } from './IncidentAddresses'
 
 export interface IncidentCardProps {
     incident: DetailedIncident
@@ -32,12 +32,6 @@ const INCIDENT_DATE_LABEL_TRANSLATION_KEYS = {
     [IncidentDateLabelType.TODAY]: 'incidentCard.dateLabelToday', // TODO: move to core?
 } as const
 
-const VISIBLE_ADDRESSES_LIMIT = 2
-
-function formatAddressTitle(address: Address) {
-    return [address.street, address.addressNumber].filter(Boolean).join(' ')
-}
-
 export function IncidentCard({ incident }: IncidentCardProps) {
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
@@ -46,13 +40,6 @@ export function IncidentCard({ incident }: IncidentCardProps) {
     const timezone = useDeviceTimezone()
 
     const IncidentTypeIcon = INCIDENT_TYPE_ICONS[incident.type]
-
-    const visibleAddresses = incident.impactedAddresses.slice(
-        0,
-        VISIBLE_ADDRESSES_LIMIT,
-    )
-    const hiddenAddressesCount =
-        incident.impactedAddresses.length - visibleAddresses.length
 
     const { dateLabelType, formattedDate, timeRange } = getIncidentTime(
         incident,
@@ -70,34 +57,11 @@ export function IncidentCard({ incident }: IncidentCardProps) {
             <View style={styles.header}>
                 <IncidentTypeIcon color={theme.colors.textPrimary} />
 
-                <View style={styles.addresses}>
-                    {visibleAddresses.length > 0 ? (
-                        visibleAddresses.map((address, index) => {
-                            const isLastVisible =
-                                index === visibleAddresses.length - 1
-
-                            return (
-                                <View key={address.id} style={styles.addressRow}>
-                                    <AppText style={styles.title} numberOfLines={1}>
-                                        {formatAddressTitle(address)}
-                                    </AppText>
-
-                                    {isLastVisible && hiddenAddressesCount > 0 && (
-                                        <AppText style={styles.hiddenAddressesCount}>
-                                            {` (+${hiddenAddressesCount})`}
-                                        </AppText>
-                                    )}
-                                </View>
-                            )
-                        })
-                    ) : (
-                        <AppText style={styles.title}>{incident.impactedCity}</AppText>
-                    )}
-                </View>
+                <IncidentAddresses incident={incident} />
             </View>
 
             <View style={styles.details}>
-                <AppText style={styles.city}>{incident.impactedCity}</AppText>
+                <AppText style={styles.city}>{translate(`cities.${incident.impactedCity}`)}</AppText>
 
                 <View style={styles.dateTimeRow}>
                     <IconClock
@@ -138,30 +102,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
             flexDirection: 'row',
             alignItems: 'center',
             gap: 10,
-        },
-
-        addresses: {
-            flex: 1,
-            gap: 4,
-        },
-
-        addressRow: {
-            flexDirection: 'row',
-            alignItems: 'baseline',
-        },
-
-        title: {
-            flexShrink: 1,
-            fontFamily: theme.fonts.primaryBold,
-            fontSize: 16,
-            lineHeight: 20,
-            color: theme.colors.textPrimary,
-        },
-
-        hiddenAddressesCount: {
-            marginLeft: 2,
-            fontSize: 11,
-            color: theme.colors.textPrimary,
         },
 
         details: {

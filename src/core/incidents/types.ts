@@ -1,4 +1,4 @@
-import { Address } from "@/core/address"
+import { Address, City } from "@/core/address"
 
 
 export enum IncidentStatus {
@@ -23,7 +23,7 @@ export interface Incident {
 
     dataSourceUrl: string
     status: IncidentStatus
-    impactedCity: string
+    impactedCity: City
 }
 
 export interface DetailedIncident extends Incident {
