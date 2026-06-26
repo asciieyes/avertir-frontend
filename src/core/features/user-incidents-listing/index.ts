@@ -1,1 +1,5 @@
-export { formatIncidentTime as getIncidentTime, IncidentDateLabelType, IncidentTime } from './incident-time'
+export {
+    formatIncidentTime as getIncidentTime,
+    IncidentDateLabelType,
+    IncidentTime,
+} from './incident-time'

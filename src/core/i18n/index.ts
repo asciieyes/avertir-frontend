@@ -5,4 +5,4 @@ export const LOCALES = {
     'en-US': enUS,
 } satisfies Record<Language, Locale>
 
-export {Language, Locale}
+export { Language, Locale }

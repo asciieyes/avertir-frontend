@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
+import { DetailedIncident, IncidentType } from '@/core/incidents'
 import {
-    DetailedIncident,
-    IncidentType,
-} from '@/core/incidents'
-import { getIncidentTime, IncidentDateLabelType } from '@/core/features/user-incidents-listing'
+    getIncidentTime,
+    IncidentDateLabelType,
+} from '@/core/features/user-incidents-listing'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { useAppTheme } from '@/app/utils/theme'
 import { AppText } from '@/ui-kit/AppText'
