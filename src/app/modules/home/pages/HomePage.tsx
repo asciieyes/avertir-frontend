@@ -1,7 +1,7 @@
-import { AppText } from '@/shared/ui-kit/AppText'
-import { StylesParameters, useStyles } from '@/shared/styles'
 import { StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { AppText } from '@/shared/ui-kit/AppText'
+import { StylesParameters, useStyles } from '@/shared/styles'
 
 export function HomePage() {
     const styles = useStyles(stylesheet)

@@ -87,6 +87,25 @@ export interface components {
             /** Postcode */
             postcode?: string | null
         }
+        /** FrontendApiUserIncidentsListingItem */
+        FrontendApiUserIncidentsListingItem: {
+            /** Id */
+            id: string
+            type: components['schemas']['IncidentType']
+            status: components['schemas']['IncidentStatus']
+            /**
+             * Startdate
+             * Format: date-time
+             */
+            startDate: string
+            /** Enddate */
+            endDate?: string | null
+            /** Datasourceurl */
+            dataSourceUrl: string
+            impactedCity: components['schemas']['City']
+            /** Impactedaddresses */
+            impactedAddresses: components['schemas']['FrontendApiAddress'][]
+        }
         /** HTTPValidationError */
         HTTPValidationError: {
             /** Detail */
@@ -107,25 +126,6 @@ export interface components {
          * @enum {string}
          */
         Language: 'en-US'
-        /** RawIncident */
-        RawIncident: {
-            /** Id */
-            id: string
-            type: components['schemas']['IncidentType']
-            /**
-             * Start Date
-             * Format: date-time
-             */
-            start_date: string
-            /** End Date */
-            end_date?: string | null
-            /** Data Source Url */
-            data_source_url: string
-            status: components['schemas']['IncidentStatus']
-            impacted_city: components['schemas']['City']
-            /** Raw Impacted Addresses List */
-            raw_impacted_addresses_list: string
-        }
         /** RegistrationRequestBody */
         RegistrationRequestBody: {
             /** Notificationtoken */
@@ -846,7 +846,7 @@ export interface operations {
                     [name: string]: unknown
                 }
                 content: {
-                    'application/json': components['schemas']['RawIncident'][]
+                    'application/json': components['schemas']['FrontendApiUserIncidentsListingItem'][]
                 }
             }
         }
