@@ -27,4 +27,7 @@ export interface Locale {
     }
 }
 
+/**
+ * Must match the {@link https://en.wikipedia.org/wiki/IETF_language_tag#List_of_common_primary_language_subtags IETF language tag standard}
+ */
 export type Language = 'en-US'

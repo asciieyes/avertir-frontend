@@ -1,10 +1,10 @@
+import { Language } from '@/core/i18n'
 import { Incident } from '@/core/incidents'
-import { TimezoneName } from '@/shared/utils/timezone'
 
 export enum IncidentDateLabelType {
     NOW = 'NOW',
     TODAY = 'TODAY',
-    BASIC_DATE = 'BASIC_DATE',
+    PLAIN_DATE = 'PLAIN_DATE',
 }
 
 export interface IncidentTime {
@@ -24,19 +24,18 @@ function checkIfSameDay(date1: Date, date2: Date) {
     )
 }
 
-function formatTime(date: Date) {
-    return date.toLocaleTimeString([], {
+function formatTime(date: Date, locale: string) {
+    return date.toLocaleTimeString(locale, {
         hour: '2-digit',
         minute: '2-digit',
         hour12: false,
     })
 }
 
-function formatDate(date: Date, locale: string, timeZone: TimezoneName) {
+function formatDate(date: Date, locale: string) {
     return date.toLocaleDateString(locale, {
         month: 'long',
         day: 'numeric',
-        timeZone,
     })
 }
 
@@ -46,8 +45,7 @@ function formatDate(date: Date, locale: string, timeZone: TimezoneName) {
  */
 export function formatIncidentTime(
     incident: Incident,
-    locale: string,
-    timezone: TimezoneName,
+    language: Language,
 ): IncidentTime {
     const now = new Date()
 
@@ -60,15 +58,15 @@ export function formatIncidentTime(
         ? IncidentDateLabelType.NOW
         : checkIfSameDay(start, now)
           ? IncidentDateLabelType.TODAY
-          : IncidentDateLabelType.BASIC_DATE
+          : IncidentDateLabelType.PLAIN_DATE
 
     const timeRange = end
-        ? `${formatTime(start)} - ${formatTime(end)}`
-        : formatTime(start)
+        ? `${formatTime(start, language)} - ${formatTime(end, language)}`
+        : formatTime(start, language)
 
     return {
         dateLabelType,
-        formattedDate: formatDate(start, locale, timezone),
+        formattedDate: formatDate(start, language),
         timeRange,
     }
 }
