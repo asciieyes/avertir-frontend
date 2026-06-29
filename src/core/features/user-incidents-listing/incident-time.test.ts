@@ -16,9 +16,9 @@ describe('Core / User incident listing / Incident time', () => {
     })
 
     test('Must return correct dates for specific timezone', () => {
-        jest.useFakeTimers().setSystemTime(new Date('2020-05-14 12:00 UTC'))
+        jest.useFakeTimers().setSystemTime(new Date('2020-05-14T12:00:00Z'))
 
-        const startDate = new Date('2020-05-15T16:00Z')
+        const startDate = new Date('2020-05-15T16:00:00Z')
 
         const incidentTime = formatIncidentTime(
             {
@@ -35,9 +35,9 @@ describe('Core / User incident listing / Incident time', () => {
     })
 
     test('Must account for clock switches (e.g. summer time)', () => {
-        jest.useFakeTimers().setSystemTime(new Date('2020-11-14 12:00 UTC'))
+        jest.useFakeTimers().setSystemTime(new Date('2020-11-14T12:00:00Z'))
 
-        const startDate = new Date('2020-11-14T16:00Z')
+        const startDate = new Date('2020-11-14T16:00:00Z')
 
         const incidentTime = formatIncidentTime(
             {
@@ -54,9 +54,9 @@ describe('Core / User incident listing / Incident time', () => {
     })
 
     test('Must return today label type', () => {
-        jest.useFakeTimers().setSystemTime(new Date('2020-05-15 20:00 UTC'))
+        jest.useFakeTimers().setSystemTime(new Date('2020-05-15T20:00:00Z'))
 
-        const startDate = new Date('2020-05-15T22:00Z')
+        const startDate = new Date('2020-05-15T22:00:00Z')
 
         const incidentTime = formatIncidentTime(
             {
@@ -73,9 +73,9 @@ describe('Core / User incident listing / Incident time', () => {
     })
 
     test('Must return now label type', () => {
-        jest.useFakeTimers().setSystemTime(new Date('2020-05-15 20:00 UTC'))
+        jest.useFakeTimers().setSystemTime(new Date('2020-05-15T20:00:00Z'))
 
-        const startDate = new Date('2020-05-15T19:59Z')
+        const startDate = new Date('2020-05-15T19:59:00Z')
 
         const incidentTime = formatIncidentTime(
             {
@@ -92,10 +92,10 @@ describe('Core / User incident listing / Incident time', () => {
     })
 
     test('Must return proper time range', () => {
-        jest.useFakeTimers().setSystemTime(new Date('2020-05-15 20:00 UTC'))
+        jest.useFakeTimers().setSystemTime(new Date('2020-05-15T20:00:00Z'))
 
-        const startDate = new Date('2020-05-15T19:59Z')
-        const endDate = new Date('2020-05-15T20:15Z')
+        const startDate = new Date('2020-05-15T19:59:00Z')
+        const endDate = new Date('2020-05-15T20:15:00Z')
 
         const incidentTime = formatIncidentTime(
             {
