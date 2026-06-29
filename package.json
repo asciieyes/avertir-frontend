@@ -72,7 +72,6 @@
         "openapi-typescript": "^7.13.0",
         "prettier": "^3.8.1",
         "storybook": "^10.3.4",
-        "timezone-mock": "^1.4.3",
         "typescript": "^6.0.2",
         "typescript-eslint": "^8.55.0"
     },

@@ -1,5 +1,6 @@
 import { Language } from '@/core/i18n'
-import { Incident } from '@/core/incidents'
+import { Incident, IncidentStatus } from '@/core/incidents'
+import { TimezoneName } from '@/shared/utils/timezone'
 
 export enum IncidentDateLabelType {
     NOW = 'NOW',
@@ -18,24 +19,26 @@ export interface IncidentTime {
 
 function checkIfSameDay(date1: Date, date2: Date) {
     return (
-        date1.getFullYear() === date2.getFullYear() &&
-        date1.getMonth() === date2.getMonth() &&
-        date1.getDate() === date2.getDate()
+        date1.getUTCFullYear() === date2.getUTCFullYear() &&
+        date1.getUTCMonth() === date2.getUTCMonth() &&
+        date1.getUTCDate() === date2.getUTCDate()
     )
 }
 
-function formatTime(date: Date, locale: string) {
+function formatTime(date: Date, locale: string, timeZone: TimezoneName) {
     return date.toLocaleTimeString(locale, {
         hour: '2-digit',
         minute: '2-digit',
         hour12: false,
+        timeZone,
     })
 }
 
-function formatDate(date: Date, locale: string) {
+function formatDate(date: Date, locale: string, timeZone: TimezoneName) {
     return date.toLocaleDateString(locale, {
         month: 'long',
         day: 'numeric',
+        timeZone,
     })
 }
 
@@ -46,13 +49,16 @@ function formatDate(date: Date, locale: string) {
 export function formatIncidentTime(
     incident: Incident,
     language: Language,
+    timezone: TimezoneName,
 ): IncidentTime {
     const now = new Date()
 
     const start = new Date(incident.startDate)
     const end = incident.endDate ? new Date(incident.endDate) : null
 
-    const isHappeningNow = now >= start && (end ? now <= end : true)
+    const isEnded = end ? now >= end : false
+    const isHappeningNow =
+        now >= start && !isEnded && incident.status === IncidentStatus.ONGOING
 
     const dateLabelType = isHappeningNow
         ? IncidentDateLabelType.NOW
@@ -61,12 +67,12 @@ export function formatIncidentTime(
           : IncidentDateLabelType.PLAIN_DATE
 
     const timeRange = end
-        ? `${formatTime(start, language)} - ${formatTime(end, language)}`
-        : formatTime(start, language)
+        ? `${formatTime(start, language, timezone)} - ${formatTime(end, language, timezone)}`
+        : formatTime(start, language, timezone)
 
     return {
         dateLabelType,
-        formattedDate: formatDate(start, language),
+        formattedDate: formatDate(start, language, timezone),
         timeRange,
     }
 }

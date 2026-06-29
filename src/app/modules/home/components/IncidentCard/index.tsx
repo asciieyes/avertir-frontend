@@ -43,6 +43,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
     const { dateLabelType, formattedDate, timeRange } = getIncidentTime(
         incident,
         'en-US', // TODO: pass a language
+        timezone ?? 'UTC',
     )
 
     const dateLabel =
