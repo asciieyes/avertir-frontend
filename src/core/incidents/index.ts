@@ -1,1 +1,8 @@
-export { Incident, IncidentStatus, IncidentType, DetailedIncident } from './types'
+export {
+    Incident,
+    IncidentStatus,
+    IncidentType,
+    INCIDENT_STATUSES,
+    INCIDENT_TYPES,
+    DetailedIncident,
+} from './types'

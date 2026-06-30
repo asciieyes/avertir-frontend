@@ -5,7 +5,7 @@ import { IconClose, IconComponent, IconShieldAlert } from '@/ui-kit/icons'
 import { AppText } from '@/ui-kit/AppText'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { LinearGradient } from 'expo-linear-gradient'
-import { useAppTheme } from '@/app/utils/theme'
+import { useAppTheme } from '@/ui-kit/theme'
 
 type AppSnackbarVariant = 'critical'
 

@@ -1,13 +1,13 @@
-import { IncidentStatus, IncidentType } from '@/core/incidents'
-import { City } from '@/core/address'
-import { formatIncidentTime, IncidentDateLabelType } from './incident-time'
+import { INCIDENT_STATUSES, INCIDENT_TYPES } from '@/core/incidents'
+import { CITIES } from '@/core/address'
+import { formatIncidentTime } from './incident-time'
 
 const INCIDENT_BASE_MOCK = {
     id: 'incident-1',
     dataSourceUrl: '',
-    impactedCity: City.AMSTERDAM,
-    type: IncidentType.POWER_OUTAGE,
-    status: IncidentStatus.ONGOING,
+    impactedCity: CITIES.AMSTERDAM,
+    type: INCIDENT_TYPES.POWER_OUTAGE,
+    status: INCIDENT_STATUSES.ONGOING,
 }
 
 describe('Core / User incident listing / Incident time', () => {
@@ -30,7 +30,7 @@ describe('Core / User incident listing / Incident time', () => {
         )
 
         expect(incidentTime.formattedDate).toBe('May 15')
-        expect(incidentTime.dateLabelType).toBe(IncidentDateLabelType.PLAIN_DATE)
+        expect(incidentTime.dateLabelType).toBe('PLAIN_DATE')
         expect(incidentTime.timeRange).toBe('18:00')
     })
 
@@ -49,7 +49,7 @@ describe('Core / User incident listing / Incident time', () => {
         )
 
         expect(incidentTime.formattedDate).toBe('November 14')
-        expect(incidentTime.dateLabelType).toBe(IncidentDateLabelType.TODAY)
+        expect(incidentTime.dateLabelType).toBe('TODAY')
         expect(incidentTime.timeRange).toBe('17:00')
     })
 
@@ -64,11 +64,11 @@ describe('Core / User incident listing / Incident time', () => {
                 startDate: startDate.toISOString(),
             },
             'en-US',
-            'Australia/Adelaide'
+            'Australia/Adelaide',
         )
 
         expect(incidentTime.formattedDate).toBe('May 16')
-        expect(incidentTime.dateLabelType).toBe(IncidentDateLabelType.TODAY)
+        expect(incidentTime.dateLabelType).toBe('TODAY')
         expect(incidentTime.timeRange).toBe('07:30')
     })
 
@@ -83,11 +83,11 @@ describe('Core / User incident listing / Incident time', () => {
                 startDate: startDate.toISOString(),
             },
             'en-US',
-            'US/Pacific'
+            'US/Pacific',
         )
 
         expect(incidentTime.formattedDate).toBe('May 15')
-        expect(incidentTime.dateLabelType).toBe(IncidentDateLabelType.NOW)
+        expect(incidentTime.dateLabelType).toBe('NOW')
         expect(incidentTime.timeRange).toBe('12:59')
     })
 
@@ -104,11 +104,11 @@ describe('Core / User incident listing / Incident time', () => {
                 endDate: endDate.toISOString(),
             },
             'en-US',
-            'Brazil/East'
+            'Brazil/East',
         )
 
         expect(incidentTime.formattedDate).toBe('May 15')
-        expect(incidentTime.dateLabelType).toBe(IncidentDateLabelType.NOW)
+        expect(incidentTime.dateLabelType).toBe('NOW')
         expect(incidentTime.timeRange).toBe('16:59 - 17:15')
     })
 })

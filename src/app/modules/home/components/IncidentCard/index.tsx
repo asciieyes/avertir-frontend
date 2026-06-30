@@ -1,12 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 import { DetailedIncident, IncidentType } from '@/core/incidents'
-import {
-    getIncidentTime,
-    IncidentDateLabelType,
-} from '@/core/features/user-incidents-listing'
+import { getIncidentTime } from '@/core/features/user-incidents-listing'
 import { StylesParameters, useStyles } from '@/shared/styles'
-import { useAppTheme } from '@/app/utils/theme'
+import { useAppTheme } from '@/ui-kit/theme'
 import { AppText } from '@/ui-kit/AppText'
 import {
     IconClock,
@@ -27,8 +24,8 @@ const INCIDENT_TYPE_ICONS: Record<IncidentType, IconComponent> = {
 }
 
 const INCIDENT_DATE_LABEL_TRANSLATION_KEYS = {
-    [IncidentDateLabelType.NOW]: 'incidentCard.dateLabelNow',
-    [IncidentDateLabelType.TODAY]: 'incidentCard.dateLabelToday', // TODO: move to core?
+    NOW: 'incidentCard.dateLabelNow',
+    TODAY: 'incidentCard.dateLabelToday',
 } as const
 
 export function IncidentCard({ incident }: IncidentCardProps) {
@@ -47,7 +44,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
     )
 
     const dateLabel =
-        dateLabelType === IncidentDateLabelType.PLAIN_DATE
+        dateLabelType === 'PLAIN_DATE'
             ? formattedDate
             : translate(INCIDENT_DATE_LABEL_TRANSLATION_KEYS[dateLabelType])
 
@@ -67,7 +64,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
                 <View style={styles.dateTimeRow}>
                     <IconClock
                         color={
-                            dateLabelType === IncidentDateLabelType.NOW
+                            dateLabelType === 'NOW'
                                 ? theme.colors.critical
                                 : theme.colors.textPrimary
                         }
@@ -76,8 +73,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
                     <AppText
                         style={[
                             styles.dateLabel,
-                            dateLabelType === IncidentDateLabelType.NOW &&
-                                styles.dateLabelNow,
+                            dateLabelType === 'NOW' && styles.dateLabelNow,
                         ]}
                     >
                         {dateLabel}

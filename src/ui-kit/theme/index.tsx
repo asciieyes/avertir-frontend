@@ -1,12 +1,10 @@
 import { createContext, ReactNode, useContext } from 'react'
 import { NORMAL_LIGHT_THEME } from '@/ui-kit/tokens'
-import { AppThemeContextData } from './types'
+import { ThemeContextData } from './types'
 
-export { AppTheme } from './types'
+export { Theme as AppTheme } from './types'
 
-export const AppThemeContext = createContext<AppThemeContextData | undefined>(
-    undefined,
-)
+export const AppThemeContext = createContext<ThemeContextData | undefined>(undefined)
 
 export function AppThemeContextProvider({ children }: { children: ReactNode }) {
     return (

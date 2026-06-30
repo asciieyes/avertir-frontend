@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { City, Country } from '@/core/address'
+import { CITIES, COUNTRIES } from '@/core/address'
 import { AddressItem } from './AddressItem'
 
 const meta: Meta<typeof AddressItem> = {
@@ -13,8 +13,8 @@ type Story = StoryObj<typeof AddressItem>
 export const Default: Story = {
     args: {
         address: {
-            city: City.AMSTERDAM,
-            country: Country.NETHERLANDS,
+            city: CITIES.AMSTERDAM,
+            country: COUNTRIES.NETHERLANDS,
             id: '1',
             street: 'Musemstraat',
             addressNumber: '161',

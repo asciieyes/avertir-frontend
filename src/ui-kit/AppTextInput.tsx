@@ -1,4 +1,4 @@
-import { useAppTheme } from '@/app/utils/theme'
+import { useAppTheme } from '@/ui-kit/theme'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { useState } from 'react'
 import { StyleSheet, TextInput } from 'react-native'

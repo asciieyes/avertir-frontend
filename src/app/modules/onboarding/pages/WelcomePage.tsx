@@ -8,7 +8,7 @@ import { AppButton } from '@/ui-kit/AppButton'
 import { PAGE_NAMES } from '@/app/utils/navigation'
 import { useNavigation } from '@react-navigation/native'
 import { NAVIGATOR_NAMES } from '@/app/utils/navigation/constants'
-import { City } from '@/core/address/types'
+import { City, CITIES } from '@/core/address/types'
 
 export function WelcomePage() {
     const styles = useStyles(stylesheet)
@@ -46,7 +46,7 @@ export function WelcomePage() {
                         selectedValue={city}
                         onSelectedValueChange={setCity}
                     >
-                        {Object.values(City).map(city => (
+                        {Object.values(CITIES).map(city => (
                             <AppRadioButton value={city} key={city}>
                                 {translate(`cities.${city}`)}
                             </AppRadioButton>

@@ -1,4 +1,4 @@
-import { frontendApiV1Client } from '@/shared/frontend-api-client/v1'
+import { frontendApiV1Client } from '@/app/utils/api'
 
 export function useRegistrationMutation() {
     const registrationMutation = frontendApiV1Client.useMutation(

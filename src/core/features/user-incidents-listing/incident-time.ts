@@ -1,12 +1,8 @@
 import { Language } from '@/core/i18n'
-import { Incident, IncidentStatus } from '@/core/incidents'
+import { Incident } from '@/core/incidents'
 import { TimezoneName } from '@/shared/utils/timezone'
 
-export enum IncidentDateLabelType {
-    NOW = 'NOW',
-    TODAY = 'TODAY',
-    PLAIN_DATE = 'PLAIN_DATE',
-}
+export type IncidentDateLabelType = 'NOW' | 'TODAY' | 'PLAIN_DATE'
 
 export interface IncidentTime {
     dateLabelType: IncidentDateLabelType
@@ -57,14 +53,13 @@ export function formatIncidentTime(
     const end = incident.endDate ? new Date(incident.endDate) : null
 
     const isEnded = end ? now >= end : false
-    const isHappeningNow =
-        now >= start && !isEnded && incident.status === IncidentStatus.ONGOING
+    const isHappeningNow = now >= start && !isEnded && incident.status === 'ONGOING'
 
-    const dateLabelType = isHappeningNow
-        ? IncidentDateLabelType.NOW
+    const dateLabelType: IncidentDateLabelType = isHappeningNow
+        ? 'NOW'
         : checkIfSameDay(start, now)
-          ? IncidentDateLabelType.TODAY
-          : IncidentDateLabelType.PLAIN_DATE
+          ? 'TODAY'
+          : 'PLAIN_DATE'
 
     const timeRange = end
         ? `${formatTime(start, language, timezone)} - ${formatTime(end, language, timezone)}`

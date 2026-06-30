@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Address, City, Country } from '@/core/address'
-import { DetailedIncident, IncidentStatus, IncidentType } from '@/core/incidents'
+import { Address, CITIES, COUNTRIES } from '@/core/address'
+import { DetailedIncident, INCIDENT_STATUSES, INCIDENT_TYPES } from '@/core/incidents'
 import { IncidentCard } from './index'
 
 const HOUR = 60 * 60 * 1000
@@ -9,7 +9,7 @@ const now = Date.now()
 function makeAddressMock(
     address: Pick<Address, 'id' | 'street'> & Partial<Address>,
 ): Address {
-    return { city: City.AMSTERDAM, country: Country.NETHERLANDS, ...address }
+    return { city: CITIES.AMSTERDAM, country: COUNTRIES.NETHERLANDS, ...address }
 }
 
 function makeIncidentMock(
@@ -17,13 +17,13 @@ function makeIncidentMock(
 ): DetailedIncident {
     return {
         id: '1',
-        type: IncidentType.WATER_OUTAGE,
+        type: INCIDENT_TYPES.WATER_OUTAGE,
         // Happening now: started an hour ago, ends in two hours
         startDate: new Date(now - HOUR).toISOString(),
         endDate: new Date(now + 2 * HOUR).toISOString(),
         dataSourceUrl: 'https://example.com',
-        status: IncidentStatus.ONGOING,
-        impactedCity: City.AMSTERDAM,
+        status: INCIDENT_STATUSES.ONGOING,
+        impactedCity: CITIES.AMSTERDAM,
         impactedAddresses: [
             makeAddressMock({ id: 'a1', street: 'Museumstraat', addressNumber: '5' }),
         ],
@@ -48,7 +48,7 @@ export const HappeningNow: Story = {
 export const ScheduledToday: Story = {
     args: {
         incident: makeIncidentMock({
-            type: IncidentType.POWER_OUTAGE,
+            type: INCIDENT_TYPES.POWER_OUTAGE,
             startDate: new Date(now + 4 * HOUR).toISOString(),
             endDate: new Date(now + 7 * HOUR).toISOString(),
             impactedAddresses: [

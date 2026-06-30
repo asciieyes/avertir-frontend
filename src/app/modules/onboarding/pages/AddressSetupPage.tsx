@@ -55,7 +55,7 @@ export function AddressSetupPage({
         notSelectedFetchedAddresses,
         selectAddress,
         unselectedAddress,
-    } = useAddressSelection(addressesQuery.data)
+    } = useAddressSelection(addressesQuery.data?.addressSuggestions)
 
     async function handleSave() {
         const language = i18n.language as Language // TODO: manage typed language in a store

@@ -1,14 +1,18 @@
 import { Address, City } from '@/core/address'
 
-export enum IncidentStatus {
-    ONGOING = 'ONGOING',
-    RESOLVED = 'RESOLVED',
-}
+export const INCIDENT_STATUSES = {
+    ONGOING: 'ONGOING',
+    RESOLVED: 'RESOLVED',
+} as const
 
-export enum IncidentType {
-    WATER_OUTAGE = 'WATER_OUTAGE',
-    POWER_OUTAGE = 'POWER_OUTAGE',
-}
+export type IncidentStatus = keyof typeof INCIDENT_STATUSES
+
+export const INCIDENT_TYPES = {
+    WATER_OUTAGE: 'WATER_OUTAGE',
+    POWER_OUTAGE: 'POWER_OUTAGE',
+} as const
+
+export type IncidentType = keyof typeof INCIDENT_TYPES
 
 export interface Incident {
     id: string

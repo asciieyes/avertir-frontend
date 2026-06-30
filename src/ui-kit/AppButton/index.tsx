@@ -2,18 +2,15 @@ import { ReactNode, useEffect } from 'react'
 import { Pressable, StyleSheet, Text } from 'react-native'
 import { AppText } from '../AppText'
 import Animated, {
-    Easing,
     interpolate,
     interpolateColor,
     useAnimatedStyle,
     useSharedValue,
-    withRepeat,
     withSpring,
-    withTiming,
 } from 'react-native-reanimated'
 import { StylesParameters, useStyles } from '@/shared/styles'
-import { useAppTheme } from '@/app/utils/theme'
-import { IconLoader } from '@/ui-kit/icons'
+import { useAppTheme } from '@/ui-kit/theme'
+import { AppSpinner } from '../AppSpinner'
 
 interface AppButtonProps {
     children: ReactNode
@@ -49,38 +46,12 @@ export function AppButton({
         ),
     }))
 
-    const loaderSpinAnimation = useSharedValue(0)
-    const loaderSpinAnimationStyles = useAnimatedStyle(() => ({
-        transform: [
-            {
-                rotate:
-                    interpolate(loaderSpinAnimation.value, [0, 1], [0, 360]) + 'deg',
-            },
-        ],
-    }))
-
     useEffect(() => {
         loadingAnimation.value = withSpring(isLoading ? 1 : 0, {
             damping: 10,
             stiffness: 150,
             mass: 0.4,
         })
-
-        if (isLoading) {
-            loaderSpinAnimation.value = withRepeat(
-                withTiming(isLoading ? 1 : 0, {
-                    duration: 600,
-                    easing: Easing.linear,
-                }),
-                -1,
-            )
-        } else {
-            loaderSpinAnimation.value = 0
-        }
-
-        return () => {
-            loaderSpinAnimation.value = 0
-        }
     }, [isLoading])
 
     return (
@@ -95,13 +66,7 @@ export function AppButton({
                     ]}
                 >
                     {isLoading ? (
-                        <Animated.View style={loaderSpinAnimationStyles}>
-                            <IconLoader
-                                color={theme.colors.brandPrimary}
-                                width={24}
-                                height={24}
-                            />
-                        </Animated.View>
+                        <AppSpinner />
                     ) : (
                         <AppText>
                             <Text
