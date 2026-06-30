@@ -7,6 +7,7 @@ export class SentryLoggingChannel implements LoggingChannel {
     }
 
     setTag(key: string, value: LoggingTagValue): void {
+        Sentry.getCurrentScope().setAttribute(key, value)
         Sentry.setTag(key, value)
     }
 

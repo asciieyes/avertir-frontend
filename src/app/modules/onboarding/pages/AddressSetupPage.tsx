@@ -76,8 +76,6 @@ export function AddressSetupPage({
 
         logger.setTag('timezone', deviceTimezone)
         logger.setTag('language', language)
-        logger.setContext('device', { timezone: deviceTimezone })
-        logger.setContext('user', { language })
 
         const notificationsResult = await initializeNotifications()
 
@@ -131,7 +129,7 @@ export function AddressSetupPage({
             return
         }
 
-        logger.setContext('user', { userId: registrationResult.value.newUserId })
+        logger.setTag('userId', registrationResult.value.newUserId)
         logger.logInfo('Successful registration')
 
         await defaultAppStorage.setMultipleItems({

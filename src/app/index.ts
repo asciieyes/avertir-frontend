@@ -14,7 +14,7 @@ async function initializeApp() {
     const baseLoggingConfig: LoggingConfig = {
         level: process.env.EXPO_PUBLIC_LOG_LEVEL
             ? LogLevel[process.env.EXPO_PUBLIC_LOG_LEVEL as keyof typeof LogLevel]
-            : LogLevel.WARNING,
+            : LogLevel.INFO,
         loggingChannels: [new ConsoleLoggingChannel()],
     }
 
