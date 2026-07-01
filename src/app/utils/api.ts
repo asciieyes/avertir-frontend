@@ -6,11 +6,11 @@ import { formatErrorForLogging } from '@/shared/logging'
 import { authMiddleware } from '@/app/modules/auth'
 import { AppLogger } from '@/app/utils/logging'
 
-const fetchClient = createFetchClient<paths>({
+export const apiFetchClient = createFetchClient<paths>({
     baseUrl: process.env.EXPO_PUBLIC_FRONTEND_API_URL,
 })
 
-fetchClient.use(authMiddleware)
+apiFetchClient.use(authMiddleware)
 
 const logger = new AppLogger('app')
 
@@ -41,4 +41,4 @@ export const queryClient = new QueryClient({
     }),
 })
 
-export const frontendApiV1Client = createClient(fetchClient)
+export const apiQueryClient = createClient(apiFetchClient)

@@ -19,6 +19,7 @@ export type AppLoggingTags = Partial<{
     timezone: TimezoneName
     language: Language
     userId: number
+    statusCode: number
 }>
 
 export const AppLogger = Logger<AppLoggingAttributes, AppLoggingTags>

@@ -1,5 +1,10 @@
 import * as Sentry from '@sentry/react-native'
-import { LoggingAttributes, LoggingChannel, LoggingTagValue } from '../types'
+import {
+    LoggingAttributes,
+    LoggingChannel,
+    LoggingTags,
+    LoggingTagValue,
+} from '../types'
 
 export class SentryLoggingChannel implements LoggingChannel {
     setContext(key: string, value: LoggingAttributes): void {
@@ -31,18 +36,24 @@ export class SentryLoggingChannel implements LoggingChannel {
         loggerName: string,
         message: string,
         attributes: Partial<LoggingAttributes> = {},
+        tags: Partial<LoggingTags> = {},
     ): void {
-        Sentry.logger.warn(message, this.constructAttributes(loggerName, attributes))
+        Sentry.captureMessage(message, {
+            extra: this.constructAttributes(loggerName, attributes),
+            tags: { ...tags, logger: loggerName },
+            level: 'warning',
+        })
     }
 
     logError(
         loggerName: string,
         message: string,
         attributes: Partial<LoggingAttributes> = {},
+        tags: Partial<LoggingTags> = {},
     ): void {
         Sentry.captureMessage(message, {
             extra: this.constructAttributes(loggerName, attributes),
-            tags: { logger: loggerName },
+            tags: { ...tags, logger: loggerName },
             level: 'error',
         })
     }

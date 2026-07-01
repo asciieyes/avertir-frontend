@@ -18,6 +18,11 @@ export interface Locale {
             }
         }
 
+        pushNotifications: {
+            refreshPermissionError: string
+            refreshGenericError: string
+        }
+
         cities: Record<City, string>
 
         incidentCard: {

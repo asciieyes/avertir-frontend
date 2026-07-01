@@ -1,8 +1,8 @@
 import { City } from '@/core/address'
-import { frontendApiV1Client } from '@/app/utils/api'
+import { apiQueryClient } from '@/app/utils/api'
 
 export function useAddressesQuery(search_query: string, city: City) {
-    const addressesQuery = frontendApiV1Client.useQuery(
+    const addressesQuery = apiQueryClient.useQuery(
         'get',
         '/frontend-api/v1/onboarding/addresses/',
         {

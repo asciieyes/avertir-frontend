@@ -57,18 +57,26 @@ export class Logger<
         }
     }
 
-    logWarning(message: string, attributes: Partial<TAttributes> = {}): void {
+    logWarning(
+        message: string,
+        attributes: Partial<TAttributes> = {},
+        tags: Partial<TTags> = {},
+    ): void {
         if (loggingConfig.level <= LogLevel.WARNING) {
             loggingConfig.loggingChannels.forEach(channel =>
-                channel.logWarning(this.name, message, attributes),
+                channel.logWarning(this.name, message, attributes, tags),
             )
         }
     }
 
-    logError(message: string, attributes: Partial<TAttributes> = {}): void {
+    logError(
+        message: string,
+        attributes: Partial<TAttributes> = {},
+        tags: Partial<TTags> = {},
+    ): void {
         if (loggingConfig.level <= LogLevel.ERROR) {
             loggingConfig.loggingChannels.forEach(channel =>
-                channel.logError(this.name, message, attributes),
+                channel.logError(this.name, message, attributes, tags),
             )
         }
     }

@@ -15,6 +15,11 @@
             }
         },
 
+        "pushNotifications": {
+            "refreshPermissionError": "Important: The notifications are disabled. Please, reinstall the app or go to system settings and allow notifications or the app won't work",
+            "refreshGenericError": "Important: The notifications are disabled due to misconfiguration. Please, reinstall the app or the app won't work"
+        },
+
         "cities": {
             "BELGRADE": "Belgrade",
             "AMSTERDAM": "Amsterdam"

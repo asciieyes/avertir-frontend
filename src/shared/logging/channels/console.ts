@@ -1,4 +1,4 @@
-import { LoggingAttributes, LoggingChannel } from '../types'
+import { LoggingAttributes, LoggingChannel, LoggingTags } from '../types'
 
 export class ConsoleLoggingChannel implements LoggingChannel {
     logDebug(
@@ -21,15 +21,20 @@ export class ConsoleLoggingChannel implements LoggingChannel {
         loggerName: string,
         message: string,
         attributes: Partial<LoggingAttributes> = {},
+        tags: Partial<LoggingTags> = {},
     ): void {
-        console.warn(`[${loggerName}]`, message, attributes)
+        console.warn(`[${loggerName}]`, message, {
+            ...attributes,
+            ...tags,
+        })
     }
 
     logError(
         loggerName: string,
         message: string,
         attributes: Partial<LoggingAttributes> = {},
+        tags: Partial<LoggingTags> = {},
     ): void {
-        console.error(`[${loggerName}]`, message, attributes)
+        console.error(`[${loggerName}]`, message, { ...attributes, ...tags })
     }
 }

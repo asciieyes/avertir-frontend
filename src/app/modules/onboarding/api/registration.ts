@@ -1,7 +1,7 @@
-import { frontendApiV1Client } from '@/app/utils/api'
+import { apiQueryClient } from '@/app/utils/api'
 
 export function useRegistrationMutation() {
-    const registrationMutation = frontendApiV1Client.useMutation(
+    const registrationMutation = apiQueryClient.useMutation(
         'post',
         '/frontend-api/v1/onboarding/registration/',
         {

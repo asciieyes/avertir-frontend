@@ -28,12 +28,14 @@ export interface LoggingChannel {
         loggerName: string,
         message: string,
         attributes?: Partial<LoggingAttributes>,
+        tags?: Partial<LoggingTags>,
     ): void
 
     logError(
         loggerName: string,
         message: string,
         attributes?: Partial<LoggingAttributes>,
+        tags?: Partial<LoggingTags>,
     ): void
 }
 

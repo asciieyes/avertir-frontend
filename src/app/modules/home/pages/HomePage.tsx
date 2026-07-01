@@ -3,13 +3,13 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { AppText } from '@/ui-kit/AppText'
 import { AppSpinner } from '@/ui-kit/AppSpinner'
 import { StylesParameters, useStyles } from '@/shared/styles'
-import { frontendApiV1Client } from '@/app/utils/api'
+import { apiQueryClient } from '@/app/utils/api'
 import { IncidentCard } from '../components/IncidentCard'
 
 export function HomePage() {
     const styles = useStyles(stylesheet)
 
-    const query = frontendApiV1Client.useQuery(
+    const query = apiQueryClient.useQuery(
         'get',
         '/frontend-api/v1/incidents/',
         {},
