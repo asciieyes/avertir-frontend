@@ -55,6 +55,23 @@ export interface paths {
         patch?: never
         trace?: never
     }
+    '/frontend-api/v1/devices/current': {
+        parameters: {
+            query?: never
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        get?: never
+        put?: never
+        post?: never
+        delete?: never
+        options?: never
+        head?: never
+        /** Update Device Info */
+        patch: operations['update_device_info_frontend_api_v1_devices_current_patch']
+        trace?: never
+    }
 }
 export type webhooks = Record<string, never>
 export interface components {
@@ -744,6 +761,11 @@ export interface components {
             /** Sessiontoken */
             sessionToken: string
         }
+        /** UpdateDeviceInfoRequestBody */
+        UpdateDeviceInfoRequestBody: {
+            /** Notificationtoken */
+            notificationToken: string
+        }
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -847,6 +869,39 @@ export interface operations {
                 }
                 content: {
                     'application/json': components['schemas']['FrontendApiUserIncidentsListingItem'][]
+                }
+            }
+        }
+    }
+    update_device_info_frontend_api_v1_devices_current_patch: {
+        parameters: {
+            query?: never
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        requestBody: {
+            content: {
+                'application/json': components['schemas']['UpdateDeviceInfoRequestBody']
+            }
+        }
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown
+                }
+                content: {
+                    'application/json': unknown
+                }
+            }
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown
+                }
+                content: {
+                    'application/json': components['schemas']['HTTPValidationError']
                 }
             }
         }
