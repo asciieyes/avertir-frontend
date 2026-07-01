@@ -23,6 +23,12 @@ export interface Locale {
             refreshGenericError: string
         }
 
+        homePage: {
+            errorPlaceholder: string
+            emptyPlaceholder: string
+            heading: string
+        }
+
         cities: Record<City, string>
 
         incidentCard: {

@@ -28,6 +28,12 @@
         "incidentCard": {
             "dateLabelNow": "Now",
             "dateLabelToday": "Today"
+        },
+
+        "homePage": {
+            "heading": "Incidents",
+            "emptyPlaceholder": "No incidents right now. You're all clear.",
+            "errorPlaceholder": "Something went wrong while loading incidents. Please try again later."
         }
     }
 }

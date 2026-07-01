@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { AppText } from '@/ui-kit/AppText'
@@ -8,12 +9,13 @@ import { IncidentCard } from '../components/IncidentCard'
 
 export function HomePage() {
     const styles = useStyles(stylesheet)
+    const [translate] = useTranslation()
 
     const query = apiQueryClient.useQuery(
         'get',
         '/frontend-api/v1/incidents/',
         {},
-        { refetchInterval: 7000 },
+        { refetchInterval: 12000 },
     )
 
     return (
@@ -21,7 +23,7 @@ export function HomePage() {
             <SafeAreaView>
                 <View style={styles.mainContentWrapper}>
                     <AppText variant="headingLevel1" style={styles.heading}>
-                        Incidents
+                        {translate('homePage.heading')}
                     </AppText>
 
                     {query.isLoading && (
@@ -30,7 +32,19 @@ export function HomePage() {
                         </View>
                     )}
 
-                    {query.isSuccess && (
+                    {query.isError && (
+                        <AppText variant="body" style={styles.placeholder}>
+                            {translate('homePage.errorPlaceholder')}
+                        </AppText>
+                    )}
+
+                    {query.isSuccess && query.data.length === 0 && (
+                        <AppText variant="body" style={styles.placeholder}>
+                            {translate('homePage.emptyPlaceholder')}
+                        </AppText>
+                    )}
+
+                    {query.isSuccess && query.data.length > 0 && (
                         <View style={styles.incidentsList}>
                             {query.data.map(incident => (
                                 <IncidentCard key={incident.id} incident={incident} />
@@ -63,6 +77,11 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         incidentsList: {
             gap: 8,
+        },
+
+        placeholder: {
+            marginTop: 6,
+            color: theme.colors.textSecondary,
         },
 
         loaderContainer: {
