@@ -6,6 +6,7 @@ import { apiQueryClient } from '@/app/utils/api'
 import { defaultAppStorage } from '@/app/utils/storage'
 import { useSnackbarsStore } from '@/app/modules/snackbars'
 import { initializeNotifications } from './initialize'
+import { tryCatchAsync } from '@/shared/result-pattern'
 
 const logger = new AppLogger('app/push-notifications/refresh-push')
 
@@ -18,6 +19,7 @@ export function usePushTokenRefresh(queryClient: QueryClient) {
         '/frontend-api/v1/devices/current',
         {
             retry: 2,
+            meta: { loggingBaseErrorMessage: 'Failed to update notification token via API' }
         },
         queryClient,
     )
@@ -80,9 +82,12 @@ export function usePushTokenRefresh(queryClient: QueryClient) {
             return
         }
 
-        await updateDeviceInfoMutation.mutateAsync({
-            body: { notificationToken: newNotificationToken },
-        })
+        // Ignores the errors because errors are logged automatically in the React Query client
+        await tryCatchAsync(() =>
+            updateDeviceInfoMutation.mutateAsync({
+                body: { notificationToken: newNotificationToken },
+            }),
+        )
 
         await defaultAppStorage.setItem('notificationToken', newNotificationToken)
 
