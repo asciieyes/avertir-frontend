@@ -19,7 +19,10 @@ export function usePushTokenRefresh(queryClient: QueryClient) {
         '/frontend-api/v1/devices/current',
         {
             retry: 2,
-            meta: { loggingBaseErrorMessage: 'Failed to update notification token via API' }
+            meta: {
+                loggingBaseErrorMessage:
+                    'Failed to update notification token via API',
+            },
         },
         queryClient,
     )

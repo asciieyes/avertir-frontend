@@ -6,7 +6,7 @@
     "build": {
         "base": {
             "env": {
-                "GRADLE_OPTS": "-Dorg.gradle.jvmargs=-Xmx4g -Dorg.gradle.parallel=true",
+                "GRADLE_OPTS": "-Dorg.gradle.jvmargs=-Dorg.gradle.parallel=true -Xmx6G -Dkotlin.daemon.jvm.options=-Xmx3G",
                 "JOBS": "2"
             },
             "android": {
@@ -22,11 +22,14 @@
             "extends": "base",
             "android": {
                 "buildType": "apk"
-            }
+            },
+            "distribution": "internal",
+            "environment": "preview"
         },
         "production": {
             "extends": "base",
-            "autoIncrement": true
+            "autoIncrement": true,
+            "environment": "production"
         }
     }
 }
