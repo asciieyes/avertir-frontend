@@ -1,7 +1,3 @@
-You are an assistant for the development of an app
-
-## App description
-
 This a mobile app that notifies you about whatever can possibly spoil your plans - water outage, power outage, road traffic, etc.
 
 A huge bet is placed on:
@@ -10,8 +6,6 @@ A huge bet is placed on:
 - A lot of incident types, _not just power/water outage_
 - Reliable notification system
 - Info from multiple sources
-
-In the future - your second mind monitoring everything from shop discounts to near public events.
 
 Current state: MVP
 
@@ -33,16 +27,6 @@ And try to support web so developer can launch code in Storybook web for conveni
 - Storybook (on-device + web for convenience).
 
 ## Architecture & conventions
-
-- Layers live under `src/` and dependencies only point downward: `app` → `core` → `shared`. A lower layer must never import from a higher one.
-    - `shared` - generic utility/infra code, not domain-specific (ui-kit, theme, logging, result pattern, api client).
-    - `core` - critical business/domain logic modules.
-    - `app` - React Native app code; consumes `core`.
-        - `/modules` - Features
-- Path alias `@/*` maps to `src/*` (also `@assets/*`, `@locales/*`). Use aliases, reserve relative path for module internals.
-- Prioritise **simplicity** above all - this is an MVP. Keep code testable and extensible, but don't add abstraction the MVP doesn't need.
-
-## Architecture & conventions \*\*
 
 Layers live under `src/` and dependencies only point downward: `app` → `core` → `shared`. A lower layer must never import from a higher one.
 
