@@ -1,5 +1,5 @@
 import { ReactNode } from 'react'
-import { SnackbarsView } from '@/app/modules/snackbars'
+import { SnackbarsView } from '@/core/snackbars'
 
 export function RootLayout({ children }: { children: ReactNode }) {
     return (

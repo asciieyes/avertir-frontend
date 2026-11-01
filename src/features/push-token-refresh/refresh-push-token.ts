@@ -4,11 +4,11 @@ import { useTranslation } from 'react-i18next'
 import { AppLogger } from '@/app/utils/logging'
 import { apiQueryClient } from '@/app/utils/api'
 import { defaultAppStorage } from '@/app/utils/storage'
-import { useSnackbarsStore } from '@/app/modules/snackbars'
-import { initializeNotifications } from './initialize'
+import { useSnackbarsStore } from '@/core/snackbars'
+import { initializeNotifications } from '@/core/push-notifications'
 import { tryCatchAsync } from '@/shared/result-pattern'
 
-const logger = new AppLogger('app/push-notifications/refresh-push')
+const logger = new AppLogger('features/push-token-refresh')
 
 export function usePushTokenRefresh(queryClient: QueryClient) {
     const showSnackbar = useSnackbarsStore(state => state.showSnackbar)

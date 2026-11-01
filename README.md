@@ -1,25 +1,20 @@
-# Mobile app for outage notification platform
+# Mobile app for Avertir
 
 App that notifies you whenever there is a power outage, water outage or any other incident
 that can spoil your day
 
-## Architecture
+## Architecture & conventions
 
-- `/shared` - Utilities/infrastructure code unrelated to the business logic
-    - **Example**: UI-kit, React Native `useStyles` utility
-- `/core` - Independent project logic. Does not depend on the app itself
-    - **Example**: API data parsing, addresses filtering logic
-- `/app` - Web/mobile app code
-    - `/modules` - List of modules that represent app features
-        - **Example**: App onboarding, Internationalization
+Codebase is split in layers. A lower layer must never import from a higher one:
 
-### App module structure
-
-- `/app/modules/example`
-    - `/stores` - Zustand stores
-    - `/components` - Dumb components. They are **pure**: accept data, render UI and emit events, no side effects
-    - `/views` - Smart components. They are allowed to load data and access other external systems
-    - `/pages` - Same as **views**, but represent complete app pages
+- `/app` - App configuration and integration of features: entry point, providers, navigation, root layout.
+- `/features` - Isolated app features. **A feature must never import another feature**.
+    - **Example**: Onboarding, Settings, Push token refresh.
+- `/core` - Critical reusable code (e.g. i18n, incidents). Core folders may import each other, but be cautious of circular imports.
+    - **Example**: Incident types and time formatting, push notifications types and utils.
+- `/ui-kit` - Generic UI components, theme and design tokens.
+- `/shared` - Utilities/infrastructure modules unrelated to the business logic.
+    - **Example**: Logging, result pattern, React Native `useStyles` utility.
 
 ## Resources
 

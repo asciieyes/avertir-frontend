@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 import { DetailedIncident, IncidentType } from '@/core/incidents'
-import { getIncidentTime } from '@/core/features/user-incidents-listing'
+import { formatIncidentTime } from '@/core/incidents'
 import { StylesParameters, useStyles } from '@/shared/styles'
 import { useAppTheme } from '@/ui-kit/theme'
 import { AppText } from '@/ui-kit/AppText'
@@ -37,7 +37,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
 
     const IncidentTypeIcon = INCIDENT_TYPE_ICONS[incident.type]
 
-    const { dateLabelType, formattedDate, timeRange } = getIncidentTime(
+    const { dateLabelType, formattedDate, timeRange } = formatIncidentTime(
         incident,
         'en-US', // TODO: pass a language
         timezone ?? 'UTC',

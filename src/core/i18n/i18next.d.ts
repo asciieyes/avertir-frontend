@@ -1,5 +1,5 @@
 import 'i18next'
-import { Locale } from '@/core/i18n'
+import { Locale } from './types'
 
 declare module 'i18next' {
     interface CustomTypeOptions {

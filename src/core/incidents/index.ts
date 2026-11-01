@@ -6,3 +6,9 @@ export {
     INCIDENT_TYPES,
     DetailedIncident,
 } from './types'
+
+export {
+    formatIncidentTime,
+    IncidentDateLabelType,
+    IncidentTime,
+} from './incident-time'

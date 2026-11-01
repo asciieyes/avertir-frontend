@@ -3,7 +3,7 @@ import createFetchClient from 'openapi-fetch'
 import createClient from 'openapi-react-query'
 import { paths } from '@/shared/frontend-api-client/v1'
 import { formatErrorForLogging } from '@/shared/logging'
-import { authMiddleware } from '@/app/modules/auth'
+import { authMiddleware } from '@/core/auth'
 import { AppLogger } from '@/app/utils/logging'
 
 export const apiFetchClient = createFetchClient<paths>({

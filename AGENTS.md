@@ -28,24 +28,25 @@ And try to support web so developer can launch code in Storybook web for conveni
 
 ## Architecture & conventions
 
-Layers live under `src/` and dependencies only point downward: `app` → `core` → `shared`. A lower layer must never import from a higher one.
+Dependencies only point downward: `app` → `features` → `core` → `shared` / `ui-kit`. A lower layer must never import from a higher one.
 
-- `/shared` - Utilities/infrastructure modules unrelated to the business logic
-    - **Example**: UI-kit, React Native `useStyles` utility
-- `/core` - Independent critical business logic modules
-    - **Example**: API data parsing, addresses filtering logic
-- `/app` - Mobile app code
-    - `/modules` - List of modules that represent isolated app features
-        - **Example**: App onboarding, Internationalization
+- `/app` - App configuration and integration of features: entry point, providers, navigation, root layout.
+- `/features` - Isolated app features. **A feature must never import another feature**.
+    - **Example**: Onboarding, Settings, Push token refresh.
+- `/core` - Critical reusable code (e.g. i18n, incidents). Core folders may import each other, but be cautious of circular imports.
+    - **Example**: Incident types and time formatting, push notifications types and utils.
+- `/ui-kit` - Generic UI components, theme and design tokens.
+- `/shared` - Utilities/infrastructure modules unrelated to the business logic.
+    - **Example**: Logging, result pattern, React Native `useStyles` utility.
 
 Path alias `@/*` maps to `src/*` (also `@assets/*`, `@locales/*`). Use aliases and absolute paths, reserve relative path for module internals.
 
 Prioritise **simplicity** above all - this is an MVP. Keep code testable and extensible, but don't add abstraction the MVP doesn't need.
 
-### App module structure
+### Components VS views
 
-- `/app/modules/example`
-    - `/stores` - Zustand stores
-    - `/components` - Dumb components. They are **pure**: accept data, render UI and emit events, no side effects
-    - `/views` - Smart components. They are allowed to load data and access other external systems
-    - `/pages` - Same as **views**, but represent complete app pages
+Components stored in `/components` folders are **dumb components**. They are **pure**: accept data, render UI and emit events, no side effects and
+hooking into external systems.
+
+`/views` - Smart components. They are allowed to load data and access external systems like stores.
+**Pages** (`/pages`) are also considered views.

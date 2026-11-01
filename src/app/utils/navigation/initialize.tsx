@@ -1,8 +1,8 @@
 import { createStaticNavigation, StaticParamList } from '@react-navigation/native'
 import { createBlankStackNavigator } from 'react-native-screen-transitions/blank-stack'
 import { RootLayout } from '@/app/layouts/RootLayout'
-import { onboardingNavigator } from '@/app/modules/onboarding'
-import { homeNavigator } from '@/app/modules/home'
+import { onboardingNavigator } from '@/features/onboarding'
+import { homeNavigator } from '@/features/home'
 import { NAVIGATOR_NAMES } from './constants'
 
 const RootStack = createBlankStackNavigator({
