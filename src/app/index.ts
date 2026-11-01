@@ -7,7 +7,7 @@ import {
     LogLevel,
     SentryLoggingChannel,
 } from '@/shared/logging'
-import { initializeI18n } from '@/app/modules/i18n'
+import { initializeI18n } from '@/core/i18n'
 import App from './App'
 
 async function initializeApp() {

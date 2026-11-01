@@ -1,6 +1,6 @@
 import { ReactNode } from 'react'
 import { StyleProp, StyleSheet, Text, TextProps, TextStyle } from 'react-native'
-import { StylesParameters, useStyles } from '@/shared/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 
 export interface AppTextProps extends TextProps {
     children: ReactNode

@@ -1,8 +1,3 @@
-import enUS from '@locales/en-US.json'
-import { Language, Locale } from './types'
-
-export const LOCALES = {
-    'en-US': enUS,
-} satisfies Record<Language, Locale>
-
-export { Language, Locale }
+export { Language, Locale } from './types'
+export { LOCALES } from './locales'
+export { initializeI18n } from './initialize'

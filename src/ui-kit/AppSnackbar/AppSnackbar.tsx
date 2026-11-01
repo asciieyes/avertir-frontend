@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native'
 import Animated, { FadeInDown, FadeOutDown } from 'react-native-reanimated'
-import { StylesParameters, useStyles } from '@/shared/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { IconClose, IconComponent, IconShieldAlert } from '@/ui-kit/icons'
 import { AppText } from '@/ui-kit/AppText'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
