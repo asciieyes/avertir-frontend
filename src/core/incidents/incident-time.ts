@@ -1,6 +1,6 @@
+import { TimezoneName } from '@/shared/utils/timezone'
 import { Language } from '@/core/i18n'
 import { Incident } from './types'
-import { TimezoneName } from '@/shared/utils/timezone'
 
 export type IncidentDateLabelType = 'NOW' | 'TODAY' | 'PLAIN_DATE'
 
