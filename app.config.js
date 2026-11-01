@@ -39,8 +39,8 @@ export default {
                 {
                     url: 'https://sentry.io/',
                     note: 'Use SENTRY_AUTH_TOKEN env to authenticate with Sentry.',
-                    project: 'frontend-app',
-                    organization: 'fsd9ghu9e',
+                    project: 'avertir-mobile-app',
+                    organization: process.env.SENTRY_ORGANIZATION,
                 },
             ],
         ],

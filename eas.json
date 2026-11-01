@@ -6,7 +6,7 @@
     "build": {
         "base": {
             "env": {
-                "GRADLE_OPTS": "-Dorg.gradle.jvmargs=-Dorg.gradle.parallel=true -Xmx6G -Dkotlin.daemon.jvm.options=-Xmx3G",
+                "GRADLE_OPTS": "-Dorg.gradle.jvmargs=-Dorg.gradle.parallel=true -Xmx4608M -XX:MaxMetaspaceSize=1024m",
                 "JOBS": "2"
             },
             "android": {
