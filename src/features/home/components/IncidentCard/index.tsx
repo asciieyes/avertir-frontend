@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 import { DetailedIncident, IncidentType } from '@/core/incidents'
 import { formatIncidentTime } from '@/core/incidents'
-import { StylesParameters, useStyles } from '@/shared/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { useAppTheme } from '@/ui-kit/theme'
 import { AppText } from '@/ui-kit/AppText'
 import {

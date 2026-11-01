@@ -1,6 +1,6 @@
 import { AppRadioButton, AppRadioButtonGroup } from '@/ui-kit/AppRadioButton'
 import { AppText } from '@/ui-kit/AppText'
-import { useStyles } from '@/shared/styles'
+import { useStyles } from '@/ui-kit/utils/styles'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'

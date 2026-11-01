@@ -8,7 +8,7 @@ import Animated, {
     useSharedValue,
     withSpring,
 } from 'react-native-reanimated'
-import { StylesParameters, useStyles } from '@/shared/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { useAppTheme } from '@/ui-kit/theme'
 import { AppSpinner } from '../AppSpinner'
 

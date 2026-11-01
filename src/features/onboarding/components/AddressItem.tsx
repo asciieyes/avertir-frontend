@@ -7,7 +7,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import { Address } from '@/core/address'
 import { AppText } from '@/ui-kit/AppText'
-import { StylesParameters, useStyles } from '@/shared/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { Pressable, StyleSheet } from 'react-native'
 import { useAppTheme } from '@/ui-kit/theme'
 import { IconClose, IconPlus } from '@/ui-kit/icons'

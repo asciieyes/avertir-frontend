@@ -3,7 +3,7 @@ import { StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { AppText } from '@/ui-kit/AppText'
 import { AppSpinner } from '@/ui-kit/AppSpinner'
-import { StylesParameters, useStyles } from '@/shared/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { apiQueryClient } from '@/core/api'
 import { IncidentCard } from '../components/IncidentCard'
 

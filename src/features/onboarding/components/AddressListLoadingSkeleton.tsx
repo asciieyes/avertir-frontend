@@ -1,4 +1,4 @@
-import { StylesParameters, useStyles } from '@/shared/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { useEffect, useRef } from 'react'
 import { Animated, StyleSheet, useWindowDimensions, View } from 'react-native'
 
