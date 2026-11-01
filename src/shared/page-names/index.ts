@@ -8,3 +8,5 @@ export const PAGE_NAMES = {
     ADDRESS_SETUP: 'address-setup',
     HOME: 'home',
 } as const
+
+export type PageName = (typeof PAGE_NAMES)[keyof typeof PAGE_NAMES]

@@ -1,10 +1,9 @@
 import { QueryClient, QueryCache, MutationCache } from '@tanstack/react-query'
 import createFetchClient from 'openapi-fetch'
 import createClient from 'openapi-react-query'
-import { paths } from '@/shared/frontend-api-client/v1'
-import { formatErrorForLogging } from '@/shared/logging'
+import { paths } from './types'
+import { AppLogger, formatErrorForLogging } from '@/shared/logging'
 import { authMiddleware } from '@/core/auth'
-import { AppLogger } from '@/app/utils/logging'
 
 export const apiFetchClient = createFetchClient<paths>({
     baseUrl: process.env.EXPO_PUBLIC_FRONTEND_API_URL,

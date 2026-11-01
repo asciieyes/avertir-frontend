@@ -5,9 +5,8 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 import { AppButton } from '@/ui-kit/AppButton'
-import { PAGE_NAMES } from '@/app/utils/navigation'
+import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/shared/page-names'
 import { useNavigation } from '@react-navigation/native'
-import { NAVIGATOR_NAMES } from '@/app/utils/navigation/constants'
 import { City, CITIES } from '@/core/address/types'
 
 export function WelcomePage() {

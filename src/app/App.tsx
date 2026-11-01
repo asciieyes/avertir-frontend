@@ -3,9 +3,9 @@ import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { QueryClientProvider } from '@tanstack/react-query'
 import { FONTS } from '@/ui-kit/tokens'
 import { AppThemeContextProvider } from '@/ui-kit/theme'
-import { Navigation } from '@/app/utils/navigation/initialize'
+import { Navigation } from '@/app/navigation'
 import { usePushTokenRefresh } from '@/features/push-token-refresh'
-import { queryClient } from '@/app/utils/api'
+import { queryClient } from '@/core/api'
 import { useEffect } from 'react'
 
 export default function App() {

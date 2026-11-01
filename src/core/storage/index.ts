@@ -1,8 +1,5 @@
 import { Address } from '@/core/address'
-import { DefaultStorage } from './default-storage'
-import { SecureStorage } from './secure-storage'
-
-export { useAppStorageItem } from './hooks'
+import { DefaultStorage, SecureStorage } from '@/shared/storage'
 
 type DefaultStorageData = {
     subscribedAddresses: Address[]

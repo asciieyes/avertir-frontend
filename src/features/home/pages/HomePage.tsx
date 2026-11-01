@@ -4,7 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context'
 import { AppText } from '@/ui-kit/AppText'
 import { AppSpinner } from '@/ui-kit/AppSpinner'
 import { StylesParameters, useStyles } from '@/shared/styles'
-import { apiQueryClient } from '@/app/utils/api'
+import { apiQueryClient } from '@/core/api'
 import { IncidentCard } from '../components/IncidentCard'
 
 export function HomePage() {

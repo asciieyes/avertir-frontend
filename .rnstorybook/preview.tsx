@@ -4,7 +4,7 @@ import { View } from 'react-native'
 import { type Preview } from '@storybook/react-native'
 import { FONTS } from '@/ui-kit/tokens'
 import { AppThemeContextProvider } from '@/ui-kit/theme'
-import { queryClient } from '@/app/utils/api'
+import { queryClient } from '@/core/api'
 
 const preview: Preview = {
     parameters: {},

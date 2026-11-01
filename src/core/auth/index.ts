@@ -1,5 +1,5 @@
 import { Middleware } from 'openapi-fetch'
-import { secureAppStorage } from '@/app/utils/storage'
+import { secureAppStorage } from '@/core/storage'
 
 let sessionToken: string | undefined | null = undefined
 

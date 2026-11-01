@@ -4,7 +4,7 @@ import { Image, StyleSheet, View } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient'
 import { ReactNode } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { OnboardingNotCompletedGuard } from '@/app/utils/guards'
+import { OnboardingNotCompletedGuard } from '../guards/OnboardingNotCompletedGuard'
 
 export function OnboardingMainLayout({ children }: { children: ReactNode }) {
     const styles = useStyles(stylesheet)

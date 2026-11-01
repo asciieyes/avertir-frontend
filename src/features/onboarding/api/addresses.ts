@@ -1,5 +1,5 @@
 import { City } from '@/core/address'
-import { apiQueryClient } from '@/app/utils/api'
+import { apiQueryClient } from '@/core/api'
 
 export function useAddressesQuery(search_query: string, city: City) {
     const addressesQuery = apiQueryClient.useQuery(

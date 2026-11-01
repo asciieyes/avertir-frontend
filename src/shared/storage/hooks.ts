@@ -2,10 +2,10 @@ import { useState, useEffect } from 'react'
 import { StringKeyOf } from '@/shared/types'
 import { BaseStorage } from './types'
 
-export function useAppStorageItem<
+export function useStorageItem<
     TStorageData extends Record<string, unknown>,
     TKey extends StringKeyOf<TStorageData>,
->(appStorage: BaseStorage<TStorageData>, key: TKey) {
+>(storage: BaseStorage<TStorageData>, key: TKey) {
     const [itemValue, setItemValue] = useState<TStorageData[TKey] | undefined | null>(
         undefined,
     )
@@ -13,7 +13,7 @@ export function useAppStorageItem<
     useEffect(() => {
         let isStillMounted = true
 
-        appStorage.getItem(key).then(value => {
+        storage.getItem(key).then(value => {
             if (isStillMounted) {
                 setItemValue(value)
             }
@@ -26,7 +26,7 @@ export function useAppStorageItem<
 
     async function setItemValueToStorage(newValue: TStorageData[TKey] | null) {
         setItemValue(newValue)
-        await appStorage.setItem(key, newValue)
+        await storage.setItem(key, newValue)
     }
 
     return { value: itemValue, setItemValueToStorage }
