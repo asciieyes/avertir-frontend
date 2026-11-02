@@ -1,9 +1,12 @@
-import { useAppTheme } from '@/ui-kit/theme'
-import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
-import { Image, StyleSheet, View } from 'react-native'
+import { BlurView } from 'expo-blur';
 import { LinearGradient } from 'expo-linear-gradient'
+import { Image, StyleSheet, View } from 'react-native'
 import { ReactNode } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
+
+import { useAppTheme } from '@/ui-kit/theme'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
+
 import { OnboardingNotCompletedGuard } from '../guards/OnboardingNotCompletedGuard'
 
 export function OnboardingMainLayout({ children }: { children: ReactNode }) {
@@ -24,7 +27,10 @@ export function OnboardingMainLayout({ children }: { children: ReactNode }) {
                 />
 
                 <SafeAreaView style={styles.safeAreaView}>
-                    <View style={styles.mainContentWrapper}>{children}</View>
+                    <View style={styles.wrapper}>
+                        <BlurView style={styles.blurOverlay} intensity={12} />
+                        <View style={styles.mainContentWrapper}>{children}</View>
+                    </View>
                 </SafeAreaView>
             </View>
         </OnboardingNotCompletedGuard>
@@ -63,13 +69,27 @@ const stylesheet = ({ theme }: StylesParameters) =>
             height: '100%',
         },
 
-        mainContentWrapper: {
-            position: 'relative',
+        wrapper: {
             flex: 1,
-            backgroundColor: theme.colors.backgroundGlass,
+            marginTop: 98,
+            borderRadius: 25,
+        },
+
+        blurOverlay: {
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            borderRadius: 25,
+            overflow: 'hidden',
+        },
+
+        mainContentWrapper: {
+            flex: 1,
             borderColor: theme.colors.background,
+            backgroundColor: theme.colors.backgroundGlassTintedOverlay,
             borderWidth: 1,
-            marginTop: 90,
             borderRadius: 25,
         },
     })

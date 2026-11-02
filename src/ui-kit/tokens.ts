@@ -3,23 +3,24 @@ export const SUISSE_INTL_REGULAR = 'SuisseIntl-Regular'
 
 export const FONTS = {
     [SUISSE_INTL_BOLD]: require('@assets/fonts/suisse-intl-bold.ttf'),
-    [SUISSE_INTL_REGULAR]: require('@assets/fonts/suisse-intl-regular.ttf'),
+    [SUISSE_INTL_REGULAR]: require('@assets/fonts/suisse-intl-book.ttf'),
 }
 
 export const NORMAL_LIGHT_THEME = {
     colors: {
+        brandPrimary: '#005FFF',
         background: '#FFFFFF',
-        backgroundGlass: 'rgba(256,256,256,0.33)',
+        /** Purplish tint that balances out the unconfigurable blue color saturation in expo-blur */
+        backgroundGlassTintedOverlay: 'rgba(240,230,255,0.33)', 
         backgroundContrast: '#000000',
         backgroudSecondary: '#EFEFEF',
         backgroundTertiary: '#FAFAFA',
-        backgroundTinted: '#F9F0F3',
+        backgroundTintedLight: '#F4F8FF',
+        backgroundTinted: '#F0F5FF',
         textPrimary: '#000000',
         textPrimaryInverse: '#FFFFFF',
         textSecondary: '#8C8C8C',
-        brandPrimary: '#EA2966',
-        brandSecondary: '#7588FF',
-        brandPrimaryTint: 'rgba(234, 41, 102, 0.14)',
+        textHighlight: '#005FFF',
         criticalTint: '#FBD8DB',
         critical: '#EA3A49',
     },

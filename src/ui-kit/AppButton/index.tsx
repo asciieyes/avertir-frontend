@@ -33,7 +33,7 @@ export function AppButton({
     const currentBackgroundColor = isDisabled
         ? styles.buttonDisabled.backgroundColor
         : styles.button.backgroundColor
-    const loadingBackgroundColor = theme.colors.brandPrimaryTint
+    const loadingBackgroundColor = theme.colors.backgroundTinted
 
     const loadingAnimationStyles = useAnimatedStyle(() => ({
         marginInline: interpolate(loadingAnimation.value, [0, 1], [0, 34]),

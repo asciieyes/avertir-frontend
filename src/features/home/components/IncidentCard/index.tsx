@@ -65,7 +65,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
                     <IconClock
                         color={
                             dateLabelType === 'NOW'
-                                ? theme.colors.critical
+                                ? theme.colors.textHighlight
                                 : theme.colors.textPrimary
                         }
                     />
@@ -89,7 +89,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
 const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         card: {
-            backgroundColor: theme.colors.backgroundTinted,
+            backgroundColor: theme.colors.backgroundTintedLight,
             borderRadius: 16,
             paddingVertical: 20,
             paddingHorizontal: 18,
@@ -124,7 +124,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         dateLabelNow: {
-            color: theme.colors.critical,
+            color: theme.colors.textHighlight,
         },
 
         timeRange: {
