@@ -2,8 +2,8 @@
     "translation": {
         "onboarding": {
             "welcomePage": {
-                "welcomeHeading": "Welcome",
-                "selectCityText": "Select the city you want to monitor"
+                "heading": "Welcome",
+                "description": "Avertir is an app that notifies you whenever there is an water/power outage in Belgrade."
             },
             "addressSetupPage": {
                 "heading": "Add an address",

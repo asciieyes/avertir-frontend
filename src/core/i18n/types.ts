@@ -4,8 +4,8 @@ export interface Locale {
     translation: {
         onboarding: {
             welcomePage: {
-                welcomeHeading: string
-                selectCityText: string
+                heading: string
+                description: string
             }
 
             addressSetupPage: {

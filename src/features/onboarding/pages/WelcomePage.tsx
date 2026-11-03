@@ -1,13 +1,11 @@
-import { AppRadioButton, AppRadioButtonGroup } from '@/ui-kit/AppRadioButton'
-import { AppText } from '@/ui-kit/AppText'
-import { useStyles } from '@/ui-kit/utils/styles'
-import { useState } from 'react'
+import { useNavigation } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
-import { AppButton } from '@/ui-kit/AppButton'
 import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/shared/page-names'
-import { useNavigation } from '@react-navigation/native'
-import { City, CITIES } from '@/core/address/types'
+import { AppText } from '@/ui-kit/AppText'
+import { useStyles } from '@/ui-kit/utils/styles'
+import { AppButton } from '@/ui-kit/AppButton'
+import { CITIES } from '@/core/address/types'
 
 export function WelcomePage() {
     const styles = useStyles(stylesheet)
@@ -16,16 +14,10 @@ export function WelcomePage() {
 
     const { navigate } = useNavigation()
 
-    const [city, setCity] = useState<string | null>(null)
-
     function handleNextStep() {
-        if (!city) {
-            return
-        }
-
         navigate(NAVIGATOR_NAMES.ONBOARDING, {
             screen: PAGE_NAMES.ADDRESS_SETUP,
-            params: { city: city as City },
+            params: { city: CITIES.BELGRADE }, // TODO: city selection
         })
     }
 
@@ -33,31 +25,14 @@ export function WelcomePage() {
         <>
             <View style={styles.mainTopContainer}>
                 <AppText variant="headingLevel1">
-                    {translate('onboarding.welcomePage.welcomeHeading')}
+                    {translate('onboarding.welcomePage.heading')}
                 </AppText>
 
-                <AppText>
-                    {translate('onboarding.welcomePage.selectCityText')}
-                </AppText>
-
-                <View style={styles.formContainer}>
-                    <AppRadioButtonGroup
-                        selectedValue={city}
-                        onSelectedValueChange={setCity}
-                    >
-                        {Object.values(CITIES).map(city => (
-                            <AppRadioButton value={city} key={city}>
-                                {translate(`cities.${city}`)}
-                            </AppRadioButton>
-                        ))}
-                    </AppRadioButtonGroup>
-                </View>
+                <AppText>{translate('onboarding.welcomePage.description')}</AppText>
             </View>
 
             <View style={styles.nextButtonContainer}>
-                <AppButton isDisabled={!city} onPress={handleNextStep}>
-                    Next
-                </AppButton>
+                <AppButton onPress={handleNextStep}>Next</AppButton>
             </View>
         </>
     )
@@ -71,10 +46,6 @@ const stylesheet = () =>
             paddingBlock: 32,
             display: 'flex',
             gap: 10,
-        },
-
-        formContainer: {
-            marginTop: 24,
         },
 
         nextButtonContainer: {
