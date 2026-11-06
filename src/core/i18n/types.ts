@@ -1,11 +1,21 @@
 import { City } from '@/core/address'
 
+interface NotificationMockupLocale {
+    title: string
+    description: string
+    timestamp: string
+}
+
 export interface Locale {
     translation: {
         onboarding: {
             welcomePage: {
                 heading: string
                 description: string
+                notificationsMockup: {
+                    waterOutage: NotificationMockupLocale
+                    powerOutage: NotificationMockupLocale
+                }
             }
 
             addressSetupPage: {

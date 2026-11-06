@@ -88,7 +88,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
         mainContentWrapper: {
             flex: 1,
             borderColor: theme.colors.background,
-            backgroundColor: theme.colors.backgroundGlassTintedOverlay,
+            backgroundColor: theme.colors.backgroundGlass,
             borderWidth: 1,
             borderRadius: 25,
         },
