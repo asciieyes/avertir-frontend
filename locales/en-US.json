@@ -6,7 +6,7 @@
                 "description": "Avertir is an app that notifies you whenever there is an water/power outage in Belgrade.",
                 "notificationsMockup": {
                     "waterOutage": {
-                        "title": "Water outage on Podujevska 5",
+                        "title": "Water outage on Dunavska",
                         "description": "Today from 12:00 to 15:00",
                         "timestamp": "11:50"
                     },

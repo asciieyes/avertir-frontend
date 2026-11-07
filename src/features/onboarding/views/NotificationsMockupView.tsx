@@ -87,6 +87,6 @@ const stylesheet = () =>
             gap: 8,
             pointerEvents: 'none',
             marginBottom: 20,
-            paddingInline: 10,
+            paddingInline: 14,
         },
     })
