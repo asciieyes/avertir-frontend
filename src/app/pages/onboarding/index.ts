@@ -1,5 +1,5 @@
 import Transition from 'react-native-screen-transitions'
-import { createBlankStackNavigator } from 'react-native-screen-transitions/blank-stack'
+import { createBlankStackNavigator } from 'react-native-screen-transitions/react-navigation'
 import { PAGE_NAMES } from '@/shared/page-names'
 import {
     AddressSetupPage,

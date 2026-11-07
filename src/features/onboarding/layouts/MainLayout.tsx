@@ -1,7 +1,7 @@
-import { BlurView } from 'expo-blur';
+import { BlurView, BlurTargetView } from 'expo-blur'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Image, StyleSheet, View } from 'react-native'
-import { ReactNode } from 'react'
+import { ReactNode, useRef } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
 
 import { useAppTheme } from '@/ui-kit/theme'
@@ -13,26 +13,35 @@ export function OnboardingMainLayout({ children }: { children: ReactNode }) {
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
 
+    const blurBackgroundRef = useRef(null)
+
     return (
         <OnboardingNotCompletedGuard>
-            <View style={styles.layoutContainer}>
-                <Image
-                    style={styles.bannerImage}
-                    source={require('@assets/images/sky.jpg')}
-                />
+            <BlurTargetView ref={blurBackgroundRef} style={StyleSheet.absoluteFill}>
+                <View style={styles.layoutContainer}>
+                    <Image
+                        style={styles.bannerImage}
+                        source={require('@assets/images/sky.jpg')}
+                    />
 
-                <LinearGradient
-                    style={styles.imageFadeOverlay}
-                    colors={['transparent', theme.colors.background]}
-                />
+                    <LinearGradient
+                        style={styles.imageFadeOverlay}
+                        colors={['transparent', theme.colors.background]}
+                    />
+                </View>
+            </BlurTargetView>
 
-                <SafeAreaView style={styles.safeAreaView}>
-                    <View style={styles.wrapper}>
-                        <BlurView style={styles.blurOverlay} intensity={14} />
-                        <View style={styles.mainContentWrapper}>{children}</View>
-                    </View>
-                </SafeAreaView>
-            </View>
+            <SafeAreaView style={styles.safeAreaView}>
+                <BlurView
+                    intensity={12}
+                    blurMethod="dimezisBlurViewSdk31Plus"
+                    tint='systemChromeMaterialLight'
+                    blurTarget={blurBackgroundRef}
+                    style={styles.mainContentWrapper}
+                >
+                    {children}
+                </BlurView>
+            </SafeAreaView>
         </OnboardingNotCompletedGuard>
     )
 }
@@ -69,12 +78,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
             height: '100%',
         },
 
-        wrapper: {
-            flex: 1,
-            marginTop: 68,
-            borderRadius: 25,
-        },
-
         blurOverlay: {
             position: 'absolute',
             top: 0,
@@ -86,10 +89,11 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         mainContentWrapper: {
+            marginTop: 98,
+            borderRadius: 25,
             flex: 1,
             borderColor: theme.colors.background,
-            backgroundColor: theme.colors.backgroundGlass,
+            // backgroundColor: theme.colors.backgroundGlass,
             borderWidth: 1,
-            borderRadius: 25,
         },
     })
