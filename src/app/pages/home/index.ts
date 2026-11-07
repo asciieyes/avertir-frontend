@@ -1,4 +1,4 @@
-import { createBlankStackNavigator } from 'react-native-screen-transitions/react-navigation'
+import { createBlankStackNavigator } from 'react-native-screen-transitions/blank-stack'
 import Transition from 'react-native-screen-transitions'
 import { PAGE_NAMES } from '@/shared/page-names'
 import { HomePage } from '@/features/home'

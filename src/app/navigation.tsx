@@ -1,5 +1,5 @@
 import { createStaticNavigation } from '@react-navigation/native'
-import { createBlankStackNavigator } from 'react-native-screen-transitions/react-navigation'
+import { createBlankStackNavigator } from 'react-native-screen-transitions/blank-stack'
 import { RootLayout } from '@/app/layouts/RootLayout'
 import { onboardingNavigator } from '@/app/pages/onboarding'
 import { homeNavigator } from '@/app/pages/home'

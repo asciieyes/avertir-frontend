@@ -1,8 +1,10 @@
 import { BlurView, BlurTargetView } from 'expo-blur'
 import { LinearGradient } from 'expo-linear-gradient'
-import { Image, StyleSheet, View } from 'react-native'
+import { Image, Platform, StyleSheet, View } from 'react-native'
 import { ReactNode, useRef } from 'react'
 import { SafeAreaView } from 'react-native-safe-area-context'
+
+import { applyWebOnlyStyles } from '@/shared/utils/styles'
 
 import { useAppTheme } from '@/ui-kit/theme'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
@@ -32,15 +34,19 @@ export function OnboardingMainLayout({ children }: { children: ReactNode }) {
             </BlurTargetView>
 
             <SafeAreaView style={styles.safeAreaView}>
-                <BlurView
-                    intensity={12}
-                    blurMethod="dimezisBlurViewSdk31Plus"
-                    tint='systemChromeMaterialLight'
-                    blurTarget={blurBackgroundRef}
-                    style={styles.mainContentWrapper}
-                >
-                    {children}
-                </BlurView>
+                {Platform.OS === 'web' ? (
+                    <View style={styles.mainContentSheet}>{children}</View>
+                ) : (
+                    <BlurView
+                        intensity={12}
+                        blurMethod="dimezisBlurViewSdk31Plus"
+                        tint="systemChromeMaterialLight"
+                        blurTarget={blurBackgroundRef}
+                        style={styles.mainContentSheet}
+                    >
+                        {children}
+                    </BlurView>
+                )}
             </SafeAreaView>
         </OnboardingNotCompletedGuard>
     )
@@ -78,22 +84,13 @@ const stylesheet = ({ theme }: StylesParameters) =>
             height: '100%',
         },
 
-        blurOverlay: {
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            borderRadius: 25,
-            overflow: 'hidden',
-        },
-
-        mainContentWrapper: {
+        mainContentSheet: {
             marginTop: 98,
             borderRadius: 25,
             flex: 1,
             borderColor: theme.colors.background,
-            // backgroundColor: theme.colors.backgroundGlass,
+            backgroundColor: theme.colors.backgroundGlass,
             borderWidth: 1,
+            ...applyWebOnlyStyles({ backdropFilter: 'blur(3px)' }),
         },
     })

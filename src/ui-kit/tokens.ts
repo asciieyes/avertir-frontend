@@ -10,7 +10,7 @@ export const NORMAL_LIGHT_THEME = {
     colors: {
         brandPrimary: '#005FFF',
         background: '#FFFFFF',
-        backgroundGlass: 'rgba(255, 255, 255,0.4)', 
+        backgroundGlass: 'rgba(255, 255, 255,0.3)', 
         backgroundContrast: '#000000',
         backgroudSecondary: '#EFEFEF',
         backgroundTertiary: '#FAFAFA',
