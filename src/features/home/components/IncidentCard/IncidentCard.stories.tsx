@@ -39,12 +39,10 @@ export default meta
 
 type Story = StoryObj<typeof IncidentCard>
 
-/** Water outage currently in progress — red "Now" label and red clock. */
 export const HappeningNow: Story = {
     args: { incident: makeIncidentMock() },
 }
 
-/** Power outage scheduled for later today — "Today" label. */
 export const ScheduledToday: Story = {
     args: {
         incident: makeIncidentMock({
@@ -58,7 +56,6 @@ export const ScheduledToday: Story = {
     },
 }
 
-/** Starts on another day — falls back to a plain formatted date (e.g. "June 28"). */
 export const FutureDate: Story = {
     args: {
         incident: makeIncidentMock({
@@ -68,7 +65,6 @@ export const FutureDate: Story = {
     },
 }
 
-/** No end date — the time range shows only the start time. */
 export const NoEndDate: Story = {
     args: {
         incident: makeIncidentMock({
@@ -78,7 +74,6 @@ export const NoEndDate: Story = {
     },
 }
 
-/** Exactly two impacted addresses — both shown, no "(+N)" marker. */
 export const TwoAddresses: Story = {
     args: {
         incident: makeIncidentMock({
@@ -94,7 +89,6 @@ export const TwoAddresses: Story = {
     },
 }
 
-/** More than two addresses — the remainder collapses into a "(+N)" marker. */
 export const ManyAddresses: Story = {
     args: {
         incident: makeIncidentMock({
@@ -125,7 +119,6 @@ export const ManyAddresses: Story = {
     },
 }
 
-/** Very long address names — each row truncates to a single line with an ellipsis. */
 export const LongAddressNames: Story = {
     args: {
         incident: makeIncidentMock({
@@ -150,7 +143,6 @@ export const LongAddressNames: Story = {
     },
 }
 
-/** No impacted addresses — the title falls back to the impacted city. */
 export const NoAddresses: Story = {
     args: {
         incident: makeIncidentMock({ impactedAddresses: [] }),

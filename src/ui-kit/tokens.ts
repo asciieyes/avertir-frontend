@@ -10,8 +10,7 @@ export const NORMAL_LIGHT_THEME = {
     colors: {
         brandPrimary: '#005FFF',
         background: '#FFFFFF',
-        /** Purplish tint that balances out the unconfigurable blue color saturation in expo-blur */
-        backgroundGlassTintedOverlay: 'rgba(240,230,255,0.33)', 
+        backgroundGlass: 'rgba(255, 255, 255,0.3)', 
         backgroundContrast: '#000000',
         backgroudSecondary: '#EFEFEF',
         backgroundTertiary: '#FAFAFA',
