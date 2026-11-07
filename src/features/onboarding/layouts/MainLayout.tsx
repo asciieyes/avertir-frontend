@@ -28,7 +28,7 @@ export function OnboardingMainLayout({ children }: { children: ReactNode }) {
 
                 <SafeAreaView style={styles.safeAreaView}>
                     <View style={styles.wrapper}>
-                        <BlurView style={styles.blurOverlay} intensity={12} />
+                        <BlurView style={styles.blurOverlay} intensity={14} />
                         <View style={styles.mainContentWrapper}>{children}</View>
                     </View>
                 </SafeAreaView>
@@ -71,7 +71,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         wrapper: {
             flex: 1,
-            marginTop: 98,
+            marginTop: 68,
             borderRadius: 25,
         },
 
