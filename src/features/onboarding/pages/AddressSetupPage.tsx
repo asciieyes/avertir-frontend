@@ -49,7 +49,11 @@ export function AddressSetupPage({
 
     const addressesQuery = useAddressesQuery(
         debouncedAddressSearchQuery,
-        { city: route.params.city, district: DISTRICTS.BELGRADE_BARAJEVO, neighborhood: 'TODO' }, // FIXME: district wiring
+        {
+            city: route.params.city,
+            district: DISTRICTS.BELGRADE_BARAJEVO,
+            neighborhood: 'TODO',
+        }, // FIXME: district wiring
     )
 
     const registrationMutation = useRegistrationMutation()

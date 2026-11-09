@@ -1,4 +1,4 @@
-import { useNavigation } from '@react-navigation/native'
+import { useIsFocused, useNavigation } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/shared/page-names'
@@ -9,17 +9,22 @@ import { CITIES } from '@/core/address/types'
 import { NotificationsMockupView } from '../views/NotificationsMockupView'
 
 export function WelcomePage() {
+    const navigation = useNavigation()
+    const isFocused = useIsFocused()
+
     const styles = useStyles(stylesheet)
 
     const [translate] = useTranslation()
 
-    const { navigate } = useNavigation()
-
     function handleNextStep() {
-        navigate(NAVIGATOR_NAMES.ONBOARDING, {
+        navigation.navigate(NAVIGATOR_NAMES.ONBOARDING, {
             screen: PAGE_NAMES.ADDRESS_SETUP,
             params: { city: CITIES.BELGRADE }, // TODO: city selection
         })
+    }
+
+    if (!isFocused) {
+        return <></>
     }
 
     return (

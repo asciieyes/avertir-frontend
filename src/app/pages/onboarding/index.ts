@@ -1,5 +1,4 @@
-import Transition from 'react-native-screen-transitions'
-import { createBlankStackNavigator } from 'react-native-screen-transitions/blank-stack'
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
 
 import { PAGE_NAMES } from '@/shared/page-names'
 
@@ -9,21 +8,25 @@ import {
     WelcomePage,
 } from '@/features/onboarding'
 
-export const onboardingNavigator = createBlankStackNavigator({
+export const onboardingNavigator = createNativeStackNavigator({
     layout: OnboardingMainLayout,
     screens: {
         [PAGE_NAMES.WELCOME]: {
             screen: WelcomePage,
+            options: {
+                headerShown: false,
+                presentation: 'transparentModal',
+            },
         },
 
         [PAGE_NAMES.ADDRESS_SETUP]: {
             screen: AddressSetupPage,
             options: {
-                ...Transition.Presets.SlideFromBottom(),
-                gestureEnabled: false,
+                headerShown: false,
+                presentation: 'transparentModal',
+                animation: 'fade_from_bottom',
             },
-            initialParams: { city: 'BELGRADE' } // mock, remove FIXME
         },
     },
-    initialRouteName: PAGE_NAMES.ADDRESS_SETUP, // mock, remove FIXME
+    initialRouteName: PAGE_NAMES.WELCOME,
 })

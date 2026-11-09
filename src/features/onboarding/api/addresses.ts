@@ -2,7 +2,10 @@ import { apiQueryClient } from '@/core/api'
 
 import { AddressSearchOptions } from '../types/address-search'
 
-export function useAddressesQuery(search_query: string, options: AddressSearchOptions) {
+export function useAddressesQuery(
+    search_query: string,
+    options: AddressSearchOptions,
+) {
     const addressesQuery = apiQueryClient.useQuery(
         'get',
         '/frontend-api/v1/addresses/',
@@ -12,7 +15,7 @@ export function useAddressesQuery(search_query: string, options: AddressSearchOp
                     search_query,
                     city: options.city,
                     district: options.district,
-                    neighborhood: options.neighborhood
+                    neighborhood: options.neighborhood,
                 },
             },
         },

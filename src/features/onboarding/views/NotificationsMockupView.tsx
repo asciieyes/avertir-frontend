@@ -15,9 +15,9 @@ import { NotificationMockupItem } from '../components/NotificationMockupItem'
 const APPEAR_DELAY_MS = 1300
 const STAGGER_MS = 50
 const VISIBLE_DURATION_MS = 900
-const TRANSITION_DURATION_MS = 400
+const TRANSITION_DURATION_MS = 500
 const APPEAR_OFFSET_Y = 5
-const SWIPE_DISTANCE_X = 310
+const SWIPE_DISTANCE_X = 350
 
 const NOTIFICATIONS = ['waterOutage', 'powerOutage'] as const
 
@@ -75,7 +75,10 @@ function AnimatedNotification({
 
     const animatedStyle = useAnimatedStyle(() => ({
         opacity: opacity.value,
-        transform: [{ translateX: translateX.value }, { translateY: translateY.value }],
+        transform: [
+            { translateX: translateX.value },
+            { translateY: translateY.value },
+        ],
     }))
 
     return <Animated.View style={animatedStyle}>{children}</Animated.View>

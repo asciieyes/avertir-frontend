@@ -7,8 +7,8 @@ export interface StylesParameters {
 }
 
 export type NamedStyles<T> = {
-  [P in keyof T]: ViewStyle | TextStyle | ImageStyle;
-};
+    [P in keyof T]: ViewStyle | TextStyle | ImageStyle
+}
 
 /**
  * Creates styles that change based on parameteres like theme

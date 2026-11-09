@@ -53,7 +53,8 @@ export function formatIncidentTime(
     const end = incident.endDate ? new Date(incident.endDate) : null
 
     const isEnded = end ? now >= end : false
-    const isHappeningNow = now >= start && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
+    const isHappeningNow =
+        now >= start && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
 
     const dateLabelType: IncidentDateLabelType = isHappeningNow
         ? 'NOW'
