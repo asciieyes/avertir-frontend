@@ -1,1 +1,9 @@
-export { Address, City, Country, CITIES, COUNTRIES } from './types'
+export {
+    Address,
+    City,
+    Country,
+    CITIES,
+    COUNTRIES,
+    District,
+    DISTRICTS,
+} from './types'

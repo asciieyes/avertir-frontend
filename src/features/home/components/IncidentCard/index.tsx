@@ -48,6 +48,8 @@ export function IncidentCard({ incident }: IncidentCardProps) {
             ? formattedDate
             : translate(INCIDENT_DATE_LABEL_TRANSLATION_KEYS[dateLabelType])
 
+    const districtList = incident.impactedAddresses.map(address => address.district).join(', ')
+
     return (
         <View style={styles.card}>
             <View style={styles.header}>
@@ -57,8 +59,8 @@ export function IncidentCard({ incident }: IncidentCardProps) {
             </View>
 
             <View style={styles.details}>
-                <AppText style={styles.city}>
-                    {translate(`cities.${incident.impactedCity}`)}
+                <AppText style={styles.subtitle}>
+                    {districtList}
                 </AppText>
 
                 <View style={styles.dateTimeRow}>
@@ -106,7 +108,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             marginLeft: 30,
         },
 
-        city: {
+        subtitle: {
             fontSize: 13,
             color: theme.colors.textSecondary,
         },

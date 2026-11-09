@@ -1,13 +1,11 @@
 import { INCIDENT_STATUSES, INCIDENT_TYPES } from '@/core/incidents'
-import { CITIES } from '@/core/address'
 import { formatIncidentTime } from './incident-time'
 
 const INCIDENT_BASE_MOCK = {
     id: 'incident-1',
-    dataSourceUrl: '',
-    impactedCity: CITIES.AMSTERDAM,
+    provider: 'ED',
     type: INCIDENT_TYPES.POWER_OUTAGE,
-    status: INCIDENT_STATUSES.ONGOING,
+    status: INCIDENT_STATUSES.PRESENT,
 }
 
 describe('Core / User incident listing / Incident time', () => {
@@ -83,7 +81,7 @@ describe('Core / User incident listing / Incident time', () => {
                 startDate: startDate.toISOString(),
             },
             'en-US',
-            'US/Pacific',
+            'America/Los_Angeles',
         )
 
         expect(incidentTime.formattedDate).toBe('May 15')
@@ -104,7 +102,7 @@ describe('Core / User incident listing / Incident time', () => {
                 endDate: endDate.toISOString(),
             },
             'en-US',
-            'Brazil/East',
+            'America/Sao_Paulo',
         )
 
         expect(incidentTime.formattedDate).toBe('May 15')

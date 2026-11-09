@@ -1,27 +1,31 @@
 import { getTimeZone } from 'react-native-localize'
-import { AppText } from '@/ui-kit/AppText'
-import { AppTextInput } from '@/ui-kit/AppTextInput'
-import { useDebouncedValue } from '@/shared/utils/debounce'
-import { useStyles } from '@/ui-kit/utils/styles'
-import { City } from '@/core/address'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+
+import { useDebouncedValue } from '@/shared/utils/debounce'
+import { NAVIGATOR_NAMES } from '@/shared/page-names'
+import { TimezoneName } from '@/shared/utils/timezone'
+import { tryCatchAsync } from '@/shared/result-pattern'
+import { AppLogger } from '@/shared/logging'
+
+import { AppText } from '@/ui-kit/AppText'
+import { AppTextInput } from '@/ui-kit/AppTextInput'
+import { useStyles } from '@/ui-kit/utils/styles'
+import { AppButton } from '@/ui-kit/AppButton'
+
+import { City, DISTRICTS } from '@/core/address'
 import { Language } from '@/core/i18n'
-import { ScrollView, StyleSheet, View } from 'react-native'
-import { AddressItem } from '../components/AddressItem'
-import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 import { initializeNotifications } from '@/core/push-notifications'
 import { useSnackbarsStore } from '@/core/snackbars'
-import { AppButton } from '@/ui-kit/AppButton'
-import { NAVIGATOR_NAMES } from '@/shared/page-names'
+
+import { AddressItem } from '../components/AddressItem'
+import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 import { useAddressesQuery } from '../api/addresses'
 import { useRegistrationMutation } from '../api/registration'
-import { tryCatchAsync } from '@/shared/result-pattern'
 import { defaultAppStorage, secureAppStorage } from '@/core/storage'
-import { AppLogger } from '@/shared/logging'
 import { useAddressSelection } from '../hooks/address-selection'
-import { TimezoneName } from '@/shared/utils/timezone'
 
 export type AddressSetupPageParams = {
     city: City
@@ -45,7 +49,7 @@ export function AddressSetupPage({
 
     const addressesQuery = useAddressesQuery(
         debouncedAddressSearchQuery,
-        route.params.city,
+        { city: route.params.city, district: DISTRICTS.BELGRADE_BARAJEVO, neighborhood: 'TODO' }, // FIXME: district wiring
     )
 
     const registrationMutation = useRegistrationMutation()
