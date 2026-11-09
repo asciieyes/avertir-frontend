@@ -1,11 +1,16 @@
 import { useIsFocused, useNavigation } from '@react-navigation/native'
+import Animated from 'react-native-reanimated'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
+
 import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/shared/page-names'
+
 import { AppText } from '@/ui-kit/AppText'
 import { useStyles } from '@/ui-kit/utils/styles'
 import { AppButton } from '@/ui-kit/AppButton'
+
 import { CITIES } from '@/core/address/types'
+
 import { NotificationsMockupView } from '../views/NotificationsMockupView'
 
 export function WelcomePage() {
@@ -23,12 +28,15 @@ export function WelcomePage() {
         })
     }
 
-    if (!isFocused) {
-        return <></>
-    }
-
     return (
-        <>
+        <Animated.View
+            style={{
+                opacity: isFocused ? 1 : 0,
+                flex: 1,
+                transitionProperty: 'opacity',
+                transitionDuration: 150,
+            }}
+        >
             <View style={styles.mainTopContainer}>
                 <AppText variant="headingLevel1">
                     {translate('onboarding.welcomePage.heading')}
@@ -42,7 +50,7 @@ export function WelcomePage() {
             <View style={styles.nextButtonContainer}>
                 <AppButton onPress={handleNextStep}>Next</AppButton>
             </View>
-        </>
+        </Animated.View>
     )
 }
 
