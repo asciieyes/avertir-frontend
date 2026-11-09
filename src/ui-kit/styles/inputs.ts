@@ -17,7 +17,7 @@ export function createInputBaseStyles({ theme }: StylesParameters) {
 
         inputText: {
             fontFamily: theme.fonts.primaryRegular,
-            fontSize: 16,
+            fontSize: 14,
             color: theme.colors.textPrimary,
         } satisfies TextStyle,
 
