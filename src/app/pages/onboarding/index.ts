@@ -16,6 +16,7 @@ export const onboardingNavigator = createNativeStackNavigator({
             options: {
                 headerShown: false,
                 presentation: 'transparentModal',
+                contentStyle: { backgroundColor: 'transparent' },
             },
         },
 
@@ -24,7 +25,7 @@ export const onboardingNavigator = createNativeStackNavigator({
             options: {
                 headerShown: false,
                 presentation: 'transparentModal',
-                animation: 'fade_from_bottom',
+                contentStyle: { backgroundColor: 'transparent' },
             },
         },
     },

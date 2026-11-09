@@ -26,6 +26,7 @@ import { useAddressesQuery } from '../api/addresses'
 import { useRegistrationMutation } from '../api/registration'
 import { defaultAppStorage, secureAppStorage } from '@/core/storage'
 import { useAddressSelection } from '../hooks/address-selection'
+import { AppSelect } from '@/ui-kit/AppSelect'
 
 export type AddressSetupPageParams = {
     city: City

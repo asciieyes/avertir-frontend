@@ -34,7 +34,7 @@ export function WelcomePage() {
                 opacity: isFocused ? 1 : 0,
                 flex: 1,
                 transitionProperty: 'opacity',
-                transitionDuration: 150,
+                transitionDuration: 250,
             }}
         >
             <View style={styles.mainTopContainer}>
