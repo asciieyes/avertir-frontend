@@ -1,4 +1,4 @@
-import { useAppTheme } from '@/ui-kit/theme'
+import { createInputBaseStyles } from '@/ui-kit/styles/inputs'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { useState } from 'react'
 import { StyleSheet, TextInput } from 'react-native'
@@ -20,8 +20,6 @@ export function AppTextInput({
 }: AppTextInputProps) {
     const styles = useStyles(stylesheet)
 
-    const { theme } = useAppTheme()
-
     const [isFocused, setIsFocused] = useState(false)
 
     function onInputFocus() {
@@ -36,12 +34,9 @@ export function AppTextInput({
 
     return (
         <TextInput
-            style={{
-                ...styles.textInput,
-                ...(isFocused ? styles.textInputFocused : {}),
-            }}
+            style={[styles.textInput, isFocused && styles.textInputFocused]}
             placeholder={placeholder}
-            placeholderTextColor={theme.colors.textSecondary}
+            placeholderTextColor={styles.textInputPlaceholder.color}
             value={value}
             onChangeText={onChangeText}
             onFocus={onInputFocus}
@@ -50,22 +45,22 @@ export function AppTextInput({
     )
 }
 
-const stylesheet = ({ theme }: StylesParameters) =>
-    StyleSheet.create({
+const stylesheet = (parameters: StylesParameters) => {
+    const { inputBox, inputBoxActive, inputText, inputPlaceholderText } =
+        createInputBaseStyles(parameters)
+
+    return StyleSheet.create({
         textInput: {
-            fontFamily: theme.fonts.primaryRegular,
-            fontSize: 14,
-            padding: 12,
-            borderColor: theme.colors.textPrimary,
-            backgroundColor: theme.colors.background,
-            borderWidth: 1,
+            ...inputBox,
+            ...inputText,
 
             outlineColor: 'transparent',
             outlineWidth: 0,
             outlineStyle: 'solid',
         },
 
-        textInputFocused: {
-            borderColor: theme.colors.brandPrimary,
-        },
+        textInputFocused: inputBoxActive,
+
+        textInputPlaceholder: inputPlaceholderText,
     })
+}
