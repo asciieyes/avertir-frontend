@@ -1,2 +1,0 @@
-- Options slot instead of data-driven select options
-- check select fully
