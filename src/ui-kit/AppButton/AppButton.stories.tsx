@@ -16,3 +16,27 @@ export const Default: Story = {
         isLoading: false,
     },
 }
+
+export const Outlined: Story = {
+    args: {
+        children: 'Button',
+        variant: 'outlined',
+    },
+}
+
+export const OutlinedSmall: Story = {
+    args: {
+        children: 'Button',
+        variant: 'outlined',
+        size: 'small',
+    },
+}
+
+export const OutlinedDisabled: Story = {
+    args: {
+        children: 'Button',
+        variant: 'outlined',
+        size: 'small',
+        isDisabled: true,
+    },
+}

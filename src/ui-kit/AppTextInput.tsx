@@ -6,6 +6,7 @@ import { StyleSheet, TextInput } from 'react-native'
 interface AppTextInputProps {
     value?: string
     placeholder?: string
+    isDisabled?: boolean
     onChangeText?: (newValue: string) => void
     onFocus?: VoidFunction
     onBlur?: VoidFunction
@@ -14,6 +15,7 @@ interface AppTextInputProps {
 export function AppTextInput({
     value,
     placeholder,
+    isDisabled,
     onChangeText,
     onFocus,
     onBlur,
@@ -34,7 +36,12 @@ export function AppTextInput({
 
     return (
         <TextInput
-            style={[styles.textInput, isFocused && styles.textInputFocused]}
+            style={[
+                styles.textInput,
+                isFocused && styles.textInputFocused,
+                isDisabled && styles.textInputDisabled,
+            ]}
+            editable={!isDisabled}
             placeholder={placeholder}
             placeholderTextColor={styles.textInputPlaceholder.color}
             value={value}
@@ -46,8 +53,13 @@ export function AppTextInput({
 }
 
 const stylesheet = (parameters: StylesParameters) => {
-    const { inputBox, inputBoxActive, inputText, inputPlaceholderText } =
-        createInputBaseStyles(parameters)
+    const {
+        inputBox,
+        inputBoxActive,
+        inputBoxDisabled,
+        inputText,
+        inputPlaceholderText,
+    } = createInputBaseStyles(parameters)
 
     return StyleSheet.create({
         textInput: {
@@ -60,6 +72,8 @@ const stylesheet = (parameters: StylesParameters) => {
         },
 
         textInputFocused: inputBoxActive,
+
+        textInputDisabled: inputBoxDisabled,
 
         textInputPlaceholder: inputPlaceholderText,
     })

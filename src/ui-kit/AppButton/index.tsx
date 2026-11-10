@@ -14,6 +14,8 @@ import { AppSpinner } from '../AppSpinner'
 
 interface AppButtonProps {
     children: ReactNode
+    variant?: 'filled' | 'outlined'
+    size?: 'medium' | 'small'
     isDisabled?: boolean
     isLoading?: boolean
     onPress?: VoidFunction
@@ -21,6 +23,8 @@ interface AppButtonProps {
 
 export function AppButton({
     children,
+    variant = 'filled',
+    size = 'medium',
     isDisabled,
     isLoading,
     onPress,
@@ -30,9 +34,14 @@ export function AppButton({
 
     const loadingAnimation = useSharedValue(0)
 
-    const currentBackgroundColor = isDisabled
+    const isOutlined = variant === 'outlined'
+
+    const filledBackgroundColor = isDisabled
         ? styles.buttonDisabled.backgroundColor
         : styles.button.backgroundColor
+    const currentBackgroundColor = isOutlined
+        ? styles.buttonOutlined.backgroundColor
+        : filledBackgroundColor
     const loadingBackgroundColor = theme.colors.backgroundTinted
 
     const loadingAnimationStyles = useAnimatedStyle(() => ({
@@ -60,8 +69,13 @@ export function AppButton({
                 <Animated.View
                     style={[
                         styles.button,
+                        size === 'small' && styles.buttonSmall,
+                        isOutlined && styles.buttonOutlined,
                         pressed && styles.buttonPressed,
-                        isDisabled && styles.buttonDisabled,
+                        isDisabled &&
+                            (isOutlined
+                                ? styles.buttonOutlinedDisabled
+                                : styles.buttonDisabled),
                         loadingAnimationStyles,
                     ]}
                 >
@@ -70,10 +84,13 @@ export function AppButton({
                     ) : (
                         <AppText>
                             <Text
-                                style={{
-                                    ...styles.buttonText,
-                                    ...(isDisabled ? styles.buttonTextDisabled : {}),
-                                }}
+                                style={[
+                                    styles.buttonText,
+                                    isOutlined && styles.buttonTextOutlined,
+                                    isDisabled &&
+                                        !isOutlined &&
+                                        styles.buttonTextDisabled,
+                                ]}
                             >
                                 {children}
                             </Text>
@@ -100,6 +117,21 @@ const stylesheet = ({ theme }: StylesParameters) =>
             gap: 8,
         },
 
+        buttonSmall: {
+            height: 37,
+            paddingBlock: 8,
+        },
+
+        buttonOutlined: {
+            backgroundColor: theme.colors.background,
+            borderWidth: 1,
+            borderColor: theme.colors.brandPrimary,
+        },
+
+        buttonOutlinedDisabled: {
+            opacity: 0.4,
+        },
+
         buttonPressed: {
             opacity: 0.7,
         },
@@ -112,6 +144,10 @@ const stylesheet = ({ theme }: StylesParameters) =>
             fontSize: 14,
             color: theme.colors.textPrimaryInverse,
             fontFamily: theme.fonts.primaryBold,
+        },
+
+        buttonTextOutlined: {
+            color: theme.colors.brandPrimary,
         },
 
         buttonTextDisabled: {

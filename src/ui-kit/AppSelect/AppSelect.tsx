@@ -8,30 +8,33 @@ import { useAppTheme } from '@/ui-kit/theme'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { AppSelectOption } from './AppSelectOption'
 
-export interface AppSelectOptionItem {
-    value: string
+export interface AppSelectOptionItem<TValue extends string = string> {
+    value: TValue
     label: string
 }
 
-interface AppSelectBaseProps {
-    value: AppSelectOptionItem | null
+interface AppSelectBaseProps<TValue extends string> {
+    value: AppSelectOptionItem<TValue> | null
     placeholder: string
-    onValueChange: (newValue: AppSelectOptionItem) => void
+    isDisabled?: boolean
+    onValueChange: (newValue: AppSelectOptionItem<TValue>) => void
 }
 
-type AppSelectProps = AppSelectBaseProps &
+type AppSelectProps<TValue extends string> = AppSelectBaseProps<TValue> &
     (
-        | { options: AppSelectOptionItem[]; children?: never }
+        | { options: AppSelectOptionItem<TValue>[]; children?: never }
         | {
               options?: never
               children: (
-                  onOptionPress: (option: AppSelectOptionItem) => void,
+                  onOptionPress: (option: AppSelectOptionItem<TValue>) => void,
               ) => ReactNode
           }
     )
 
-export function AppSelect(props: AppSelectProps) {
-    const { value, placeholder, onValueChange } = props
+export function AppSelect<TValue extends string = string>(
+    props: AppSelectProps<TValue>,
+) {
+    const { value, placeholder, isDisabled, onValueChange } = props
 
     const styles = useStyles(stylesheet)
 
@@ -39,7 +42,7 @@ export function AppSelect(props: AppSelectProps) {
 
     const [isOpen, setIsOpen] = useState(false)
 
-    function handleOptionPress(option: AppSelectOptionItem) {
+    function handleOptionPress(option: AppSelectOptionItem<TValue>) {
         onValueChange(option)
         setIsOpen(false)
     }
@@ -47,16 +50,18 @@ export function AppSelect(props: AppSelectProps) {
     return (
         <>
             <Pressable
+                disabled={isDisabled}
                 onPress={() => setIsOpen(true)}
                 accessibilityRole="button"
                 accessibilityLabel={placeholder}
-                accessibilityState={{ expanded: isOpen }}
+                accessibilityState={{ expanded: isOpen, disabled: isDisabled }}
             >
                 {({ pressed }) => (
                     <View
                         style={[
                             styles.selectBox,
                             (pressed || isOpen) && styles.selectBoxActive,
+                            isDisabled && styles.selectBoxDisabled,
                         ]}
                     >
                         <AppText
@@ -93,8 +98,13 @@ export function AppSelect(props: AppSelectProps) {
 }
 
 const stylesheet = (parameters: StylesParameters) => {
-    const { inputBox, inputBoxActive, inputText, inputPlaceholderText } =
-        createInputBaseStyles(parameters)
+    const {
+        inputBox,
+        inputBoxActive,
+        inputBoxDisabled,
+        inputText,
+        inputPlaceholderText,
+    } = createInputBaseStyles(parameters)
 
     return StyleSheet.create({
         selectBox: {
@@ -106,6 +116,8 @@ const stylesheet = (parameters: StylesParameters) => {
         },
 
         selectBoxActive: inputBoxActive,
+
+        selectBoxDisabled: inputBoxDisabled,
 
         selectText: {
             ...inputText,

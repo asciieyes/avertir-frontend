@@ -1,0 +1,2 @@
+- [ ] Better bg for inputs (40% transparency)
+- [ ] Review stories: many entries or flexible few entries with inputs

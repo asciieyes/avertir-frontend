@@ -18,6 +18,7 @@ import { initializeNotifications } from '@/core/push-notifications'
 import { useSnackbarsStore } from '@/core/snackbars'
 
 import { useRegistrationMutation } from '../api/registration'
+import { AddressFormView } from '../views/AddressFormView'
 import { defaultAppStorage, secureAppStorage } from '@/core/storage'
 
 export type AddressSetupPageParams = {
@@ -38,6 +39,10 @@ export function AddressSetupPage({
     const { reset } = useNavigation()
 
     const registrationMutation = useRegistrationMutation()
+
+    function handleAddressAdd() {
+        // TODO: collect added addresses and render them in a list
+    }
 
     async function handleSave() {
         const language = i18n.language as Language // TODO: manage typed language in a store
@@ -133,6 +138,13 @@ export function AddressSetupPage({
                 <AppText variant="headingLevel1">
                     {translate('onboarding.addressSetupPage.heading')}
                 </AppText>
+
+                <View style={styles.formContainer}>
+                    <AddressFormView
+                        city={route.params.city}
+                        onAdd={handleAddressAdd}
+                    />
+                </View>
             </View>
 
             <View style={styles.nextButtonContainer}>
@@ -160,23 +172,6 @@ const stylesheet = () =>
 
         formContainer: {
             marginTop: 16,
-            marginBottom: 12,
-        },
-
-        resultScrollView: {
-            flex: 1,
-        },
-
-        resultScrollViewContent: {
-            paddingBlock: 2,
-        },
-
-        addressList: {
-            gap: 12,
-            paddingInline: 1,
-        },
-
-        selectedAddressList: {
             marginBottom: 12,
         },
 

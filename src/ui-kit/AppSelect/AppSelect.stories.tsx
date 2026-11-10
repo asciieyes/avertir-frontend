@@ -51,6 +51,15 @@ export const WithValue: Story = {
     },
 }
 
+export const Disabled: Story = {
+    args: {
+        placeholder: 'Naselje',
+        options: DISTRICT_OPTIONS,
+        value: null,
+        isDisabled: true,
+    },
+}
+
 export const LongValue: Story = {
     args: {
         placeholder: 'Opština *',

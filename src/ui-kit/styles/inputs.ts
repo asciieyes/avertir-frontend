@@ -15,6 +15,10 @@ export function createInputBaseStyles({ theme }: StylesParameters) {
             borderColor: theme.colors.brandPrimary,
         } satisfies ViewStyle,
 
+        inputBoxDisabled: {
+            opacity: 0.4,
+        } satisfies ViewStyle,
+
         inputText: {
             fontFamily: theme.fonts.primaryRegular,
             fontSize: 14,
