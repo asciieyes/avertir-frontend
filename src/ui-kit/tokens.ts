@@ -18,6 +18,7 @@ export const NORMAL_LIGHT_THEME = {
         backgroundTinted: '#F0F5FF',
         backgroundSheet: 'rgba(255, 255, 255, 0.94)',
         borderSubtle: '#E7E7E7',
+        borderPrimary: '#000000',
         textPrimary: '#000000',
         textPrimaryInverse: '#FFFFFF',
         textSecondary: '#8C8C8C',

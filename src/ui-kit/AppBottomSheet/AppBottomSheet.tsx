@@ -3,7 +3,6 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
-import { useAppTheme } from '@/ui-kit/theme'
 
 interface AppBottomSheetProps {
     isOpen: boolean
@@ -12,7 +11,6 @@ interface AppBottomSheetProps {
 }
 
 export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProps) {
-    const {theme } = useAppTheme();
     const styles = useStyles(stylesheet)
 
     const insets = useSafeAreaInsets()
