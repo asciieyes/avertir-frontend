@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { ReactNode, useState } from 'react'
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
 import { AppBottomSheet } from '@/ui-kit/AppBottomSheet'
 import { AppText } from '@/ui-kit/AppText'
@@ -6,36 +6,41 @@ import { IconChevronDown } from '@/ui-kit/icons'
 import { createInputBaseStyles } from '@/ui-kit/styles/inputs'
 import { useAppTheme } from '@/ui-kit/theme'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
-import { AppSelectOptionRow } from './AppSelectOptionRow'
+import { AppSelectOption } from './AppSelectOption'
 
-export interface AppSelectOption {
+export interface AppSelectOptionItem {
     value: string
     label: string
 }
 
-interface AppSelectProps {
-    options: AppSelectOption[]
-    value: string | null
+interface AppSelectBaseProps {
+    value: AppSelectOptionItem | null
     placeholder: string
-    onValueChange: (newValue: string) => void
+    onValueChange: (newValue: AppSelectOptionItem) => void
 }
 
-export function AppSelect({
-    options,
-    value,
-    placeholder,
-    onValueChange,
-}: AppSelectProps) {
+type AppSelectProps = AppSelectBaseProps &
+    (
+        | { options: AppSelectOptionItem[]; children?: never }
+        | {
+              options?: never
+              children: (
+                  onOptionPress: (option: AppSelectOptionItem) => void,
+              ) => ReactNode
+          }
+    )
+
+export function AppSelect(props: AppSelectProps) {
+    const { value, placeholder, onValueChange } = props
+
     const styles = useStyles(stylesheet)
 
     const { theme } = useAppTheme()
 
     const [isOpen, setIsOpen] = useState(false)
 
-    const selectedOption = options.find(option => option.value === value)
-
-    function handleOptionPress(option: AppSelectOption) {
-        onValueChange(option.value)
+    function handleOptionPress(option: AppSelectOptionItem) {
+        onValueChange(option)
         setIsOpen(false)
     }
 
@@ -58,10 +63,10 @@ export function AppSelect({
                             numberOfLines={1}
                             style={[
                                 styles.selectText,
-                                !selectedOption && styles.selectPlaceholderText,
+                                !value && styles.selectPlaceholderText,
                             ]}
                         >
-                            {selectedOption?.label ?? placeholder}
+                            {value?.label ?? placeholder}
                         </AppText>
 
                         <IconChevronDown color={theme.colors.textPrimary} />
@@ -71,14 +76,16 @@ export function AppSelect({
 
             <AppBottomSheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 <ScrollView>
-                    {options.map(option => (
-                        <AppSelectOptionRow
-                            key={option.value}
-                            label={option.label}
-                            isSelected={option.value === value}
-                            onPress={() => handleOptionPress(option)}
-                        />
-                    ))}
+                    {typeof props.children === 'function'
+                        ? props.children(handleOptionPress)
+                        : props.options.map(option => (
+                              <AppSelectOption
+                                  key={option.value}
+                                  label={option.label}
+                                  isSelected={option.value === value?.value}
+                                  onPress={() => handleOptionPress(option)}
+                              />
+                          ))}
                 </ScrollView>
             </AppBottomSheet>
         </>

@@ -4,17 +4,17 @@ import { Pressable, StyleSheet, View } from 'react-native'
 import { AppText } from '@/ui-kit/AppText'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 
-interface AppSelectOptionRowProps {
+export interface AppSelectOptionProps {
     label: string
     isSelected: boolean
     onPress: VoidFunction
 }
 
-export function AppSelectOptionRow({
+export function AppSelectOption({
     label,
     isSelected,
     onPress,
-}: AppSelectOptionRowProps) {
+}: AppSelectOptionProps) {
     const styles = useStyles(stylesheet)
 
     return (
