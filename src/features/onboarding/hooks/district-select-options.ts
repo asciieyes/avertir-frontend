@@ -1,9 +1,7 @@
-import { useMemo } from 'react'
-
 import { AppSelectOptionItem } from '@/ui-kit/AppSelect'
 
-import { CITY_DISTRICTS } from './constants'
-import { City, District, DISTRICTS } from './types'
+import { DISTRICTS_BY_CITY } from '../../../core/address/constants'
+import { City, District, DISTRICTS } from '../../../core/address/types'
 
 const DISTRICT_LABELS: Record<District, string> = {
     [DISTRICTS.BELGRADE_STARI_GRAD]: 'Stari grad',
@@ -29,12 +27,8 @@ const DISTRICT_LABELS: Record<District, string> = {
 export function useDistrictSelectOptions(
     city: City,
 ): AppSelectOptionItem<District>[] {
-    return useMemo(
-        () =>
-            CITY_DISTRICTS[city].map(district => ({
-                value: district,
-                label: DISTRICT_LABELS[district],
-            })),
-        [city],
-    )
+    return DISTRICTS_BY_CITY[city].map(district => ({
+        value: district,
+        label: DISTRICT_LABELS[district],
+    }))
 }

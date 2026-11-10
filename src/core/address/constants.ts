@@ -1,11 +1,11 @@
 import { CITIES, City, COUNTRIES, Country, District, DISTRICTS } from './types'
 
-export const CITY_COUNTRIES: Record<City, Country> = {
+export const COUNTRY_BY_CITY: Record<City, Country> = {
     [CITIES.BELGRADE]: COUNTRIES.SERBIA,
     [CITIES.AMSTERDAM]: COUNTRIES.NETHERLANDS,
 }
 
-export const CITY_DISTRICTS: Record<City, District[]> = {
+export const DISTRICTS_BY_CITY: Record<City, District[]> = {
     [CITIES.BELGRADE]: [
         DISTRICTS.BELGRADE_STARI_GRAD,
         DISTRICTS.BELGRADE_SAVSKI_VENAC,

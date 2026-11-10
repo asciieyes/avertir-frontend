@@ -7,45 +7,14 @@ import { AppSelect, AppSelectOptionItem } from '@/ui-kit/AppSelect'
 import { AppTextInput } from '@/ui-kit/AppTextInput'
 import { useStyles } from '@/ui-kit/utils/styles'
 
-import {
-    Address,
-    City,
-    CITY_COUNTRIES,
-    District,
-    useDistrictSelectOptions,
-    useNeighborhoodSelectOptions,
-} from '@/core/address'
+import { Address, City, CITY_COUNTRIES, District } from '@/core/address'
+
+import { useDistrictSelectOptions } from '../hooks/district-select-options'
+import { useNeighborhoodSelectOptions } from '../hooks/neighborhood-select-options'
 
 interface AddressFormViewProps {
     city: City
     onAdd: (address: Address) => void
-}
-
-interface DraftAddressParameters {
-    city: City
-    district: District
-    neighborhood: string | null
-    street: string
-}
-
-function createDraftAddress({
-    city,
-    district,
-    neighborhood,
-    street,
-}: DraftAddressParameters): Address {
-    return {
-        // TODO: temporary local id, replace with backend address id once address search is wired
-        id: [city, district, neighborhood, street].join('|'),
-        city,
-        country: CITY_COUNTRIES[city],
-        district,
-        neighborhood,
-        // TODO: street holds raw user input, replace with street/addressNumber from address search
-        street,
-        addressNumber: null,
-        postcode: null,
-    }
 }
 
 export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
@@ -57,12 +26,10 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
         null,
     )
     const [neighborhood, setNeighborhood] = useState<AppSelectOptionItem | null>(null)
-    const [street, setStreet] = useState('')
+    const [addressSearchQuery, setAddressSearchQuery] = useState('')
 
     const districtOptions = useDistrictSelectOptions(city)
     const neighborhoodOptions = useNeighborhoodSelectOptions(district?.value ?? null)
-
-    const trimmedStreet = street.trim()
 
     function handleDistrictChange(newDistrict: AppSelectOptionItem<District>) {
         if (newDistrict.value !== district?.value) {
@@ -73,20 +40,24 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
     }
 
     function handleAdd() {
-        if (!district || !trimmedStreet) {
+        if (!district) {
             return
         }
 
-        onAdd(
-            createDraftAddress({
-                city,
-                district: district.value,
-                neighborhood: neighborhood?.value ?? null,
-                street: trimmedStreet,
-            }),
-        )
+        onAdd({
+            // TODO: temporary local id, replace with backend address id once address search is wired
+            id: [city, district, neighborhood, addressSearchQuery].join('|'),
+            city,
+            country: CITY_COUNTRIES[city],
+            district: district.value,
+            neighborhood: neighborhood?.value,
+            // TODO: street holds raw user input, replace with street/addressNumber from address search
+            street: addressSearchQuery,
+            addressNumber: null,
+            postcode: null,
+        })
 
-        setStreet('')
+        setAddressSearchQuery('')
     }
 
     return (
@@ -114,12 +85,12 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
                 <AppTextInput
                     placeholder={translate(
                         district
-                            ? 'onboarding.addressSetupPage.streetPlaceholder'
-                            : 'onboarding.addressSetupPage.streetPlaceholderDistrictRequired',
+                            ? 'onboarding.addressSetupPage.addressSearchPlaceholder'
+                            : 'onboarding.addressSetupPage.addressSearchPlaceholderDistrictRequired',
                     )}
-                    value={street}
+                    value={addressSearchQuery}
                     isDisabled={!district}
-                    onChangeText={setStreet}
+                    onChangeText={setAddressSearchQuery}
                 />
             </View>
 
@@ -127,7 +98,7 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
                 <AppButton
                     variant="outlined"
                     size="small"
-                    isDisabled={!district || !trimmedStreet}
+                    isDisabled={!district || !addressSearchQuery.trim()}
                     onPress={handleAdd}
                 >
                     {translate('onboarding.addressSetupPage.addButton')}

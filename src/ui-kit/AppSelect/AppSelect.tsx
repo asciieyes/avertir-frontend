@@ -20,16 +20,23 @@ interface AppSelectBaseProps<TValue extends string> {
     onValueChange: (newValue: AppSelectOptionItem<TValue>) => void
 }
 
-type AppSelectProps<TValue extends string> = AppSelectBaseProps<TValue> &
-    (
-        | { options: AppSelectOptionItem<TValue>[]; children?: never }
-        | {
-              options?: never
-              children: (
-                  onOptionPress: (option: AppSelectOptionItem<TValue>) => void,
-              ) => ReactNode
-          }
-    )
+interface AppSelectDataDrivenProps<
+    TValue extends string,
+> extends AppSelectBaseProps<TValue> {
+    options: AppSelectOptionItem<TValue>[]
+}
+
+interface AppSelectChildrenDrivenProps<
+    TValue extends string,
+> extends AppSelectBaseProps<TValue> {
+    children: (
+        onOptionPress: (option: AppSelectOptionItem<TValue>) => void,
+    ) => ReactNode
+}
+
+type AppSelectProps<TValue extends string> =
+    | AppSelectDataDrivenProps<TValue>
+    | AppSelectChildrenDrivenProps<TValue>
 
 export function AppSelect<TValue extends string = string>(
     props: AppSelectProps<TValue>,
@@ -81,7 +88,7 @@ export function AppSelect<TValue extends string = string>(
 
             <AppBottomSheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 <ScrollView>
-                    {typeof props.children === 'function'
+                    {'children' in props
                         ? props.children(handleOptionPress)
                         : props.options.map(option => (
                               <AppSelectOption
