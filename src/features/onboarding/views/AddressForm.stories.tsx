@@ -3,7 +3,7 @@ import { ComponentProps, useState } from 'react'
 import { View } from 'react-native'
 import { Address, CITIES } from '@/core/address'
 import { AppText } from '@/ui-kit/AppText'
-import { AddressFormView } from './AddressFormView'
+import { AddressFormView } from './AddressForm'
 
 const meta: Meta<typeof AddressFormView> = {
     component: AddressFormView,

@@ -18,7 +18,7 @@ import { initializeNotifications } from '@/core/push-notifications'
 import { useSnackbarsStore } from '@/core/snackbars'
 
 import { useRegistrationMutation } from '../api/registration'
-import { AddressFormView } from '../views/AddressFormView'
+import { AddressFormView } from '../views/AddressForm'
 import { defaultAppStorage, secureAppStorage } from '@/core/storage'
 
 export type AddressSetupPageParams = {
