@@ -1,2 +1,3 @@
 - [ ] Better bg for inputs (40% transparency)
-- [ ] Review stories: many entries or flexible few entries with inputs
+- [ ] Remake select trigger: accept slot for text, omit icon prop
+- [ ] Remake select option: accept slot for label

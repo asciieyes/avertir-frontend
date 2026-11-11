@@ -63,7 +63,7 @@ export function AddressSelect({
         setSearchQuery('')
     }
 
-    function handleAddressPress(address: Address) {
+    function selectAddress(address: Address) {
         onValueChange(address)
         handleClose()
     }
@@ -97,7 +97,7 @@ export function AddressSelect({
                             key={address.id}
                             label={formatAddressLabel(address)}
                             isSelected={address.id === value?.id}
-                            onPress={() => handleAddressPress(address)}
+                            onPress={() => selectAddress(address)}
                         />
                     ))}
                 </ScrollView>
