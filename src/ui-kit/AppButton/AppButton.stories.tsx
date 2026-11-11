@@ -21,6 +21,7 @@ export const Outlined: Story = {
     args: {
         children: 'Button',
         variant: 'outlined',
+        isLoading: false,
     },
 }
 
