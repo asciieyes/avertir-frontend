@@ -3,6 +3,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
+import Animated, { FadeIn } from 'react-native-reanimated'
 
 interface AppBottomSheetProps {
     isOpen: boolean
@@ -30,7 +31,14 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
                     onPress={onClose}
                     accessible={false}
                     importantForAccessibility="no"
-                />
+                >
+                    {isOpen && (
+                        <Animated.View
+                            entering={FadeIn.delay(180).duration(300)}
+                            style={styles.backdropOverlay}
+                        />
+                    )}
+                </Pressable>
 
                 <View style={[styles.sheet, { paddingBottom: insets.bottom }]}>
                     <View style={styles.grabber} />
@@ -46,10 +54,16 @@ const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         modalContainer: {
             flex: 1,
+            justifyContent: 'flex-end',
         },
 
         backdrop: {
+            ...StyleSheet.absoluteFill,
+        },
+
+        backdropOverlay: {
             flex: 1,
+            backgroundColor: theme.colors.backgroundOverlay,
         },
 
         sheet: {
