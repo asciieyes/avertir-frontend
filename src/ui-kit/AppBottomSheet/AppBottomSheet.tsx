@@ -1,9 +1,16 @@
 import { ReactNode } from 'react'
 import { Modal, Pressable, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler'
 
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
-import Animated, { FadeIn } from 'react-native-reanimated'
+import Animated, {
+    FadeIn,
+    useAnimatedStyle,
+    useSharedValue,
+    withDelay,
+    withTiming,
+} from 'react-native-reanimated'
 
 interface AppBottomSheetProps {
     isOpen: boolean
@@ -11,10 +18,38 @@ interface AppBottomSheetProps {
     children: ReactNode
 }
 
+const SWIPE_VELOCITY_TRIGGER = 300
+const SWIPE_VELOCITY_TRIGGER_MIN_TRANSLATION = 100
+
+const SWIPE_TRANSLATION_TRIGGER = 300
+
 export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProps) {
     const styles = useStyles(stylesheet)
 
     const insets = useSafeAreaInsets()
+
+    const swipePosition = useSharedValue(0)
+    const animatedStyle = useAnimatedStyle(() => ({
+        transform: [{ translateY: swipePosition.value }],
+    }))
+
+    const panGesture = usePanGesture({
+        onUpdate(event) {
+            swipePosition.value = event.translationY
+        },
+        onDeactivate(event) {
+            if (
+                (event.velocityY >= SWIPE_VELOCITY_TRIGGER &&
+                    event.translationY >= SWIPE_VELOCITY_TRIGGER_MIN_TRANSLATION) ||
+                event.translationY >= SWIPE_TRANSLATION_TRIGGER
+            ) {
+                swipePosition.value = withDelay(400, withTiming(0, { duration: 10 }))
+                onClose()
+            } else {
+                swipePosition.value = withTiming(0, { duration: 100 })
+            }
+        },
+    })
 
     return (
         <Modal
@@ -40,11 +75,21 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
                     )}
                 </Pressable>
 
-                <View style={[styles.sheet, { paddingBottom: insets.bottom }]}>
-                    <View style={styles.grabber} />
+                <Animated.View
+                    style={[
+                        styles.sheet,
+                        { paddingBottom: insets.bottom },
+                        animatedStyle,
+                    ]}
+                >
+                    <GestureDetector gesture={panGesture}>
+                        <View style={styles.grabberArea}>
+                            <View style={styles.grabber} />
+                        </View>
+                    </GestureDetector>
 
                     <View style={styles.sheetContent}>{children}</View>
-                </View>
+                </Animated.View>
             </View>
         </Modal>
     )
@@ -73,6 +118,10 @@ const stylesheet = ({ theme }: StylesParameters) =>
             borderTopRightRadius: 20,
         },
 
+        grabberArea: {
+            height: 40,
+        },
+
         grabber: {
             alignSelf: 'center',
             marginTop: 6,
@@ -84,7 +133,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         sheetContent: {
             flex: 1,
-            paddingTop: 40,
             paddingInline: 31,
         },
     })
