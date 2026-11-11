@@ -7,6 +7,7 @@ interface AppTextInputProps {
     value?: string
     placeholder?: string
     isDisabled?: boolean
+    autoFocus?: boolean
     onChangeText?: (newValue: string) => void
     onFocus?: VoidFunction
     onBlur?: VoidFunction
@@ -16,6 +17,7 @@ export function AppTextInput({
     value,
     placeholder,
     isDisabled,
+    autoFocus,
     onChangeText,
     onFocus,
     onBlur,
@@ -42,6 +44,7 @@ export function AppTextInput({
                 isDisabled && styles.textInputDisabled,
             ]}
             editable={!isDisabled}
+            autoFocus={autoFocus}
             placeholder={placeholder}
             placeholderTextColor={styles.textInputPlaceholder.color}
             value={value}

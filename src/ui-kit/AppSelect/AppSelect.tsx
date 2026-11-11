@@ -1,12 +1,8 @@
 import { ReactNode, useState } from 'react'
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native'
+import { ScrollView } from 'react-native'
 import { AppBottomSheet } from '@/ui-kit/AppBottomSheet'
-import { AppText } from '@/ui-kit/AppText'
-import { IconChevronDown } from '@/ui-kit/icons'
-import { createInputBaseStyles } from '@/ui-kit/styles/inputs'
-import { useAppTheme } from '@/ui-kit/theme'
-import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { AppSelectOption } from './AppSelectOption'
+import { AppSelectTrigger } from './AppSelectTrigger'
 
 export interface AppSelectOptionItem<TValue extends string = string> {
     value: TValue
@@ -43,10 +39,6 @@ export function AppSelect<TValue extends string = string>(
 ) {
     const { value, placeholder, isDisabled, onValueChange } = props
 
-    const styles = useStyles(stylesheet)
-
-    const { theme } = useAppTheme()
-
     const [isOpen, setIsOpen] = useState(false)
 
     function handleOptionPress(option: AppSelectOptionItem<TValue>) {
@@ -56,35 +48,13 @@ export function AppSelect<TValue extends string = string>(
 
     return (
         <>
-            <Pressable
-                disabled={isDisabled}
+            <AppSelectTrigger
+                text={value?.label ?? null}
+                placeholder={placeholder}
+                isActive={isOpen}
+                isDisabled={isDisabled}
                 onPress={() => setIsOpen(true)}
-                accessibilityRole="button"
-                accessibilityLabel={placeholder}
-                accessibilityState={{ expanded: isOpen, disabled: isDisabled }}
-            >
-                {({ pressed }) => (
-                    <View
-                        style={[
-                            styles.selectBox,
-                            (pressed || isOpen) && styles.selectBoxActive,
-                            isDisabled && styles.selectBoxDisabled,
-                        ]}
-                    >
-                        <AppText
-                            numberOfLines={1}
-                            style={[
-                                styles.selectText,
-                                !value && styles.selectPlaceholderText,
-                            ]}
-                        >
-                            {value?.label ?? placeholder}
-                        </AppText>
-
-                        <IconChevronDown color={theme.colors.textPrimary} />
-                    </View>
-                )}
-            </Pressable>
+            />
 
             <AppBottomSheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
                 <ScrollView>
@@ -102,35 +72,4 @@ export function AppSelect<TValue extends string = string>(
             </AppBottomSheet>
         </>
     )
-}
-
-const stylesheet = (parameters: StylesParameters) => {
-    const {
-        inputBox,
-        inputBoxActive,
-        inputBoxDisabled,
-        inputText,
-        inputPlaceholderText,
-    } = createInputBaseStyles(parameters)
-
-    return StyleSheet.create({
-        selectBox: {
-            ...inputBox,
-            flexDirection: 'row',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: 8,
-        },
-
-        selectBoxActive: inputBoxActive,
-
-        selectBoxDisabled: inputBoxDisabled,
-
-        selectText: {
-            ...inputText,
-            flexShrink: 1,
-        },
-
-        selectPlaceholderText: inputPlaceholderText,
-    })
 }

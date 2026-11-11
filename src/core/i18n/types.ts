@@ -22,8 +22,9 @@ export interface Locale {
                 heading: string
                 districtPlaceholder: string
                 neighborhoodPlaceholder: string
-                addressSearchPlaceholder: string
-                addressSearchPlaceholderDistrictRequired: string
+                addressSelectPlaceholder: string
+                addressSelectPlaceholderDistrictRequired: string
+                addressSearchInputPlaceholder: string
                 addButton: string
                 saveButton: string
                 permissionDeniedError: string

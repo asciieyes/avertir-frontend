@@ -4,13 +4,13 @@ import { useTranslation } from 'react-i18next'
 
 import { AppButton } from '@/ui-kit/AppButton'
 import { AppSelect, AppSelectOptionItem } from '@/ui-kit/AppSelect'
-import { AppTextInput } from '@/ui-kit/AppTextInput'
 import { useStyles } from '@/ui-kit/utils/styles'
 
-import { Address, City, CITY_COUNTRIES, District } from '@/core/address'
+import { Address, City, District } from '@/core/address'
 
 import { useDistrictSelectOptions } from '../hooks/district-select-options'
 import { useNeighborhoodSelectOptions } from '../hooks/neighborhood-select-options'
+import { AddressSelect } from './AddressSelect'
 
 interface AddressFormViewProps {
     city: City
@@ -26,7 +26,7 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
         null,
     )
     const [neighborhood, setNeighborhood] = useState<AppSelectOptionItem | null>(null)
-    const [addressSearchQuery, setAddressSearchQuery] = useState('')
+    const [selectedAddress, setSelectedAddress] = useState<Address | null>(null)
 
     const districtOptions = useDistrictSelectOptions(city)
     const neighborhoodOptions = useNeighborhoodSelectOptions(district?.value ?? null)
@@ -34,30 +34,20 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
     function handleDistrictChange(newDistrict: AppSelectOptionItem<District>) {
         if (newDistrict.value !== district?.value) {
             setNeighborhood(null)
+            setSelectedAddress(null)
         }
 
         setDistrict(newDistrict)
     }
 
     function handleAdd() {
-        if (!district) {
+        if (!selectedAddress) {
             return
         }
 
-        onAdd({
-            // TODO: temporary local id, replace with backend address id once address search is wired
-            id: [city, district, neighborhood, addressSearchQuery].join('|'),
-            city,
-            country: CITY_COUNTRIES[city],
-            district: district.value,
-            neighborhood: neighborhood?.value,
-            // TODO: street holds raw user input, replace with street/addressNumber from address search
-            street: addressSearchQuery,
-            addressNumber: null,
-            postcode: null,
-        })
+        onAdd(selectedAddress)
 
-        setAddressSearchQuery('')
+        setSelectedAddress(null)
     }
 
     return (
@@ -82,15 +72,15 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
                     onValueChange={setNeighborhood}
                 />
 
-                <AppTextInput
+                <AddressSelect
                     placeholder={translate(
                         district
-                            ? 'onboarding.addressSetupPage.addressSearchPlaceholder'
-                            : 'onboarding.addressSetupPage.addressSearchPlaceholderDistrictRequired',
+                            ? 'onboarding.addressSetupPage.addressSelectPlaceholder'
+                            : 'onboarding.addressSetupPage.addressSelectPlaceholderDistrictRequired',
                     )}
-                    value={addressSearchQuery}
+                    value={selectedAddress}
                     isDisabled={!district}
-                    onChangeText={setAddressSearchQuery}
+                    onValueChange={setSelectedAddress}
                 />
             </View>
 
@@ -98,7 +88,7 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
                 <AppButton
                     variant="outlined"
                     size="small"
-                    isDisabled={!district || !addressSearchQuery.trim()}
+                    isDisabled={!selectedAddress}
                     onPress={handleAdd}
                 >
                     {translate('onboarding.addressSetupPage.addButton')}
