@@ -1,5 +1,4 @@
 import { useFonts } from 'expo-font'
-import { useEffect } from 'react'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { QueryClientProvider } from '@tanstack/react-query'
 
@@ -8,18 +7,14 @@ import { AppThemeContextProvider } from '@/ui-kit/theme'
 
 import { queryClient } from '@/core/api'
 
-import { usePushTokenRefresh } from '@/features/push-token-refresh'
+import { usePushTokenRefresh } from '@/features/device-info-sync'
 
 import { Navigation } from '@/app/navigation'
 
 export default function App() {
     const [areFontsLoaded] = useFonts(FONTS)
 
-    const { refreshPushToken } = usePushTokenRefresh(queryClient)
-
-    useEffect(() => {
-        refreshPushToken()
-    }, [])
+    usePushTokenRefresh(queryClient)
 
     if (!areFontsLoaded) {
         return <></>

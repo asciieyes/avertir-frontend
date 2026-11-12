@@ -8,7 +8,10 @@ export const homeNavigator = createNativeStackNavigator({
     screens: {
         [PAGE_NAMES.HOME]: {
             screen: HomePage,
-            options: { animation: 'simple_push' },
+            options: {
+                animation: 'simple_push',
+                headerShown: false,
+            },
         },
     },
     initialRouteName: PAGE_NAMES.HOME,

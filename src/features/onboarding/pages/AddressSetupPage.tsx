@@ -1,4 +1,5 @@
 import { getTimeZone } from 'react-native-localize'
+import { useState } from 'react'
 import { StyleSheet, View } from 'react-native'
 import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
@@ -12,14 +13,14 @@ import { AppText } from '@/ui-kit/AppText'
 import { useStyles } from '@/ui-kit/utils/styles'
 import { AppButton } from '@/ui-kit/AppButton'
 
-import { City } from '@/core/address'
+import { Address, City } from '@/core/address'
 import { Language } from '@/core/i18n'
 import { initializeNotifications } from '@/core/push-notifications'
 import { useSnackbarsStore } from '@/core/snackbars'
+import { defaultAppStorage, secureAppStorage } from '@/core/storage'
 
 import { useRegistrationMutation } from '../api/registration'
 import { AddressFormView } from '../views/AddressForm'
-import { defaultAppStorage, secureAppStorage } from '@/core/storage'
 
 export type AddressSetupPageParams = {
     city: City
@@ -40,8 +41,9 @@ export function AddressSetupPage({
 
     const registrationMutation = useRegistrationMutation()
 
-    function handleAddressAdd() {
-        // TODO: collect added addresses and render them in a list
+    const [addresses, setAddresses] = useState<Address[]>([])
+    function handleAddressAdd(address: Address) {
+        setAddresses([...addresses, address])
     }
 
     async function handleSave() {
@@ -99,7 +101,7 @@ export function AddressSetupPage({
             registrationMutation.mutateAsync({
                 body: {
                     notificationToken,
-                    subscribedAddresses: [], // TODO: data wiring
+                    subscribedAddresses: addresses,
                     appLanguage: language,
                     deviceTimezone,
                 },
@@ -122,7 +124,7 @@ export function AddressSetupPage({
         await defaultAppStorage.setMultipleItems({
             isOnboardingCompleted: true,
             notificationToken,
-            subscribedAddresses: [], // TODO: wiring
+            subscribedAddresses: addresses,
         })
         await secureAppStorage.setItem(
             'sessionToken',
@@ -145,11 +147,13 @@ export function AddressSetupPage({
                         onAdd={handleAddressAdd}
                     />
                 </View>
+
+                <AppText variant="body">{JSON.stringify(addresses)}</AppText>
             </View>
 
             <View style={styles.nextButtonContainer}>
                 <AppButton
-                    isDisabled={true} // TODO: condition
+                    isDisabled={addresses.length === 0}
                     isLoading={registrationMutation.isPending}
                     onPress={handleSave}
                 >
