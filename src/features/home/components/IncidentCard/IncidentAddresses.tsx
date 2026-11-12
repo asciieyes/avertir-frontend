@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native'
 
 import { DetailedIncident } from '@/core/incidents'
-import { formatAddressLabel } from '@/core/formatting'
 
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { AppText } from '@/ui-kit/AppText'
@@ -26,7 +25,7 @@ export function IncidentAddresses({ incident }: { incident: DetailedIncident }) 
                 return (
                     <View key={address.id} style={styles.addressRow}>
                         <AppText style={styles.title} numberOfLines={1}>
-                            {formatAddressLabel(address)}
+                            {address.street}
                         </AppText>
 
                         {isLastVisible && hiddenAddressesCount > 0 && (

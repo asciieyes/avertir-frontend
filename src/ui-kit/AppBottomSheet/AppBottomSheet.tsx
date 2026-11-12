@@ -13,6 +13,7 @@ import Animated, {
     useAnimatedStyle,
     useSharedValue,
     withDelay,
+    withSpring,
     withTiming,
 } from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
@@ -51,7 +52,7 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
                 swipePosition.value = withDelay(400, withTiming(0, { duration: 10 }))
                 scheduleOnRN(onClose)
             } else {
-                swipePosition.value = withTiming(0, { duration: 100 })
+                swipePosition.value = withSpring(0, { damping: 16, mass: 1, stiffness: 165 })
             }
         },
     })
