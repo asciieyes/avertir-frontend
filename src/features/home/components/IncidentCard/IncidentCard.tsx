@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 
+import { dedupe } from '@/shared/utils/arrays'
 import { useDeviceTimezone } from '@/shared/utils/timezone'
 
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
@@ -30,6 +31,7 @@ const INCIDENT_TYPE_ICONS: Record<IncidentType, IconComponent> = {
 const INCIDENT_DATE_LABEL_TRANSLATION_KEYS = {
     NOW: 'incidentCard.dateLabelNow',
     TODAY: 'incidentCard.dateLabelToday',
+    TOMORROW: 'incidentCard.dateLabelTomorrow',
 } as const
 
 export function IncidentCard({ incident }: IncidentCardProps) {
@@ -41,20 +43,31 @@ export function IncidentCard({ incident }: IncidentCardProps) {
 
     const IncidentTypeIcon = INCIDENT_TYPE_ICONS[incident.type]
 
-    const { dateLabelType, formattedDate, timeRange } = formatIncidentTime(
-        incident,
-        'en-US', // TODO: pass a language
-        timezone ?? 'UTC',
-    )
+    const { dateLabelType, formattedDate, formattedStartTime, formattedEndTime } =
+        formatIncidentTime(
+            incident,
+            'en-US', // TODO: pass a language
+            timezone ?? 'UTC',
+        )
 
     const dateLabel =
         dateLabelType === 'PLAIN_DATE'
             ? formattedDate
             : translate(INCIDENT_DATE_LABEL_TRANSLATION_KEYS[dateLabelType])
 
-    const districtList = incident.impactedAddresses
-        .map(address => address.district)
-        .join(', ')
+    const untilEndTime =
+        formattedEndTime &&
+        translate('incidentCard.timeUntil', { time: formattedEndTime })
+
+    const startToEndTime = formattedEndTime
+        ? `${formattedStartTime} - ${formattedEndTime}`
+        : formattedStartTime
+
+    const timeText = dateLabelType === 'NOW' ? untilEndTime : startToEndTime
+
+    const districtList = dedupe(
+        incident.impactedAddresses.map(address => address.district),
+    ).join(', ')
 
     return (
         <View style={styles.card}>
@@ -85,7 +98,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
                         {dateLabel}
                     </AppText>
 
-                    <AppText style={styles.timeRange}>{timeRange}</AppText>
+                    {timeText && <AppText style={styles.time}>{timeText}</AppText>}
                 </View>
             </View>
         </View>
@@ -125,7 +138,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         dateLabel: {
-            minWidth: 64,
+            minWidth: 77,
             color: theme.colors.textPrimary,
         },
 
@@ -133,7 +146,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             color: theme.colors.textHighlight,
         },
 
-        timeRange: {
+        time: {
             color: theme.colors.textPrimary,
             fontFamily: theme.fonts.primaryRegular,
         },

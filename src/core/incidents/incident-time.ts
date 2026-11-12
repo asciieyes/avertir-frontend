@@ -2,22 +2,35 @@ import { TimezoneName } from '@/shared/utils/timezone'
 import { Language } from '@/core/i18n'
 import { Incident, INCIDENT_STATUSES } from './types'
 
-export type IncidentDateLabelType = 'NOW' | 'TODAY' | 'PLAIN_DATE'
+export type IncidentDateLabelType = 'NOW' | 'TODAY' | 'TOMORROW' | 'PLAIN_DATE'
 
 export interface IncidentTime {
     dateLabelType: IncidentDateLabelType
 
     formattedDate: string
 
-    /** Time range like `12:00 - 15:00`, or just the start time when there is no end date */
-    timeRange: string
+    formattedStartTime: string
+
+    /** Includes the date when the incident ends on another day, like `Dec 8  15:00` */
+    formattedEndTime: string | null
 }
 
-function checkIfSameDay(date1: Date, date2: Date) {
+const MILLISECONDS_IN_DAY = 24 * 60 * 60 * 1000
+
+function getCalendarDayIndex(date: Date, timeZone: TimezoneName) {
+    const dateParts = new Intl.DateTimeFormat('en-US', {
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric',
+        timeZone,
+    }).formatToParts(date)
+
+    const getDatePart = (type: Intl.DateTimeFormatPartTypes) =>
+        Number(dateParts.find(part => part.type === type)?.value)
+
     return (
-        date1.getUTCFullYear() === date2.getUTCFullYear() &&
-        date1.getUTCMonth() === date2.getUTCMonth() &&
-        date1.getUTCDate() === date2.getUTCDate()
+        Date.UTC(getDatePart('year'), getDatePart('month') - 1, getDatePart('day')) /
+        MILLISECONDS_IN_DAY
     )
 }
 
@@ -32,7 +45,7 @@ function formatTime(date: Date, locale: string, timeZone: TimezoneName) {
 
 function formatDate(date: Date, locale: string, timeZone: TimezoneName) {
     return date.toLocaleDateString(locale, {
-        month: 'long',
+        month: 'short',
         day: 'numeric',
         timeZone,
     })
@@ -56,19 +69,43 @@ export function formatIncidentTime(
     const isHappeningNow =
         now >= start && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
 
+    const todayIndex = getCalendarDayIndex(now, timezone)
+    const startDayIndex = getCalendarDayIndex(start, timezone)
+
     const dateLabelType: IncidentDateLabelType = isHappeningNow
         ? 'NOW'
-        : checkIfSameDay(start, now)
+        : startDayIndex === todayIndex
           ? 'TODAY'
-          : 'PLAIN_DATE'
-
-    const timeRange = end
-        ? `${formatTime(start, language, timezone)} - ${formatTime(end, language, timezone)}`
-        : formatTime(start, language, timezone)
+          : startDayIndex === todayIndex + 1
+            ? 'TOMORROW'
+            : 'PLAIN_DATE'
 
     return {
         dateLabelType,
         formattedDate: formatDate(start, language, timezone),
-        timeRange,
+        formattedStartTime: formatTime(start, language, timezone),
+        formattedEndTime: end
+            ? formatEndTime(
+                  end,
+                  isHappeningNow ? todayIndex : startDayIndex,
+                  language,
+                  timezone,
+              )
+            : null,
     }
+}
+
+function formatEndTime(
+    end: Date,
+    referenceDayIndex: number,
+    language: Language,
+    timezone: TimezoneName,
+) {
+    const formattedTime = formatTime(end, language, timezone)
+
+    if (getCalendarDayIndex(end, timezone) === referenceDayIndex) {
+        return formattedTime
+    }
+
+    return `${formatDate(end, language, timezone)}  ${formattedTime}`
 }

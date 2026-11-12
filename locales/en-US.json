@@ -47,7 +47,9 @@
 
         "incidentCard": {
             "dateLabelNow": "Now",
-            "dateLabelToday": "Today"
+            "dateLabelToday": "Today",
+            "dateLabelTomorrow": "Tomorrow",
+            "timeUntil": "Until {{time}}"
         },
 
         "homePage": {

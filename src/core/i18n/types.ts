@@ -52,6 +52,8 @@ export interface Locale {
         incidentCard: {
             dateLabelNow: string
             dateLabelToday: string
+            dateLabelTomorrow: string
+            timeUntil: string
         }
     }
 }
