@@ -27,11 +27,11 @@ export function AppSelectOption({
                 <Animated.View
                     style={[
                         styles.row,
-                        pressed && styles.rowPressed,
                         {
-                            transitionProperty: ['backgroundColor', 'transform'],
-                            transitionDuration: 160,
+                            transitionProperty: 'transform',
+                            transitionDuration: 180,
                         },
+                        pressed && styles.rowPressed,
                     ]}
                 >
                     <View style={[styles.radio, isSelected && styles.radioSelected]}>
@@ -58,6 +58,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             paddingBlock: 8,
             borderBottomWidth: 1,
             borderBottomColor: theme.colors.borderSubtle,
+            transform: [{ scale: 1 }],
         },
 
         rowPressed: {

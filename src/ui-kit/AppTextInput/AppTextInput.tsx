@@ -1,7 +1,8 @@
+import { useEffect, useRef, useState } from 'react'
+import { StyleSheet, TextInput, TextInputInstance } from 'react-native'
+
 import { createInputBaseStyles } from '@/ui-kit/styles/inputs'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
-import { useState } from 'react'
-import { StyleSheet, TextInput } from 'react-native'
 
 interface AppTextInputProps {
     value?: string
@@ -24,13 +25,19 @@ export function AppTextInput({
 }: AppTextInputProps) {
     const styles = useStyles(stylesheet)
 
-    const [isFocused, setIsFocused] = useState(false)
+    const inputRef = useRef<TextInputInstance>(null)
+    useEffect(() => {
+        if (autoFocus) {
+            const timeout = setTimeout(() => inputRef.current?.focus(), 200)
+            return () => clearTimeout(timeout)
+        }
+    }, [])
 
+    const [isFocused, setIsFocused] = useState(false)
     function onInputFocus() {
         setIsFocused(true)
         onFocus?.()
     }
-
     function onInputBlur() {
         setIsFocused(false)
         onBlur?.()
@@ -38,13 +45,13 @@ export function AppTextInput({
 
     return (
         <TextInput
+            ref={inputRef}
             style={[
                 styles.textInput,
                 isFocused && styles.textInputFocused,
                 isDisabled && styles.textInputDisabled,
             ]}
             editable={!isDisabled}
-            autoFocus={autoFocus}
             placeholder={placeholder}
             placeholderTextColor={styles.textInputPlaceholder.color}
             value={value}

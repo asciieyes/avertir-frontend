@@ -4,8 +4,8 @@ import { StylesParameters } from '@/ui-kit/utils/styles'
 export function createInputBaseStyles({ theme }: StylesParameters) {
     return {
         inputBox: {
-            paddingInline: 16,
-            paddingBlock: 12,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
             borderWidth: 1,
             borderColor: theme.colors.textPrimary,
             backgroundColor: theme.colors.background,

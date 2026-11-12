@@ -1,7 +1,11 @@
 import { ReactNode } from 'react'
 import { Modal, Pressable, StyleSheet, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler'
+import {
+    GestureDetector,
+    GestureHandlerRootView,
+    usePanGesture,
+} from 'react-native-gesture-handler'
 
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import Animated, {
@@ -11,6 +15,7 @@ import Animated, {
     withDelay,
     withTiming,
 } from 'react-native-reanimated'
+import { scheduleOnRN } from 'react-native-worklets'
 
 interface AppBottomSheetProps {
     isOpen: boolean
@@ -44,7 +49,7 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
                 event.translationY >= SWIPE_TRANSLATION_TRIGGER
             ) {
                 swipePosition.value = withDelay(400, withTiming(0, { duration: 10 }))
-                onClose()
+                scheduleOnRN(onClose)
             } else {
                 swipePosition.value = withTiming(0, { duration: 100 })
             }
@@ -82,11 +87,13 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
                         animatedStyle,
                     ]}
                 >
-                    <GestureDetector gesture={panGesture}>
-                        <View style={styles.grabberArea}>
-                            <View style={styles.grabber} />
-                        </View>
-                    </GestureDetector>
+                    <GestureHandlerRootView style={styles.grabberArea}>
+                        <GestureDetector gesture={panGesture}>
+                            <View style={styles.grabberArea}>
+                                <View style={styles.grabber} />
+                            </View>
+                        </GestureDetector>
+                    </GestureHandlerRootView>
 
                     <View style={styles.sheetContent}>{children}</View>
                 </Animated.View>
