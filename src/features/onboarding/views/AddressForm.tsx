@@ -79,6 +79,15 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
                             : 'onboarding.addressSetupPage.addressSelectPlaceholderDistrictRequired',
                     )}
                     value={selectedAddress}
+                    searchOptions={
+                        district
+                            ? {
+                                  city,
+                                  district: district.value,
+                                  neighborhood: neighborhood?.value ?? null,
+                              }
+                            : null
+                    }
                     isDisabled={!district}
                     onValueChange={setSelectedAddress}
                 />

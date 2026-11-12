@@ -25,6 +25,8 @@ export interface Locale {
                 addressSelectPlaceholder: string
                 addressSelectPlaceholderDistrictRequired: string
                 addressSearchInputPlaceholder: string
+                addressSearchError: string
+                addressSearchEmpty: string
                 addButton: string
                 saveButton: string
                 permissionDeniedError: string

@@ -24,6 +24,8 @@
                 "addressSelectPlaceholder": "Address *",
                 "addressSelectPlaceholderDistrictRequired": "Address (select district)",
                 "addressSearchInputPlaceholder": "Street and number",
+                "addressSearchError": "Something went wrong while searching addresses. Please try again later.",
+                "addressSearchEmpty": "Nothing found. Try a different street name.",
                 "addButton": "Add",
                 "saveButton": "Save",
                 "permissionDeniedError": "You have to allow notifications. Reset the app permissions and try again",

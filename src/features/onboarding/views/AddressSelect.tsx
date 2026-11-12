@@ -4,50 +4,90 @@ import { useTranslation } from 'react-i18next'
 
 import { AppBottomSheet } from '@/ui-kit/AppBottomSheet'
 import { AppSelectOption, AppSelectTrigger } from '@/ui-kit/AppSelect'
+import { AppText } from '@/ui-kit/AppText'
 import { AppTextInput } from '@/ui-kit/AppTextInput'
 import { IconSearch } from '@/ui-kit/icons'
-import { useStyles } from '@/ui-kit/utils/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 
-import { Address, CITIES, COUNTRIES, DISTRICTS } from '@/core/address'
+import { Address } from '@/core/address'
 
-interface AddressSelectProps {
-    value: Address | null
-    placeholder: string
-    isDisabled?: boolean
-    onValueChange: (address: Address) => void
+import { useDebouncedValue } from '@/shared/utils/debounce'
+
+import { useAddressesQuery } from '../api/addresses'
+import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
+import { AddressSearchOptions } from '../types/address-search'
+
+const SEARCH_DEBOUNCE_MILLISECONDS = 300
+
+interface AddressSearchResultsProps {
+    searchQuery: string
+    searchOptions: AddressSearchOptions
+    selectedAddressId: string | null
+    onSelect: (address: Address) => void
 }
-
-// TODO: replace with addresses fetched by the address search query
-const MOCK_ADDRESSES: Address[] = [
-    {
-        id: 'mock-address-1',
-        city: CITIES.BELGRADE,
-        country: COUNTRIES.SERBIA,
-        district: DISTRICTS.BELGRADE_RAKOVICA,
-        neighborhood: 'Vidikovac',
-        street: 'Borska',
-        addressNumber: '8',
-        postcode: null,
-    },
-    {
-        id: 'mock-address-2',
-        city: CITIES.BELGRADE,
-        country: COUNTRIES.SERBIA,
-        district: DISTRICTS.BELGRADE_RAKOVICA,
-        neighborhood: 'Miljakovac',
-        street: 'Vareška',
-        addressNumber: '12',
-        postcode: null,
-    },
-]
 
 function formatAddressLabel(address: Address) {
     return [address.street, address.addressNumber].filter(Boolean).join(' ')
 }
 
+function AddressSearchResults({
+    searchQuery,
+    searchOptions,
+    selectedAddressId,
+    onSelect,
+}: AddressSearchResultsProps) {
+    const styles = useStyles(stylesheet)
+
+    const [translate] = useTranslation()
+
+    const addressesQuery = useAddressesQuery(searchQuery, searchOptions)
+
+    if (addressesQuery.isLoading) {
+        return <AddressListLoadingSkeleton />
+    }
+
+    if (addressesQuery.isError) {
+        return (
+            <AppText variant="body" style={styles.placeholder}>
+                {translate('onboarding.addressSetupPage.addressSearchError')}
+            </AppText>
+        )
+    }
+
+    if (!addressesQuery.isSuccess) {
+        return null
+    }
+
+    if (addressesQuery.data.addressSuggestions.length === 0) {
+        return (
+            <AppText variant="body" style={styles.placeholder}>
+                {translate('onboarding.addressSetupPage.addressSearchEmpty')}
+            </AppText>
+        )
+    }
+
+    return addressesQuery.data.addressSuggestions.map(address => (
+        <AppSelectOption
+            key={address.id}
+            label={formatAddressLabel(address)}
+            isSelected={address.id === selectedAddressId}
+            onPress={() => onSelect(address)}
+        />
+    ))
+}
+
+interface AddressSelectProps {
+    value: Address | null
+    placeholder: string
+    searchOptions: AddressSearchOptions | null
+    isDisabled?: boolean
+    onValueChange: (address: Address) => void
+}
+
 export function AddressSelect({
     value,
     placeholder,
+    searchOptions,
     isDisabled,
     onValueChange,
 }: AddressSelectProps) {
@@ -57,6 +97,10 @@ export function AddressSelect({
 
     const [isOpen, setIsOpen] = useState(false)
     const [searchQuery, setSearchQuery] = useState('')
+    const debouncedSearchQuery = useDebouncedValue(
+        searchQuery,
+        SEARCH_DEBOUNCE_MILLISECONDS,
+    )
 
     function handleClose() {
         setIsOpen(false)
@@ -92,24 +136,28 @@ export function AddressSelect({
                 </View>
 
                 <ScrollView keyboardShouldPersistTaps="handled">
-                    {MOCK_ADDRESSES.map(address => (
-                        <AppSelectOption
-                            key={address.id}
-                            label={formatAddressLabel(address)}
-                            isSelected={address.id === value?.id}
-                            onPress={() => selectAddress(address)}
+                    {searchOptions && (
+                        <AddressSearchResults
+                            searchQuery={debouncedSearchQuery}
+                            searchOptions={searchOptions}
+                            selectedAddressId={value?.id ?? null}
+                            onSelect={selectAddress}
                         />
-                    ))}
+                    )}
                 </ScrollView>
             </AppBottomSheet>
         </>
     )
 }
 
-const stylesheet = () =>
+const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         searchInputContainer: {
             marginTop: 11,
             marginBottom: 31,
+        },
+
+        placeholder: {
+            color: theme.colors.textSecondary,
         },
     })
