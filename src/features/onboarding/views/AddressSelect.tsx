@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
+import { useDebouncedValue } from '@/shared/utils/debounce'
+
 import { AppBottomSheet } from '@/ui-kit/AppBottomSheet'
 import { AppSelectOption, AppSelectTrigger } from '@/ui-kit/AppSelect'
 import { AppText } from '@/ui-kit/AppText'
@@ -10,8 +12,7 @@ import { IconSearch } from '@/ui-kit/icons'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 
 import { Address } from '@/core/address'
-
-import { useDebouncedValue } from '@/shared/utils/debounce'
+import { formatAddressLabel } from '@/core/formatting'
 
 import { useAddressesQuery } from '../api/addresses'
 import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
@@ -24,10 +25,6 @@ interface AddressSearchResultsProps {
     searchOptions: AddressSearchOptions
     selectedAddressId: string | null
     onSelect: (address: Address) => void
-}
-
-function formatAddressLabel(address: Address) {
-    return [address.street, address.addressNumber].filter(Boolean).join(' ')
 }
 
 function AddressSearchResults({

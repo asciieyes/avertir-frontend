@@ -1,14 +1,12 @@
 import { StyleSheet, View } from 'react-native'
-import { Address } from '@/core/address'
+
 import { DetailedIncident } from '@/core/incidents'
+import { formatAddressLabel } from '@/core/formatting'
+
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { AppText } from '@/ui-kit/AppText'
 
 const VISIBLE_ADDRESSES_LIMIT = 2
-
-function formatAddressTitle(address: Address) {
-    return [address.street, address.addressNumber].filter(Boolean).join(' ')
-}
 
 export function IncidentAddresses({ incident }: { incident: DetailedIncident }) {
     const styles = useStyles(stylesheet)
@@ -28,7 +26,7 @@ export function IncidentAddresses({ incident }: { incident: DetailedIncident }) 
                 return (
                     <View key={address.id} style={styles.addressRow}>
                         <AppText style={styles.title} numberOfLines={1}>
-                            {formatAddressTitle(address)}
+                            {formatAddressLabel(address)}
                         </AppText>
 
                         {isLastVisible && hiddenAddressesCount > 0 && (
