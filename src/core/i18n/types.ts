@@ -28,6 +28,7 @@ export interface Locale {
                 addressSearchError: string
                 addressSearchEmpty: string
                 addButton: string
+                removeAddressButton: string
                 saveButton: string
                 permissionDeniedError: string
                 genericError: string

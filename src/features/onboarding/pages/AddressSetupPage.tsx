@@ -20,6 +20,7 @@ import { useSnackbarsStore } from '@/core/snackbars'
 import { defaultAppStorage, secureAppStorage } from '@/core/storage'
 
 import { useRegistrationMutation } from '../api/registration'
+import { AddedAddressItem } from '../components/AddedAddressItem'
 import { AddressFormView } from '../views/AddressForm'
 
 export type AddressSetupPageParams = {
@@ -43,7 +44,17 @@ export function AddressSetupPage({
 
     const [addresses, setAddresses] = useState<Address[]>([])
     function handleAddressAdd(address: Address) {
+        const isAlreadyAdded = addresses.some(({ id }) => id === address.id)
+
+        if (isAlreadyAdded) {
+            return
+        }
+
         setAddresses([...addresses, address])
+    }
+
+    function handleAddressRemove(addressId: string) {
+        setAddresses(addresses.filter(({ id }) => id !== addressId))
     }
 
     async function handleSave() {
@@ -148,7 +159,15 @@ export function AddressSetupPage({
                     />
                 </View>
 
-                <AppText variant="body">{JSON.stringify(addresses)}</AppText>
+                <View style={styles.addedAddresses}>
+                    {addresses.map(address => (
+                        <AddedAddressItem
+                            key={address.id}
+                            address={address}
+                            onRemove={() => handleAddressRemove(address.id)}
+                        />
+                    ))}
+                </View>
             </View>
 
             <View style={styles.nextButtonContainer}>
@@ -177,6 +196,11 @@ const stylesheet = () =>
         formContainer: {
             marginTop: 16,
             marginBottom: 12,
+        },
+
+        addedAddresses: {
+            marginTop: 'auto',
+            gap: 7,
         },
 
         nextButtonContainer: {
