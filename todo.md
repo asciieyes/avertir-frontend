@@ -1,3 +1,4 @@
 - [ ] Better bg for inputs (40% transparency)
 - [ ] Remake select trigger: accept slot for text, omit icon prop
 - [ ] Remake select option: accept slot for label
+- [ ] Figure out proper timezone mocking approach: custom env class vs running with different TZ
