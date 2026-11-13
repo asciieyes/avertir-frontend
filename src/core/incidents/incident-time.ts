@@ -1,5 +1,6 @@
+import { isSameDay, isToday, isTomorrow } from '@/shared/utils/datetime'
+
 import { Language } from '@/core/i18n'
-import { isToday, isTomorrow } from '@/shared/utils/datetime'
 
 import { Incident, INCIDENT_STATUSES } from './types'
 
@@ -73,7 +74,7 @@ export function formatIncidentTime(
         now >= startDate && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
 
     const isEndingToday = endDate ? isToday(endDate) : false
-    const isEndingSameDayInFuture = endDate ? isToday(startDate) : false
+    const isEndingSameDayInFuture = endDate ? isSameDay(startDate, endDate) : false
     const isEndingSameDay = isHappeningNow ? isEndingToday : isEndingSameDayInFuture
 
     return {
