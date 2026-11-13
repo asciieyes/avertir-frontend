@@ -1,6 +1,5 @@
 Bugs
 
-1. FIXED: Incident card repeats the district per address — src/features/home/components/IncidentCard/IncidentCard.tsx:55. districtList maps every impacted address with no de-duplication or limit, and the subtitle has no numberOfLines. An incident with 5 addresses in one district renders "Stari grad, Stari grad, Stari grad, Stari grad, Stari grad" (the ManyAddresses story shows it).
 2. Save can be submitted twice — src/features/onboarding/pages/AddressSetupPage.tsx:60. isLoading only covers the mutation, not the initializeNotifications() phase before it (permission dialog, token fetch). AppButton also does not block presses while loading (AppButton.tsx:72, same on main). A second tap sends a second registration.
 3. A failed token sync is recorded as successful — src/features/device-info-sync/refresh-push-token.ts:43-49. The PATCH error is swallowed and the token is then written to storage anyway. After one failed sync, the "token hasn't changed" check skips every later attempt, so the backend keeps the stale token and notifications stop silently. The logic is carried over from main, but this branch adds a second trigger:
    - The listener is now registered regardless of onboarding state, so a token event before registration sends an unauthenticated PATCH and still stores the token.
