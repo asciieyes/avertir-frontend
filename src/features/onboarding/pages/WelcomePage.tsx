@@ -9,7 +9,7 @@ import { AppText } from '@/ui-kit/AppText'
 import { useStyles } from '@/ui-kit/utils/styles'
 import { AppButton } from '@/ui-kit/AppButton'
 
-import { CITIES } from '@/core/address/types'
+import { CITIES } from '@/core/address'
 
 import { NotificationsMockupView } from '../views/NotificationsMockupView'
 

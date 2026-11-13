@@ -1,74 +1,86 @@
-import { TimezoneName } from '@/shared/utils/timezone'
+import { isSameDay, isToday, isTomorrow } from '@/shared/utils/datetime'
+
 import { Language } from '@/core/i18n'
+
 import { Incident, INCIDENT_STATUSES } from './types'
 
-export type IncidentDateLabelType = 'NOW' | 'TODAY' | 'PLAIN_DATE'
+export type IncidentDateLabelType = 'NOW' | 'TODAY' | 'TOMORROW' | 'PLAIN_DATE'
 
 export interface IncidentTime {
     dateLabelType: IncidentDateLabelType
 
     formattedDate: string
 
-    /** Time range like `12:00 - 15:00`, or just the start time when there is no end date */
-    timeRange: string
+    startTime: string
+
+    /** Includes the date when the incident ends on another day, like `Dec 8  15:00` */
+    endTime: string | null
 }
 
-function checkIfSameDay(date1: Date, date2: Date) {
-    return (
-        date1.getUTCFullYear() === date2.getUTCFullYear() &&
-        date1.getUTCMonth() === date2.getUTCMonth() &&
-        date1.getUTCDate() === date2.getUTCDate()
-    )
-}
-
-function formatTime(date: Date, locale: string, timeZone: TimezoneName) {
+function formatTime(date: Date, locale: string) {
     return date.toLocaleTimeString(locale, {
         hour: '2-digit',
         minute: '2-digit',
         hour12: false,
-        timeZone,
     })
 }
 
-function formatDate(date: Date, locale: string, timeZone: TimezoneName) {
+function formatDate(date: Date, locale: string) {
     return date.toLocaleDateString(locale, {
-        month: 'long',
+        month: 'short',
         day: 'numeric',
-        timeZone,
     })
 }
 
-/**
- * Derives display-ready schedule info for an incident. Dates are stored in UTC
- * and converted to the device's local time by the platform formatters.
- */
+function formatEndTime(end: Date, isEndingSameDay: boolean, language: Language) {
+    const formattedTime = formatTime(end, language)
+
+    // Ends on the same day - simple label ("Until 12:00")
+    if (isEndingSameDay) {
+        return formattedTime
+    }
+
+    // Multi-day incident - date + time
+    return `${formatDate(end, language)}  ${formattedTime}`
+}
+
+function getLabelType(
+    isHappeningNow: boolean,
+    startDate: Date,
+): IncidentDateLabelType {
+    if (isHappeningNow) {
+        return 'NOW'
+    } else if (isToday(startDate)) {
+        return 'TODAY'
+    } else if (isTomorrow(startDate)) {
+        return 'TOMORROW'
+    } else {
+        return 'PLAIN_DATE'
+    }
+}
+
 export function formatIncidentTime(
     incident: Incident,
     language: Language,
-    timezone: TimezoneName,
 ): IncidentTime {
     const now = new Date()
 
-    const start = new Date(incident.startDate)
-    const end = incident.endDate ? new Date(incident.endDate) : null
+    const startDate = new Date(incident.startDate)
 
-    const isEnded = end ? now >= end : false
+    const endDate = incident.endDate ? new Date(incident.endDate) : null
+
+    const isEnded = endDate ? now >= endDate : false
     const isHappeningNow =
-        now >= start && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
+        now >= startDate && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
 
-    const dateLabelType: IncidentDateLabelType = isHappeningNow
-        ? 'NOW'
-        : checkIfSameDay(start, now)
-          ? 'TODAY'
-          : 'PLAIN_DATE'
-
-    const timeRange = end
-        ? `${formatTime(start, language, timezone)} - ${formatTime(end, language, timezone)}`
-        : formatTime(start, language, timezone)
+    const isEndingToday = endDate ? isToday(endDate) : false
+    const isEndingSameDayInFuture = endDate ? isSameDay(startDate, endDate) : false
+    const isEndingSameDay = isHappeningNow ? isEndingToday : isEndingSameDayInFuture
 
     return {
-        dateLabelType,
-        formattedDate: formatDate(start, language, timezone),
-        timeRange,
+        dateLabelType: getLabelType(isHappeningNow, startDate),
+        formattedDate: formatDate(startDate, language),
+        startTime: formatTime(startDate, language),
+        endTime: endDate ? formatEndTime(endDate, isEndingSameDay, language) : null,
     }
 }

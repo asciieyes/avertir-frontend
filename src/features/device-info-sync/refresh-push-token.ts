@@ -1,10 +1,8 @@
 import { useEffect } from 'react'
-import * as Notifications from 'expo-notifications'
 import { QueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 
 import { AppLogger } from '@/shared/logging'
-import { tryCatchAsync } from '@/shared/result-pattern'
 
 import { apiQueryClient } from '@/core/api'
 import { defaultAppStorage } from '@/core/storage'
@@ -39,16 +37,20 @@ export function usePushTokenRefresh(queryClient: QueryClient) {
             return
         }
 
-        // Ignores the errors because errors are logged automatically in the React Query client
-        await tryCatchAsync(() =>
-            updateDeviceInfoMutation.mutateAsync({
+        // TODO: add tests - a failed sync must not store the token
+        try {
+            await updateDeviceInfoMutation.mutateAsync({
                 body: { notificationToken: newNotificationToken },
-            }),
-        )
+            })
 
-        await defaultAppStorage.setItem('notificationToken', newNotificationToken)
+            await defaultAppStorage.setItem('notificationToken', newNotificationToken)
 
-        logger.logDebug('Succesfully refreshed notification token')
+            logger.logDebug('Succesfully refreshed notification token')
+        } catch {
+            logger.logDebug(
+                'Notification token refresh failed, retrying on next boot',
+            )
+        }
     }
 
     async function doInitialSync() {
@@ -101,15 +103,7 @@ export function usePushTokenRefresh(queryClient: QueryClient) {
     }
 
     useEffect(() => {
+        // TODO: consider a push token listener for tokens rotated while the app is running
         doInitialSync()
-
-        const subscription = Notifications.addPushTokenListener(async token => {
-            logger.logInfo('Push token sync from listener')
-            await syncNewNotificationToken(token.data)
-        })
-
-        return () => {
-            subscription.remove()
-        }
     }, [])
 }

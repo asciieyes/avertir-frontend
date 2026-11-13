@@ -1,7 +1,6 @@
 import { AppSelectOptionItem } from '@/ui-kit/AppSelect'
 
-import { DISTRICTS_BY_CITY } from '../../../core/address/constants'
-import { City, District, DISTRICTS } from '../../../core/address/types'
+import { City, District, DISTRICTS, DISTRICTS_BY_CITY } from '@/core/address'
 
 const DISTRICT_LABELS: Record<District, string> = {
     [DISTRICTS.BELGRADE_STARI_GRAD]: 'Stari grad',

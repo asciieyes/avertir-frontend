@@ -69,7 +69,7 @@ export function AppButton({
     }, [isLoading])
 
     return (
-        <Pressable disabled={isDisabled} onPress={onPress}>
+        <Pressable disabled={isDisabled || isLoading} onPress={onPress}>
             {({ pressed }) => (
                 <Animated.View
                     style={[
