@@ -14,10 +14,15 @@ import { AddressSelect } from './AddressSelect'
 
 interface AddressFormViewProps {
     city: City
+    isAddDisabled: boolean
     onAdd: (address: Address) => void
 }
 
-export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
+export function AddressFormView({
+    city,
+    isAddDisabled,
+    onAdd,
+}: AddressFormViewProps) {
     const styles = useStyles(stylesheet)
 
     const [translate] = useTranslation()
@@ -97,7 +102,7 @@ export function AddressFormView({ city, onAdd }: AddressFormViewProps) {
                 <AppButton
                     variant="outlined"
                     size="small"
-                    isDisabled={!selectedAddress}
+                    isDisabled={!selectedAddress || isAddDisabled}
                     onPress={handleAdd}
                 >
                     {translate('onboarding.addressSetupPage.addButton')}

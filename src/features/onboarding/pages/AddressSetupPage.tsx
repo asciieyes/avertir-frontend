@@ -29,6 +29,8 @@ export type AddressSetupPageParams = {
 
 const logger = new AppLogger('app/onboarding/address-setup')
 
+const MAX_ADDRESSES = 4
+
 export function AddressSetupPage({
     route,
 }: StaticScreenProps<AddressSetupPageParams>) {
@@ -42,11 +44,15 @@ export function AddressSetupPage({
 
     const registrationMutation = useRegistrationMutation()
 
+    const [isSaving, setIsSaving] = useState(false)
+
     const [addresses, setAddresses] = useState<Address[]>([])
+    const isAddressLimitReached = addresses.length >= MAX_ADDRESSES
+
     function handleAddressAdd(address: Address) {
         const isAlreadyAdded = addresses.some(({ id }) => id === address.id)
 
-        if (isAlreadyAdded) {
+        if (isAlreadyAdded || isAddressLimitReached) {
             return
         }
 
@@ -58,91 +64,99 @@ export function AddressSetupPage({
     }
 
     async function handleSave() {
-        const language = i18n.language as Language // TODO: manage typed language in a store
+        setIsSaving(true)
 
-        const deviceTimezone = getTimeZone() as TimezoneName // TODO: validate instead of naive casting
+        try {
+            const language = i18n.language as Language // TODO: manage typed language in a store
 
-        if (!deviceTimezone) {
-            logger.logError('Failed to get device timezone')
+            const deviceTimezone = getTimeZone() as TimezoneName // TODO: validate instead of naive casting
 
-            showSnackbar({
-                text: translate('onboarding.addressSetupPage.timezoneError'),
-                variant: 'critical',
-                durationMilliseconds: 3500,
-            })
+            if (!deviceTimezone) {
+                logger.logError('Failed to get device timezone')
 
-            return
-        }
+                showSnackbar({
+                    text: translate('onboarding.addressSetupPage.timezoneError'),
+                    variant: 'critical',
+                    durationMilliseconds: 3500,
+                })
 
-        logger.setTag('timezone', deviceTimezone)
-        logger.setTag('language', language)
+                return
+            }
 
-        const notificationsResult = await initializeNotifications()
+            logger.setTag('timezone', deviceTimezone)
+            logger.setTag('language', language)
 
-        if (
-            !notificationsResult.ok &&
-            notificationsResult.error.name === 'permission-denied-error'
-        ) {
-            showSnackbar({
-                text: translate('onboarding.addressSetupPage.permissionDeniedError'),
-                variant: 'critical',
-                durationMilliseconds: 3500,
-            })
+            const notificationsResult = await initializeNotifications()
 
-            return
-        }
+            if (
+                !notificationsResult.ok &&
+                notificationsResult.error.name === 'permission-denied-error'
+            ) {
+                showSnackbar({
+                    text: translate(
+                        'onboarding.addressSetupPage.permissionDeniedError',
+                    ),
+                    variant: 'critical',
+                    durationMilliseconds: 3500,
+                })
 
-        if (!notificationsResult.ok) {
-            logger.logError(
-                `${notificationsResult.error.name}: ${notificationsResult.error.debugMessage}`,
+                return
+            }
+
+            if (!notificationsResult.ok) {
+                logger.logError(
+                    `${notificationsResult.error.name}: ${notificationsResult.error.debugMessage}`,
+                )
+
+                showSnackbar({
+                    text: translate('onboarding.addressSetupPage.genericError'),
+                    variant: 'critical',
+                    durationMilliseconds: 3500,
+                })
+
+                return
+            }
+
+            const { notificationToken } = notificationsResult.value
+
+            const registrationResult = await tryCatchAsync(() =>
+                registrationMutation.mutateAsync({
+                    body: {
+                        notificationToken,
+                        subscribedAddresses: addresses,
+                        appLanguage: language,
+                        deviceTimezone,
+                    },
+                }),
             )
 
-            showSnackbar({
-                text: translate('onboarding.addressSetupPage.genericError'),
-                variant: 'critical',
-                durationMilliseconds: 3500,
+            if (!registrationResult.ok) {
+                showSnackbar({
+                    text: translate('onboarding.addressSetupPage.genericError'),
+                    variant: 'critical',
+                    durationMilliseconds: 3500,
+                })
+
+                return
+            }
+
+            logger.setTag('userId', registrationResult.value.newUserId)
+            logger.logInfo('Successful registration')
+
+            await defaultAppStorage.setMultipleItems({
+                isOnboardingCompleted: true,
+                notificationToken,
+                subscribedAddresses: addresses,
             })
+            await secureAppStorage.setItem(
+                'sessionToken',
+                registrationResult.value.sessionToken,
+            )
 
-            return
+            reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
+        } finally {
+            setIsSaving(false)
         }
-
-        const { notificationToken } = notificationsResult.value
-
-        const registrationResult = await tryCatchAsync(() =>
-            registrationMutation.mutateAsync({
-                body: {
-                    notificationToken,
-                    subscribedAddresses: addresses,
-                    appLanguage: language,
-                    deviceTimezone,
-                },
-            }),
-        )
-
-        if (!registrationResult.ok) {
-            showSnackbar({
-                text: translate('onboarding.addressSetupPage.genericError'),
-                variant: 'critical',
-                durationMilliseconds: 3500,
-            })
-
-            return
-        }
-
-        logger.setTag('userId', registrationResult.value.newUserId)
-        logger.logInfo('Successful registration')
-
-        await defaultAppStorage.setMultipleItems({
-            isOnboardingCompleted: true,
-            notificationToken,
-            subscribedAddresses: addresses,
-        })
-        await secureAppStorage.setItem(
-            'sessionToken',
-            registrationResult.value.sessionToken,
-        )
-
-        reset({ routes: [{ name: NAVIGATOR_NAMES.HOME }] })
     }
 
     return (
@@ -155,6 +169,7 @@ export function AddressSetupPage({
                 <View style={styles.formContainer}>
                     <AddressFormView
                         city={route.params.city}
+                        isAddDisabled={isAddressLimitReached}
                         onAdd={handleAddressAdd}
                     />
                 </View>
@@ -173,7 +188,7 @@ export function AddressSetupPage({
             <View style={styles.nextButtonContainer}>
                 <AppButton
                     isDisabled={addresses.length === 0}
-                    isLoading={registrationMutation.isPending}
+                    isLoading={isSaving}
                     onPress={handleSave}
                 >
                     {translate('onboarding.addressSetupPage.saveButton')}

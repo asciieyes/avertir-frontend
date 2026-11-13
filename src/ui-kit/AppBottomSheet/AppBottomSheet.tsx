@@ -41,7 +41,7 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
 
     const panGesture = usePanGesture({
         onUpdate(event) {
-            swipePosition.value = event.translationY
+            swipePosition.value = Math.max(0, event.translationY)
         },
         onDeactivate(event) {
             if (

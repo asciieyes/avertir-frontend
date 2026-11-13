@@ -1,7 +1,6 @@
 import { AppSelectOptionItem } from '@/ui-kit/AppSelect'
 
-import { DISTRICTS_BY_CITY } from '../../../core/address/constants'
-import { City, District, DISTRICTS } from '../../../core/address/types'
+import { City, CITY_DISTRICTS, District, DISTRICTS } from '@/core/address'
 
 const DISTRICT_LABELS: Record<District, string> = {
     [DISTRICTS.BELGRADE_STARI_GRAD]: 'Stari grad',
@@ -27,7 +26,7 @@ const DISTRICT_LABELS: Record<District, string> = {
 export function useDistrictSelectOptions(
     city: City,
 ): AppSelectOptionItem<District>[] {
-    return DISTRICTS_BY_CITY[city].map(district => ({
+    return CITY_DISTRICTS[city].map(district => ({
         value: district,
         label: DISTRICT_LABELS[district],
     }))
