@@ -1,6 +1,3 @@
-import { useEffect, useState } from 'react'
-import { getTimeZone } from 'react-native-localize'
-
 /**
  * IANA timezone name
  */
@@ -491,11 +488,3 @@ export type TimezoneName =
     | 'Pacific/Yap'
     | 'UTC'
     | 'localtime'
-
-export function useDeviceTimezone() {
-    const [timezone, setTimezone] = useState<TimezoneName | undefined>(undefined)
-
-    useEffect(() => setTimezone(getTimeZone() as TimezoneName), [])
-
-    return timezone
-}

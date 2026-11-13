@@ -9,8 +9,8 @@ export function isToday(date: Date) {
     return isSameDay(date, today)
 }
 
-const DAY_IN_MILLISECONDS = 24 * 60 * 60 * 1000
 export function isTomorrow(date: Date) {
-    const tomorrow = new Date(Date.now() + DAY_IN_MILLISECONDS)
+    const tomorrow = new Date()
+    tomorrow.setDate(tomorrow.getDate() + 1)
     return isSameDay(date, tomorrow)
 }
