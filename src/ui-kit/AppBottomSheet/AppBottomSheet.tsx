@@ -52,7 +52,11 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
                 swipePosition.value = withDelay(400, withTiming(0, { duration: 10 }))
                 scheduleOnRN(onClose)
             } else {
-                swipePosition.value = withSpring(0, { damping: 16, mass: 1, stiffness: 165 })
+                swipePosition.value = withSpring(0, {
+                    damping: 16,
+                    mass: 1,
+                    stiffness: 165,
+                })
             }
         },
     })

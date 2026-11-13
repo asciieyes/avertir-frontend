@@ -1,5 +1,6 @@
-import { TimezoneName } from '@/shared/utils/timezone'
 import { Language } from '@/core/i18n'
+import { isToday, isTomorrow } from '@/shared/utils/datetime'
+
 import { Incident, INCIDENT_STATUSES } from './types'
 
 export type IncidentDateLabelType = 'NOW' | 'TODAY' | 'TOMORROW' | 'PLAIN_DATE'
@@ -9,103 +10,76 @@ export interface IncidentTime {
 
     formattedDate: string
 
-    formattedStartTime: string
+    startTime: string
 
     /** Includes the date when the incident ends on another day, like `Dec 8  15:00` */
-    formattedEndTime: string | null
+    endTime: string | null
 }
 
-const MILLISECONDS_IN_DAY = 24 * 60 * 60 * 1000
-
-function getCalendarDayIndex(date: Date, timeZone: TimezoneName) {
-    const dateParts = new Intl.DateTimeFormat('en-US', {
-        year: 'numeric',
-        month: 'numeric',
-        day: 'numeric',
-        timeZone,
-    }).formatToParts(date)
-
-    const getDatePart = (type: Intl.DateTimeFormatPartTypes) =>
-        Number(dateParts.find(part => part.type === type)?.value)
-
-    return (
-        Date.UTC(getDatePart('year'), getDatePart('month') - 1, getDatePart('day')) /
-        MILLISECONDS_IN_DAY
-    )
-}
-
-function formatTime(date: Date, locale: string, timeZone: TimezoneName) {
+function formatTime(date: Date, locale: string) {
     return date.toLocaleTimeString(locale, {
         hour: '2-digit',
         minute: '2-digit',
         hour12: false,
-        timeZone,
     })
 }
 
-function formatDate(date: Date, locale: string, timeZone: TimezoneName) {
+function formatDate(date: Date, locale: string) {
     return date.toLocaleDateString(locale, {
         month: 'short',
         day: 'numeric',
-        timeZone,
     })
 }
 
-/**
- * Derives display-ready schedule info for an incident. Dates are stored in UTC
- * and converted to the device's local time by the platform formatters.
- */
-export function formatIncidentTime(
-    incident: Incident,
-    language: Language,
-    timezone: TimezoneName,
-): IncidentTime {
-    const now = new Date()
+function formatEndTime(end: Date, isEndingSameDay: boolean, language: Language) {
+    const formattedTime = formatTime(end, language)
 
-    const start = new Date(incident.startDate)
-    const end = incident.endDate ? new Date(incident.endDate) : null
-
-    const isEnded = end ? now >= end : false
-    const isHappeningNow =
-        now >= start && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
-
-    const todayIndex = getCalendarDayIndex(now, timezone)
-    const startDayIndex = getCalendarDayIndex(start, timezone)
-
-    const dateLabelType: IncidentDateLabelType = isHappeningNow
-        ? 'NOW'
-        : startDayIndex === todayIndex
-          ? 'TODAY'
-          : startDayIndex === todayIndex + 1
-            ? 'TOMORROW'
-            : 'PLAIN_DATE'
-
-    return {
-        dateLabelType,
-        formattedDate: formatDate(start, language, timezone),
-        formattedStartTime: formatTime(start, language, timezone),
-        formattedEndTime: end
-            ? formatEndTime(
-                  end,
-                  isHappeningNow ? todayIndex : startDayIndex,
-                  language,
-                  timezone,
-              )
-            : null,
-    }
-}
-
-function formatEndTime(
-    end: Date,
-    referenceDayIndex: number,
-    language: Language,
-    timezone: TimezoneName,
-) {
-    const formattedTime = formatTime(end, language, timezone)
-
-    if (getCalendarDayIndex(end, timezone) === referenceDayIndex) {
+    // Ends on the same day - simple label ("Until 12:00")
+    if (isEndingSameDay) {
         return formattedTime
     }
 
-    return `${formatDate(end, language, timezone)}  ${formattedTime}`
+    // Multi-day incident - date + time
+    return `${formatDate(end, language)}  ${formattedTime}`
+}
+
+function getLabelType(
+    isHappeningNow: boolean,
+    startDate: Date,
+): IncidentDateLabelType {
+    if (isHappeningNow) {
+        return 'NOW'
+    } else if (isToday(startDate)) {
+        return 'TODAY'
+    } else if (isTomorrow(startDate)) {
+        return 'TOMORROW'
+    } else {
+        return 'PLAIN_DATE'
+    }
+}
+
+export function formatIncidentTime(
+    incident: Incident,
+    language: Language,
+): IncidentTime {
+    const now = new Date()
+
+    const startDate = new Date(incident.startDate)
+
+    const endDate = incident.endDate ? new Date(incident.endDate) : null
+
+    const isEnded = endDate ? now >= endDate : false
+    const isHappeningNow =
+        now >= startDate && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
+
+    const isEndingToday = endDate ? isToday(endDate) : false
+    const isEndingSameDayInFuture = endDate ? isToday(startDate) : false
+    const isEndingSameDay = isHappeningNow ? isEndingToday : isEndingSameDayInFuture
+
+    return {
+        dateLabelType: getLabelType(isHappeningNow, startDate),
+        formattedDate: formatDate(startDate, language),
+        startTime: formatTime(startDate, language),
+        endTime: endDate ? formatEndTime(endDate, isEndingSameDay, language) : null,
+    }
 }

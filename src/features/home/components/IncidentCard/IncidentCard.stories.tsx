@@ -168,7 +168,11 @@ export const DuplicateDistricts: Story = {
             impactedAddresses: [
                 makeAddressMock({ id: 'a1', street: 'Plein', district: 'West' }),
                 makeAddressMock({ id: 'a2', street: 'Museumstraat' }),
-                makeAddressMock({ id: 'a3', street: 'Kinkerstraat', district: 'West' }),
+                makeAddressMock({
+                    id: 'a3',
+                    street: 'Kinkerstraat',
+                    district: 'West',
+                }),
             ],
         }),
     },

@@ -43,12 +43,16 @@ export function IncidentCard({ incident }: IncidentCardProps) {
 
     const IncidentTypeIcon = INCIDENT_TYPE_ICONS[incident.type]
 
-    const { dateLabelType, formattedDate, formattedStartTime, formattedEndTime } =
-        formatIncidentTime(
-            incident,
-            'en-US', // TODO: pass a language
-            timezone ?? 'UTC',
-        )
+    const {
+        dateLabelType,
+        formattedDate,
+        startTime: formattedStartTime,
+        endTime: formattedEndTime,
+    } = formatIncidentTime(
+        incident,
+        'en-US', // TODO: pass a language
+        timezone ?? 'UTC',
+    )
 
     const dateLabel =
         dateLabelType === 'PLAIN_DATE'
