@@ -19,7 +19,15 @@
             },
             "addressSetupPage": {
                 "heading": "Add an address",
-                "searchInputPlaceholder": "Street name, number",
+                "districtPlaceholder": "District *",
+                "neighborhoodPlaceholder": "Neighborhood",
+                "addressSelectPlaceholder": "Address *",
+                "addressSelectPlaceholderDistrictRequired": "Address (select district)",
+                "addressSearchInputPlaceholder": "Street and number",
+                "addressSearchError": "Something went wrong while searching addresses. Please try again later.",
+                "addressSearchEmpty": "Nothing found. Try a different street name.",
+                "addButton": "Add",
+                "removeAddressButton": "Remove address",
                 "saveButton": "Save",
                 "permissionDeniedError": "You have to allow notifications. Reset the app permissions and try again",
                 "genericError": "An unexpected error occurred",
@@ -43,9 +51,9 @@
         },
 
         "homePage": {
-            "heading": "Incidents",
-            "emptyPlaceholder": "No incidents right now. You're all clear.",
-            "errorPlaceholder": "Something went wrong while loading incidents. Please try again later."
+            "heading": "Outages",
+            "emptyPlaceholder": "No outages right now.",
+            "errorPlaceholder": "Something went wrong while loading outages. Please try again later."
         }
     }
 }

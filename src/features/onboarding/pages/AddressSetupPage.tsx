@@ -1,27 +1,27 @@
 import { getTimeZone } from 'react-native-localize'
-import { AppText } from '@/ui-kit/AppText'
-import { AppTextInput } from '@/ui-kit/AppTextInput'
-import { useDebouncedValue } from '@/shared/utils/debounce'
-import { useStyles } from '@/ui-kit/utils/styles'
-import { City } from '@/core/address'
-import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { StaticScreenProps, useNavigation } from '@react-navigation/native'
 import { useTranslation } from 'react-i18next'
+
+import { NAVIGATOR_NAMES } from '@/shared/page-names'
+import { TimezoneName } from '@/shared/utils/timezone'
+import { tryCatchAsync } from '@/shared/result-pattern'
+import { AppLogger } from '@/shared/logging'
+
+import { AppText } from '@/ui-kit/AppText'
+import { useStyles } from '@/ui-kit/utils/styles'
+import { AppButton } from '@/ui-kit/AppButton'
+
+import { Address, City } from '@/core/address'
 import { Language } from '@/core/i18n'
-import { ScrollView, StyleSheet, View } from 'react-native'
-import { AddressItem } from '../components/AddressItem'
-import { AddressListLoadingSkeleton } from '../components/AddressListLoadingSkeleton'
 import { initializeNotifications } from '@/core/push-notifications'
 import { useSnackbarsStore } from '@/core/snackbars'
-import { AppButton } from '@/ui-kit/AppButton'
-import { NAVIGATOR_NAMES } from '@/shared/page-names'
-import { useAddressesQuery } from '../api/addresses'
-import { useRegistrationMutation } from '../api/registration'
-import { tryCatchAsync } from '@/shared/result-pattern'
 import { defaultAppStorage, secureAppStorage } from '@/core/storage'
-import { AppLogger } from '@/shared/logging'
-import { useAddressSelection } from '../hooks/address-selection'
-import { TimezoneName } from '@/shared/utils/timezone'
+
+import { useRegistrationMutation } from '../api/registration'
+import { AddedAddressItem } from '../components/AddedAddressItem'
+import { AddressFormView } from '../views/AddressForm'
 
 export type AddressSetupPageParams = {
     city: City
@@ -40,22 +40,22 @@ export function AddressSetupPage({
 
     const { reset } = useNavigation()
 
-    const [addressSearchQuery, setAddressSearchQuery] = useState('')
-    const debouncedAddressSearchQuery = useDebouncedValue(addressSearchQuery, 600)
-
-    const addressesQuery = useAddressesQuery(
-        debouncedAddressSearchQuery,
-        route.params.city,
-    )
-
     const registrationMutation = useRegistrationMutation()
 
-    const {
-        selectedAddresses,
-        notSelectedFetchedAddresses,
-        selectAddress,
-        unselectedAddress,
-    } = useAddressSelection(addressesQuery.data?.addressSuggestions)
+    const [addresses, setAddresses] = useState<Address[]>([])
+    function handleAddressAdd(address: Address) {
+        const isAlreadyAdded = addresses.some(({ id }) => id === address.id)
+
+        if (isAlreadyAdded) {
+            return
+        }
+
+        setAddresses([...addresses, address])
+    }
+
+    function handleAddressRemove(addressId: string) {
+        setAddresses(addresses.filter(({ id }) => id !== addressId))
+    }
 
     async function handleSave() {
         const language = i18n.language as Language // TODO: manage typed language in a store
@@ -112,7 +112,7 @@ export function AddressSetupPage({
             registrationMutation.mutateAsync({
                 body: {
                     notificationToken,
-                    subscribedAddresses: selectedAddresses,
+                    subscribedAddresses: addresses,
                     appLanguage: language,
                     deviceTimezone,
                 },
@@ -135,7 +135,7 @@ export function AddressSetupPage({
         await defaultAppStorage.setMultipleItems({
             isOnboardingCompleted: true,
             notificationToken,
-            subscribedAddresses: selectedAddresses,
+            subscribedAddresses: addresses,
         })
         await secureAppStorage.setItem(
             'sessionToken',
@@ -153,59 +153,26 @@ export function AddressSetupPage({
                 </AppText>
 
                 <View style={styles.formContainer}>
-                    <AppTextInput
-                        placeholder={translate(
-                            'onboarding.addressSetupPage.searchInputPlaceholder',
-                        )}
-                        value={addressSearchQuery}
-                        onChangeText={setAddressSearchQuery}
+                    <AddressFormView
+                        city={route.params.city}
+                        onAdd={handleAddressAdd}
                     />
                 </View>
 
-                <ScrollView
-                    style={styles.resultScrollView}
-                    contentContainerStyle={styles.resultScrollViewContent}
-                >
-                    {selectedAddresses.length > 0 && (
-                        <View
-                            style={[styles.addressList, styles.selectedAddressList]}
-                        >
-                            {selectedAddresses.map(address => (
-                                <AddressItem
-                                    key={address.id}
-                                    address={address}
-                                    isSelected={true}
-                                    onIsSelectedChange={() =>
-                                        unselectedAddress(address)
-                                    }
-                                />
-                            ))}
-                        </View>
-                    )}
-
-                    {addressesQuery.status === 'pending' &&
-                        addressesQuery.fetchStatus === 'fetching' && (
-                            <AddressListLoadingSkeleton />
-                        )}
-
-                    {addressesQuery.status === 'success' && (
-                        <View style={styles.addressList}>
-                            {notSelectedFetchedAddresses?.map(address => (
-                                <AddressItem
-                                    key={address.id}
-                                    address={address}
-                                    isSelected={false}
-                                    onIsSelectedChange={() => selectAddress(address)}
-                                />
-                            ))}
-                        </View>
-                    )}
-                </ScrollView>
+                <View style={styles.addedAddresses}>
+                    {addresses.map(address => (
+                        <AddedAddressItem
+                            key={address.id}
+                            address={address}
+                            onRemove={() => handleAddressRemove(address.id)}
+                        />
+                    ))}
+                </View>
             </View>
 
             <View style={styles.nextButtonContainer}>
                 <AppButton
-                    isDisabled={selectedAddresses.length === 0}
+                    isDisabled={addresses.length === 0}
                     isLoading={registrationMutation.isPending}
                     onPress={handleSave}
                 >
@@ -231,21 +198,9 @@ const stylesheet = () =>
             marginBottom: 12,
         },
 
-        resultScrollView: {
-            flex: 1,
-        },
-
-        resultScrollViewContent: {
-            paddingBlock: 2,
-        },
-
-        addressList: {
-            gap: 12,
-            paddingInline: 1,
-        },
-
-        selectedAddressList: {
-            marginBottom: 12,
+        addedAddresses: {
+            marginTop: 'auto',
+            gap: 7,
         },
 
         nextButtonContainer: {

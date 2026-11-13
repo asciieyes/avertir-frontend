@@ -14,6 +14,8 @@ import { AppSpinner } from '../AppSpinner'
 
 interface AppButtonProps {
     children: ReactNode
+    variant?: 'filled' | 'outlined'
+    size?: 'medium' | 'small'
     isDisabled?: boolean
     isLoading?: boolean
     onPress?: VoidFunction
@@ -21,6 +23,8 @@ interface AppButtonProps {
 
 export function AppButton({
     children,
+    variant = 'filled',
+    size = 'medium',
     isDisabled,
     isLoading,
     onPress,
@@ -28,19 +32,29 @@ export function AppButton({
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
 
-    const loadingAnimation = useSharedValue(0)
+    const baseStyles = StyleSheet.flatten([
+        styles.button,
+        size === 'small' && styles.buttonSmall,
+        size === 'medium' && styles.buttonMedium,
+        variant === 'outlined' && styles.buttonOutlined,
+        variant === 'filled' && styles.buttonFilled,
+        isDisabled && variant === 'filled' && styles.buttonFilledDisabled,
+        isDisabled && variant === 'outlined' && styles.buttonOutlinedDisabled,
+    ])
 
-    const currentBackgroundColor = isDisabled
-        ? styles.buttonDisabled.backgroundColor
-        : styles.button.backgroundColor
-    const loadingBackgroundColor = theme.colors.backgroundTinted
+    const currentBackground =
+        baseStyles && 'backgroundColor' in baseStyles
+            ? baseStyles.backgroundColor
+            : ''
+
+    const loadingAnimation = useSharedValue(0)
 
     const loadingAnimationStyles = useAnimatedStyle(() => ({
         marginInline: interpolate(loadingAnimation.value, [0, 1], [0, 34]),
         backgroundColor: interpolateColor(
             loadingAnimation.value,
             [0, 1],
-            [currentBackgroundColor, loadingBackgroundColor],
+            [currentBackground, theme.colors.backgroundTinted],
             'HSV',
             { useCorrectedHSVInterpolation: true },
         ),
@@ -59,9 +73,8 @@ export function AppButton({
             {({ pressed }) => (
                 <Animated.View
                     style={[
-                        styles.button,
+                        baseStyles,
                         pressed && styles.buttonPressed,
-                        isDisabled && styles.buttonDisabled,
                         loadingAnimationStyles,
                     ]}
                 >
@@ -70,10 +83,15 @@ export function AppButton({
                     ) : (
                         <AppText>
                             <Text
-                                style={{
-                                    ...styles.buttonText,
-                                    ...(isDisabled ? styles.buttonTextDisabled : {}),
-                                }}
+                                style={[
+                                    styles.buttonText,
+                                    variant === 'outlined' &&
+                                        styles.buttonTextOutlined,
+                                    variant === 'filled' && styles.buttonTextFilled,
+                                    isDisabled &&
+                                        variant === 'filled' &&
+                                        styles.buttonTextFilledDisabled,
+                                ]}
                             >
                                 {children}
                             </Text>
@@ -88,33 +106,62 @@ export function AppButton({
 const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         button: {
-            backgroundColor: theme.colors.backgroundContrast,
-            paddingInline: 10,
-            paddingBlock: 12,
             display: 'flex',
             flexDirection: 'row',
             justifyContent: 'center',
             alignItems: 'center',
             borderRadius: 16,
-            height: 42,
             gap: 8,
+        },
+
+        buttonMedium: {
+            paddingInline: 10,
+            height: 42,
+            paddingBlock: 12,
+        },
+
+        buttonSmall: {
+            paddingInline: 10,
+            height: 37,
+            paddingBlock: 8,
+        },
+
+        buttonFilled: {
+            backgroundColor: theme.colors.backgroundContrast,
+        },
+
+        buttonOutlined: {
+            backgroundColor: theme.colors.background,
+            borderWidth: 1,
+            borderColor: theme.colors.brandPrimary,
         },
 
         buttonPressed: {
             opacity: 0.7,
         },
 
-        buttonDisabled: {
+        buttonOutlinedDisabled: {
+            opacity: 0.4,
+        },
+
+        buttonFilledDisabled: {
             backgroundColor: theme.colors.backgroudSecondary,
         },
 
         buttonText: {
             fontSize: 14,
-            color: theme.colors.textPrimaryInverse,
             fontFamily: theme.fonts.primaryBold,
         },
 
-        buttonTextDisabled: {
+        buttonTextFilled: {
+            color: theme.colors.textPrimaryInverse,
+        },
+
+        buttonTextOutlined: {
+            color: theme.colors.brandPrimary,
+        },
+
+        buttonTextFilledDisabled: {
             color: theme.colors.textSecondary,
             fontFamily: theme.fonts.primaryRegular,
         },

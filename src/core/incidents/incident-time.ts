@@ -1,6 +1,6 @@
 import { TimezoneName } from '@/shared/utils/timezone'
 import { Language } from '@/core/i18n'
-import { Incident } from './types'
+import { Incident, INCIDENT_STATUSES } from './types'
 
 export type IncidentDateLabelType = 'NOW' | 'TODAY' | 'PLAIN_DATE'
 
@@ -53,7 +53,8 @@ export function formatIncidentTime(
     const end = incident.endDate ? new Date(incident.endDate) : null
 
     const isEnded = end ? now >= end : false
-    const isHappeningNow = now >= start && !isEnded && incident.status === 'ONGOING'
+    const isHappeningNow =
+        now >= start && !isEnded && incident.status === INCIDENT_STATUSES.PRESENT
 
     const dateLabelType: IncidentDateLabelType = isHappeningNow
         ? 'NOW'

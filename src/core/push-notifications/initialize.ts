@@ -47,7 +47,6 @@ export async function initializeNotifications(): Promise<
                 bypassDnd: true,
                 enableLights: true,
                 enableVibrate: true,
-                sound: 'default',
                 showBadge: true,
             },
         )

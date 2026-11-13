@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
-import { DetailedIncident, IncidentType } from '@/core/incidents'
-import { formatIncidentTime } from '@/core/incidents'
+
+import { useDeviceTimezone } from '@/shared/utils/timezone'
+
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { useAppTheme } from '@/ui-kit/theme'
 import { AppText } from '@/ui-kit/AppText'
@@ -11,7 +12,10 @@ import {
     IconPowerOutage,
     IconWaterOutage,
 } from '@/ui-kit/icons'
-import { useDeviceTimezone } from '@/shared/utils/timezone'
+
+import { DetailedIncident, IncidentType } from '@/core/incidents'
+import { formatIncidentTime } from '@/core/incidents'
+
 import { IncidentAddresses } from './IncidentAddresses'
 
 export interface IncidentCardProps {
@@ -48,6 +52,10 @@ export function IncidentCard({ incident }: IncidentCardProps) {
             ? formattedDate
             : translate(INCIDENT_DATE_LABEL_TRANSLATION_KEYS[dateLabelType])
 
+    const districtList = incident.impactedAddresses
+        .map(address => address.district)
+        .join(', ')
+
     return (
         <View style={styles.card}>
             <View style={styles.header}>
@@ -57,9 +65,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
             </View>
 
             <View style={styles.details}>
-                <AppText style={styles.city}>
-                    {translate(`cities.${incident.impactedCity}`)}
-                </AppText>
+                <AppText style={styles.subtitle}>{districtList}</AppText>
 
                 <View style={styles.dateTimeRow}>
                     <IconClock
@@ -106,7 +112,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             marginLeft: 30,
         },
 
-        city: {
+        subtitle: {
             fontSize: 13,
             color: theme.colors.textSecondary,
         },

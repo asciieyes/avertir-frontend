@@ -4,24 +4,7 @@
  */
 
 export interface paths {
-    '/frontend-api/v1/onboarding/addresses/': {
-        parameters: {
-            query?: never
-            header?: never
-            path?: never
-            cookie?: never
-        }
-        /** Handle Search Addresses */
-        get: operations['handle_search_addresses_frontend_api_v1_onboarding_addresses__get']
-        put?: never
-        post?: never
-        delete?: never
-        options?: never
-        head?: never
-        patch?: never
-        trace?: never
-    }
-    '/frontend-api/v1/onboarding/registration/': {
+    '/frontend-api/v1/registration/': {
         parameters: {
             query?: never
             header?: never
@@ -31,7 +14,24 @@ export interface paths {
         get?: never
         put?: never
         /** Handle Registration */
-        post: operations['handle_registration_frontend_api_v1_onboarding_registration__post']
+        post: operations['handle_registration_frontend_api_v1_registration__post']
+        delete?: never
+        options?: never
+        head?: never
+        patch?: never
+        trace?: never
+    }
+    '/frontend-api/v1/addresses/': {
+        parameters: {
+            query?: never
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        /** Handle Search Addresses */
+        get: operations['handle_search_addresses_frontend_api_v1_addresses__get']
+        put?: never
+        post?: never
         delete?: never
         options?: never
         head?: never
@@ -91,12 +91,39 @@ export interface components {
          * @enum {string}
          */
         Country: 'SERBIA' | 'NETHERLANDS'
+        /**
+         * District
+         * @enum {string}
+         */
+        District:
+            | 'BELGRADE_STARI_GRAD'
+            | 'BELGRADE_SAVSKI_VENAC'
+            | 'BELGRADE_VRACAR'
+            | 'BELGRADE_NOVI_BEOGRAD'
+            | 'BELGRADE_CUKARICA'
+            | 'BELGRADE_RAKOVICA'
+            | 'BELGRADE_VOZDOVAC'
+            | 'BELGRADE_ZVEZDARA'
+            | 'BELGRADE_ZEMUN'
+            | 'BELGRADE_PALILULA'
+            | 'BELGRADE_SURCIN'
+            | 'BELGRADE_OBRENOVAC'
+            | 'BELGRADE_BARAJEVO'
+            | 'BELGRADE_SOPOT'
+            | 'BELGRADE_GROCKA'
+            | 'BELGRADE_LAZAREVAC'
+            | 'BELGRADE_MLADENOVAC'
+            | 'AMSTERDAM_AMSTERDAM_ZUID'
         /** FrontendApiAddress */
         FrontendApiAddress: {
             /** Id */
             id: string
             city: components['schemas']['City']
             country: components['schemas']['Country']
+            /** District */
+            district: string
+            /** Neighborhood */
+            neighborhood?: string | null
             /** Street */
             street: string
             /** Addressnumber */
@@ -117,9 +144,7 @@ export interface components {
             startDate: string
             /** Enddate */
             endDate?: string | null
-            /** Datasourceurl */
-            dataSourceUrl: string
-            impactedCity: components['schemas']['City']
+            provider: components['schemas']['IncidentProvider']
             /** Impactedaddresses */
             impactedAddresses: components['schemas']['FrontendApiAddress'][]
         }
@@ -129,10 +154,15 @@ export interface components {
             detail?: components['schemas']['ValidationError'][]
         }
         /**
+         * IncidentProvider
+         * @enum {string}
+         */
+        IncidentProvider: 'BVK' | 'BVK_PLANNED' | 'ED'
+        /**
          * IncidentStatus
          * @enum {string}
          */
-        IncidentStatus: 'ONGOING' | 'RESOLVED'
+        IncidentStatus: 'PRESENT' | 'REMOVED'
         /**
          * IncidentType
          * @enum {string}
@@ -753,6 +783,7 @@ export interface components {
                 | 'W-SU'
                 | 'WET'
                 | 'Zulu'
+                | 'localtime'
         }
         /** RegistrationResponse */
         RegistrationResponse: {
@@ -788,39 +819,7 @@ export interface components {
 }
 export type $defs = Record<string, never>
 export interface operations {
-    handle_search_addresses_frontend_api_v1_onboarding_addresses__get: {
-        parameters: {
-            query: {
-                search_query: string
-                city: components['schemas']['City']
-            }
-            header?: never
-            path?: never
-            cookie?: never
-        }
-        requestBody?: never
-        responses: {
-            /** @description Successful Response */
-            200: {
-                headers: {
-                    [name: string]: unknown
-                }
-                content: {
-                    'application/json': components['schemas']['AddressSearchResponse']
-                }
-            }
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown
-                }
-                content: {
-                    'application/json': components['schemas']['HTTPValidationError']
-                }
-            }
-        }
-    }
-    handle_registration_frontend_api_v1_onboarding_registration__post: {
+    handle_registration_frontend_api_v1_registration__post: {
         parameters: {
             query?: never
             header?: never
@@ -840,6 +839,40 @@ export interface operations {
                 }
                 content: {
                     'application/json': components['schemas']['RegistrationResponse']
+                }
+            }
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown
+                }
+                content: {
+                    'application/json': components['schemas']['HTTPValidationError']
+                }
+            }
+        }
+    }
+    handle_search_addresses_frontend_api_v1_addresses__get: {
+        parameters: {
+            query: {
+                search_query: string
+                city: components['schemas']['City']
+                district: components['schemas']['District']
+                neighborhood?: string | null
+            }
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        requestBody?: never
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown
+                }
+                content: {
+                    'application/json': components['schemas']['AddressSearchResponse']
                 }
             }
             /** @description Validation Error */

@@ -3,19 +3,44 @@ export const COUNTRIES = {
     NETHERLANDS: 'NETHERLANDS',
 } as const
 
-export type Country = keyof typeof COUNTRIES
+export type Country = (typeof COUNTRIES)[keyof typeof COUNTRIES]
 
 export const CITIES = {
     BELGRADE: 'BELGRADE',
     AMSTERDAM: 'AMSTERDAM',
 } as const
 
-export type City = keyof typeof CITIES
+export type City = (typeof CITIES)[keyof typeof CITIES]
+
+export const DISTRICTS = {
+    BELGRADE_STARI_GRAD: 'BELGRADE_STARI_GRAD',
+    BELGRADE_SAVSKI_VENAC: 'BELGRADE_SAVSKI_VENAC',
+    BELGRADE_VRACAR: 'BELGRADE_VRACAR',
+    BELGRADE_NOVI_BEOGRAD: 'BELGRADE_NOVI_BEOGRAD',
+    BELGRADE_CUKARICA: 'BELGRADE_CUKARICA',
+    BELGRADE_RAKOVICA: 'BELGRADE_RAKOVICA',
+    BELGRADE_VOZDOVAC: 'BELGRADE_VOZDOVAC',
+    BELGRADE_ZVEZDARA: 'BELGRADE_ZVEZDARA',
+    BELGRADE_ZEMUN: 'BELGRADE_ZEMUN',
+    BELGRADE_PALILULA: 'BELGRADE_PALILULA',
+    BELGRADE_SURCIN: 'BELGRADE_SURCIN',
+    BELGRADE_OBRENOVAC: 'BELGRADE_OBRENOVAC',
+    BELGRADE_BARAJEVO: 'BELGRADE_BARAJEVO',
+    BELGRADE_SOPOT: 'BELGRADE_SOPOT',
+    BELGRADE_GROCKA: 'BELGRADE_GROCKA',
+    BELGRADE_LAZAREVAC: 'BELGRADE_LAZAREVAC',
+    BELGRADE_MLADENOVAC: 'BELGRADE_MLADENOVAC',
+    AMSTERDAM_AMSTERDAM_ZUID: 'AMSTERDAM_AMSTERDAM_ZUID',
+} as const
+
+export type District = (typeof DISTRICTS)[keyof typeof DISTRICTS]
 
 export interface Address {
     id: string
     city: City
     country: Country
+    district: string
+    neighborhood?: string | null
     street: string
     addressNumber?: string | null
     postcode?: string | null

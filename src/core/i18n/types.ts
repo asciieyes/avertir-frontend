@@ -20,7 +20,15 @@ export interface Locale {
 
             addressSetupPage: {
                 heading: string
-                searchInputPlaceholder: string
+                districtPlaceholder: string
+                neighborhoodPlaceholder: string
+                addressSelectPlaceholder: string
+                addressSelectPlaceholderDistrictRequired: string
+                addressSearchInputPlaceholder: string
+                addressSearchError: string
+                addressSearchEmpty: string
+                addButton: string
+                removeAddressButton: string
                 saveButton: string
                 permissionDeniedError: string
                 genericError: string

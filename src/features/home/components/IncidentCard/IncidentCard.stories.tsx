@@ -9,7 +9,12 @@ const now = Date.now()
 function makeAddressMock(
     address: Pick<Address, 'id' | 'street'> & Partial<Address>,
 ): Address {
-    return { city: CITIES.AMSTERDAM, country: COUNTRIES.NETHERLANDS, ...address }
+    return {
+        city: CITIES.AMSTERDAM,
+        country: COUNTRIES.NETHERLANDS,
+        district: 'Amsterdam-Zuid',
+        ...address,
+    }
 }
 
 function makeIncidentMock(
@@ -21,9 +26,8 @@ function makeIncidentMock(
         // Happening now: started an hour ago, ends in two hours
         startDate: new Date(now - HOUR).toISOString(),
         endDate: new Date(now + 2 * HOUR).toISOString(),
-        dataSourceUrl: 'https://example.com',
-        status: INCIDENT_STATUSES.ONGOING,
-        impactedCity: CITIES.AMSTERDAM,
+        provider: 'BVK_PLANNED',
+        status: INCIDENT_STATUSES.PRESENT,
         impactedAddresses: [
             makeAddressMock({ id: 'a1', street: 'Museumstraat', addressNumber: '5' }),
         ],
@@ -79,6 +83,27 @@ export const TwoAddresses: Story = {
         incident: makeIncidentMock({
             impactedAddresses: [
                 makeAddressMock({ id: 'a1', street: 'Plein', addressNumber: '5' }),
+                makeAddressMock({
+                    id: 'a2',
+                    street: 'Museumstraat',
+                    addressNumber: '31',
+                }),
+            ],
+        }),
+    },
+}
+
+export const MultipleDistricts: Story = {
+    args: {
+        incident: makeIncidentMock({
+            impactedAddresses: [
+                makeAddressMock({
+                    id: 'a1',
+                    street: 'Van Limburg Stirumplein',
+                    addressNumber: '5',
+                    district: 'West',
+                    neighborhood: 'Staatsliedenbuurt',
+                }),
                 makeAddressMock({
                     id: 'a2',
                     street: 'Museumstraat',

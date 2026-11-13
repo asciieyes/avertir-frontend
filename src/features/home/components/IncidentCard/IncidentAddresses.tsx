@@ -1,19 +1,14 @@
 import { StyleSheet, View } from 'react-native'
-import { Address } from '@/core/address'
+
 import { DetailedIncident } from '@/core/incidents'
+
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { AppText } from '@/ui-kit/AppText'
-import { useTranslation } from 'react-i18next'
 
 const VISIBLE_ADDRESSES_LIMIT = 2
 
-function formatAddressTitle(address: Address) {
-    return [address.street, address.addressNumber].filter(Boolean).join(' ')
-}
-
 export function IncidentAddresses({ incident }: { incident: DetailedIncident }) {
     const styles = useStyles(stylesheet)
-    const [translate] = useTranslation()
 
     const visibleAddresses = incident.impactedAddresses.slice(
         0,
@@ -21,16 +16,6 @@ export function IncidentAddresses({ incident }: { incident: DetailedIncident }) 
     )
     const hiddenAddressesCount =
         incident.impactedAddresses.length - visibleAddresses.length
-
-    if (visibleAddresses.length == 0) {
-        return (
-            <View style={styles.addresses}>
-                <AppText style={styles.title}>
-                    {translate(`cities.${incident.impactedCity}`)}
-                </AppText>
-            </View>
-        )
-    }
 
     return (
         <View style={styles.addresses}>
@@ -40,7 +25,7 @@ export function IncidentAddresses({ incident }: { incident: DetailedIncident }) 
                 return (
                     <View key={address.id} style={styles.addressRow}>
                         <AppText style={styles.title} numberOfLines={1}>
-                            {formatAddressTitle(address)}
+                            {address.street}
                         </AppText>
 
                         {isLastVisible && hiddenAddressesCount > 0 && (

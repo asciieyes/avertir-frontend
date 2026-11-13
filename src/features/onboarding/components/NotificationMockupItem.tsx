@@ -17,7 +17,10 @@ export function NotificationMockupItem({
 
     return (
         <View style={styles.container}>
-            <Image style={styles.icon} source={require('@assets/images/notification-mock-icon.png')} />
+            <Image
+                style={styles.icon}
+                source={require('@assets/images/notification-mock-icon.png')}
+            />
 
             <View style={styles.content}>
                 <View style={styles.headline}>

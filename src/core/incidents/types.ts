@@ -1,18 +1,19 @@
-import { Address, City } from '@/core/address'
+import { Address } from '@/core/address'
 
 export const INCIDENT_STATUSES = {
-    ONGOING: 'ONGOING',
-    RESOLVED: 'RESOLVED',
+    PRESENT: 'PRESENT',
+    REMOVED: 'REMOVED',
 } as const
 
-export type IncidentStatus = keyof typeof INCIDENT_STATUSES
+export type IncidentStatus =
+    (typeof INCIDENT_STATUSES)[keyof typeof INCIDENT_STATUSES]
 
 export const INCIDENT_TYPES = {
     WATER_OUTAGE: 'WATER_OUTAGE',
     POWER_OUTAGE: 'POWER_OUTAGE',
 } as const
 
-export type IncidentType = keyof typeof INCIDENT_TYPES
+export type IncidentType = (typeof INCIDENT_TYPES)[keyof typeof INCIDENT_TYPES]
 
 export interface Incident {
     id: string
@@ -24,9 +25,8 @@ export interface Incident {
     /** End date when the incident will be resolved, as a UTC ISO string */
     endDate?: string | null
 
-    dataSourceUrl: string
+    provider: string
     status: IncidentStatus
-    impactedCity: City
 }
 
 export interface DetailedIncident extends Incident {
