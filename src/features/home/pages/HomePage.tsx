@@ -93,11 +93,11 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         heading: {
-            marginBottom: 27,
+            marginBottom: 17,
         },
 
         incidentsList: {
-            gap: 8,
+            gap: 12,
         },
 
         placeholder: {

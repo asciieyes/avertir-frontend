@@ -174,7 +174,9 @@ export function AddressSetupPage({
                         onAdd={handleAddressAdd}
                     />
                 </View>
+            </View>
 
+            <View style={styles.bottomContainer}>
                 <View style={styles.addedAddresses}>
                     {addresses.map(address => (
                         <AddedAddressItem
@@ -184,9 +186,7 @@ export function AddressSetupPage({
                         />
                     ))}
                 </View>
-            </View>
 
-            <View style={styles.nextButtonContainer}>
                 <AppButton
                     isDisabled={addresses.length === 0}
                     isLoading={isSaving}
@@ -215,11 +215,12 @@ const stylesheet = () =>
         },
 
         addedAddresses: {
-            marginTop: 'auto',
             gap: 7,
+            marginBottom: 10,
+            paddingInline: 10,
         },
 
-        nextButtonContainer: {
+        bottomContainer: {
             marginTop: 'auto',
             marginInline: 12,
             marginBottom: 12,

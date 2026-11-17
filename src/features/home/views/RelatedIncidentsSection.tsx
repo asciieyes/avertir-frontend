@@ -77,6 +77,6 @@ const stylesheet = () =>
         },
 
         incidentsList: {
-            gap: 8,
+            gap: 12,
         },
     })
