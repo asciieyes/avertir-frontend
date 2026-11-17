@@ -14,11 +14,10 @@ export function convertAddressToCardLocation(address: Address): IncidentCardLoca
 export function convertImpactedLocationToCardLocation(
     location: ImpactedLocation,
     index: number,
-    cityName: string,
 ): IncidentCardLocation {
     return {
         key: String(index),
-        title: location.streets || location.district || cityName,
+        title: location.streets || location.district || '---',
         district: location.district,
     }
 }

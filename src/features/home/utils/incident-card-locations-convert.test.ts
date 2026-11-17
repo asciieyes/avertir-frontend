@@ -3,7 +3,8 @@ import { CITIES, COUNTRIES } from '@/core/address'
 import {
     convertAddressToCardLocation,
     convertImpactedLocationToCardLocation,
-} from './incident-card-locations'
+} from './incident-card-locations-convert'
+
 
 describe('Home / Incident card locations', () => {
     it('converts address to card location', () => {
@@ -33,7 +34,6 @@ describe('Home / Incident card locations', () => {
                 streets: 'Bunarska: 2, 4',
             },
             0,
-            'Belgrade',
         )
 
         expect(cardLocation).toEqual({
@@ -47,22 +47,20 @@ describe('Home / Incident card locations', () => {
         const cardLocation = convertImpactedLocationToCardLocation(
             { city: CITIES.BELGRADE, district: 'Rakovica', streets: null },
             1,
-            'Belgrade',
         )
 
         expect(cardLocation.title).toBe('Rakovica')
     })
 
-    it('falls back to city name when streets and district are missing', () => {
+    it('falls back to placeholder when streets and district are missing', () => {
         const cardLocation = convertImpactedLocationToCardLocation(
-            { city: CITIES.BELGRADE },
+            { city: CITIES.AMSTERDAM },
             2,
-            'Belgrade',
         )
 
         expect(cardLocation).toEqual({
             key: '2',
-            title: 'Belgrade',
+            title: '---',
             district: undefined,
         })
     })

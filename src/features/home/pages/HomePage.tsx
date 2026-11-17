@@ -6,7 +6,7 @@ import { AppSpinner } from '@/ui-kit/AppSpinner'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { apiQueryClient } from '@/core/api'
 import { IncidentCard } from '../components/IncidentCard'
-import { convertAddressToCardLocation } from '../utils/incident-card-locations'
+import { convertAddressToCardLocation } from '../utils/incident-card-locations-convert'
 import { RelatedIncidentsSection } from '../views/RelatedIncidentsSection'
 
 export function HomePage() {

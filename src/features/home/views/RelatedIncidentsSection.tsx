@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { StyleSheet, View } from 'react-native'
 import Animated, { FadeIn } from 'react-native-reanimated'
@@ -8,11 +7,12 @@ import { useStorageItem } from '@/shared/storage/hooks'
 import { AppText } from '@/ui-kit/AppText'
 import { useStyles } from '@/ui-kit/utils/styles'
 
+import { City } from '@/core/address'
 import { apiQueryClient } from '@/core/api'
 import { defaultAppStorage } from '@/core/storage'
 
 import { IncidentCard } from '../components/IncidentCard'
-import { convertImpactedLocationToCardLocation } from '../utils/incident-card-locations'
+import { convertImpactedLocationToCardLocation } from '../utils/incident-card-locations-convert'
 
 export interface RelatedIncidentsSectionProps {
     isVisible: boolean
@@ -35,16 +35,13 @@ export function RelatedIncidentsSection({
         { refetchInterval: 12000, enabled: Boolean(selectedCity) },
     )
 
-    if (!isVisible || !selectedCity || !query.isSuccess) {
-        return null
-    }
+    const cityName = selectedCity ? translate(`cities.${selectedCity}`) : null
 
-    const cityName = translate(`cities.${selectedCity}`)
-    const incidents = query.data.filter(
+    const incidents = query.data?.filter(
         incident => !excludedIncidentIds.includes(incident.id),
     )
 
-    if (incidents.length === 0) {
+    if (!isVisible || !query.isSuccess || !cityName || !incidents?.length) {
         return null
     }
 
@@ -60,11 +57,7 @@ export function RelatedIncidentsSection({
                         key={incident.id}
                         incident={incident}
                         locations={incident.impactedLocations.map((location, index) =>
-                            convertImpactedLocationToCardLocation(
-                                location,
-                                index,
-                                cityName,
-                            ),
+                            convertImpactedLocationToCardLocation(location, index),
                         )}
                     />
                 ))}
