@@ -11,6 +11,55 @@ import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 
 import { OnboardingNotCompletedGuard } from '../guards/OnboardingNotCompletedGuard'
 
+const BANNER_IMAGE_HEIGHT = 350
+const SHEET_TOP_OFFSET = 98
+const SHEET_FADE_HEIGHT = BANNER_IMAGE_HEIGHT - SHEET_TOP_OFFSET
+
+function SheetContent({ children }: { children: ReactNode }) {
+    const styles = useStyles(sheetContentStylesheet)
+    const { theme } = useAppTheme()
+
+    return (
+        <>
+            {/*
+                Another fade overlay on TOP of the sheet to compensate for tinted blur background,
+                otherwise it would show ugly greyish tone
+            */}
+
+            <View style={styles.sheetFadeOverlay} pointerEvents="none">
+                <LinearGradient
+                    style={styles.sheetFadeGradient}
+                    colors={[
+                        theme.colors.backgroundTransparent,
+                        theme.colors.background,
+                    ]}
+                />
+                <View style={styles.sheetSolidFill} />
+            </View>
+
+            {children}
+        </>
+    )
+}
+
+const sheetContentStylesheet = ({ theme }: StylesParameters) =>
+    StyleSheet.create({
+        sheetFadeOverlay: {
+            ...StyleSheet.absoluteFill,
+            borderRadius: 25,
+            overflow: 'hidden',
+        },
+
+        sheetFadeGradient: {
+            height: SHEET_FADE_HEIGHT,
+        },
+
+        sheetSolidFill: {
+            flex: 1,
+            backgroundColor: theme.colors.background,
+        },
+    })
+
 export function OnboardingMainLayout({ children }: { children: ReactNode }) {
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
@@ -38,15 +87,17 @@ export function OnboardingMainLayout({ children }: { children: ReactNode }) {
 
             <SafeAreaView style={styles.safeAreaView}>
                 {Platform.OS === 'web' ? (
-                    <View style={styles.mainContentSheet}>{children}</View>
+                    <View style={styles.mainContentSheet}>
+                        <SheetContent>{children}</SheetContent>
+                    </View>
                 ) : (
                     <BlurView
-                        intensity={12}
+                        intensity={10}
                         blurMethod="dimezisBlurViewSdk31Plus"
                         blurTarget={blurBackgroundRef}
                         style={styles.mainContentSheet}
                     >
-                        {children}
+                        <SheetContent>{children}</SheetContent>
                     </BlurView>
                 )}
             </SafeAreaView>
@@ -65,7 +116,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
 
         bannerImage: {
             position: 'absolute',
-            height: 350,
+            height: BANNER_IMAGE_HEIGHT,
             width: '100%',
         },
 
@@ -75,7 +126,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
             left: 0,
             right: 0,
             width: '100%',
-            height: 350,
+            height: BANNER_IMAGE_HEIGHT,
         },
 
         safeAreaView: {
@@ -87,7 +138,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         mainContentSheet: {
-            marginTop: 98,
+            marginTop: SHEET_TOP_OFFSET,
             borderRadius: 25,
             flex: 1,
             borderColor: theme.colors.background,
