@@ -5,7 +5,6 @@ import {
     convertImpactedLocationToCardLocation,
 } from './incident-card-locations-convert'
 
-
 describe('Home / Incident card locations', () => {
     it('converts address to card location', () => {
         const cardLocation = convertAddressToCardLocation({

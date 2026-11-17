@@ -7,7 +7,6 @@ import { useStorageItem } from '@/shared/storage/hooks'
 import { AppText } from '@/ui-kit/AppText'
 import { useStyles } from '@/ui-kit/utils/styles'
 
-import { City } from '@/core/address'
 import { apiQueryClient } from '@/core/api'
 import { defaultAppStorage } from '@/core/storage'
 
