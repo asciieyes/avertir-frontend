@@ -39,7 +39,3 @@ export interface ImpactedLocation {
     neighborhood?: string | null
     streets?: string | null
 }
-
-export interface RelatedIncident extends Incident {
-    impactedLocations: ImpactedLocation[]
-}
