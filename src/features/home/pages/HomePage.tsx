@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next'
-import { StyleSheet, View } from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
 import { AppText } from '@/ui-kit/AppText'
 import { AppSpinner } from '@/ui-kit/AppSpinner'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { apiQueryClient } from '@/core/api'
 import { IncidentCard } from '../components/IncidentCard'
+import { convertAddressToCardLocation } from '../utils/incident-card-locations-convert'
+import { RelatedIncidentsSection } from '../views/RelatedIncidentsSection'
 
 export function HomePage() {
     const styles = useStyles(stylesheet)
@@ -19,7 +21,10 @@ export function HomePage() {
     )
 
     return (
-        <View style={styles.container}>
+        <ScrollView
+            style={styles.container}
+            contentContainerStyle={styles.scrollContent}
+        >
             <SafeAreaView>
                 <View style={styles.mainContentWrapper}>
                     <AppText variant="headingLevel1" style={styles.heading}>
@@ -47,13 +52,26 @@ export function HomePage() {
                     {query.isSuccess && query.data.length > 0 && (
                         <View style={styles.incidentsList}>
                             {query.data.map(incident => (
-                                <IncidentCard key={incident.id} incident={incident} />
+                                <IncidentCard
+                                    key={incident.id}
+                                    incident={incident}
+                                    locations={incident.impactedAddresses.map(
+                                        convertAddressToCardLocation,
+                                    )}
+                                />
                             ))}
                         </View>
                     )}
+
+                    <RelatedIncidentsSection
+                        isVisible={query.isSuccess}
+                        excludedIncidentIds={
+                            query.data?.map(incident => incident.id) ?? []
+                        }
+                    />
                 </View>
             </SafeAreaView>
-        </View>
+        </ScrollView>
     )
 }
 
@@ -61,6 +79,9 @@ const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         container: {
             backgroundColor: theme.colors.background,
+        },
+
+        scrollContent: {
             flexGrow: 1,
         },
 
@@ -72,11 +93,11 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         heading: {
-            marginBottom: 27,
+            marginBottom: 17,
         },
 
         incidentsList: {
-            gap: 8,
+            gap: 12,
         },
 
         placeholder: {

@@ -20,7 +20,7 @@ import { useSnackbarsStore } from '@/core/snackbars'
 import { defaultAppStorage, secureAppStorage } from '@/core/storage'
 
 import { useRegistrationMutation } from '../api/registration'
-import { AddedAddressItem } from '../components/AddedAddressItem'
+import { AddedAddressList } from '../components/AddedAddressList'
 import { AddressFormView } from '../views/AddressForm'
 
 export type AddressSetupPageParams = {
@@ -147,6 +147,7 @@ export function AddressSetupPage({
                 isOnboardingCompleted: true,
                 notificationToken,
                 subscribedAddresses: addresses,
+                selectedCity: route.params.city,
             })
             await secureAppStorage.setItem(
                 'sessionToken',
@@ -173,19 +174,14 @@ export function AddressSetupPage({
                         onAdd={handleAddressAdd}
                     />
                 </View>
-
-                <View style={styles.addedAddresses}>
-                    {addresses.map(address => (
-                        <AddedAddressItem
-                            key={address.id}
-                            address={address}
-                            onRemove={() => handleAddressRemove(address.id)}
-                        />
-                    ))}
-                </View>
             </View>
 
-            <View style={styles.nextButtonContainer}>
+            <View style={styles.bottomContainer}>
+                <AddedAddressList
+                    addresses={addresses}
+                    onRemove={handleAddressRemove}
+                />
+
                 <AppButton
                     isDisabled={addresses.length === 0}
                     isLoading={isSaving}
@@ -213,12 +209,7 @@ const stylesheet = () =>
             marginBottom: 12,
         },
 
-        addedAddresses: {
-            marginTop: 'auto',
-            gap: 7,
-        },
-
-        nextButtonContainer: {
+        bottomContainer: {
             marginTop: 'auto',
             marginInline: 12,
             marginBottom: 12,

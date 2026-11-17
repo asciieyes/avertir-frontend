@@ -55,6 +55,23 @@ export interface paths {
         patch?: never
         trace?: never
     }
+    '/frontend-api/v1/incidents/related': {
+        parameters: {
+            query?: never
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        /** Get Related Incidents */
+        get: operations['get_related_incidents_frontend_api_v1_incidents_related_get']
+        put?: never
+        post?: never
+        delete?: never
+        options?: never
+        head?: never
+        patch?: never
+        trace?: never
+    }
     '/frontend-api/v1/devices/current': {
         parameters: {
             query?: never
@@ -131,8 +148,18 @@ export interface components {
             /** Postcode */
             postcode?: string | null
         }
-        /** FrontendApiUserIncidentsListingItem */
-        FrontendApiUserIncidentsListingItem: {
+        /** FrontendApiImpactedLocation */
+        FrontendApiImpactedLocation: {
+            city: components['schemas']['City']
+            /** District */
+            district?: string | null
+            /** Neighborhood */
+            neighborhood?: string | null
+            /** Streets */
+            streets?: string | null
+        }
+        /** FrontendApiImpactingIncidentsListingItem */
+        FrontendApiImpactingIncidentsListingItem: {
             /** Id */
             id: string
             type: components['schemas']['IncidentType']
@@ -147,6 +174,23 @@ export interface components {
             provider: components['schemas']['IncidentProvider']
             /** Impactedaddresses */
             impactedAddresses: components['schemas']['FrontendApiAddress'][]
+        }
+        /** FrontendApiRelatedIncidentsListingItem */
+        FrontendApiRelatedIncidentsListingItem: {
+            /** Id */
+            id: string
+            type: components['schemas']['IncidentType']
+            status: components['schemas']['IncidentStatus']
+            /**
+             * Startdate
+             * Format: date-time
+             */
+            startDate: string
+            /** Enddate */
+            endDate?: string | null
+            provider: components['schemas']['IncidentProvider']
+            /** Impactedlocations */
+            impactedLocations: components['schemas']['FrontendApiImpactedLocation'][]
         }
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -901,7 +945,38 @@ export interface operations {
                     [name: string]: unknown
                 }
                 content: {
-                    'application/json': components['schemas']['FrontendApiUserIncidentsListingItem'][]
+                    'application/json': components['schemas']['FrontendApiImpactingIncidentsListingItem'][]
+                }
+            }
+        }
+    }
+    get_related_incidents_frontend_api_v1_incidents_related_get: {
+        parameters: {
+            query: {
+                city: components['schemas']['City']
+            }
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        requestBody?: never
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown
+                }
+                content: {
+                    'application/json': components['schemas']['FrontendApiRelatedIncidentsListingItem'][]
+                }
+            }
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown
+                }
+                content: {
+                    'application/json': components['schemas']['HTTPValidationError']
                 }
             }
         }

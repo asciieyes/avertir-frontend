@@ -4,7 +4,7 @@ import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 
 export interface AppTextProps extends TextProps {
     children: ReactNode
-    variant?: 'headingLevel1' | 'body'
+    variant?: 'headingLevel1' | 'headingLevel2' | 'body'
     style?: StyleProp<TextStyle>
 }
 
@@ -32,7 +32,13 @@ const stylesheet = ({ theme }: StylesParameters) =>
         headingLevel1: {
             fontFamily: theme.fonts.primaryBold,
             fontSize: 34,
-            lineHeight: 34,
+            lineHeight: 44,
+        },
+
+        headingLevel2: {
+            fontFamily: theme.fonts.primaryBold,
+            fontSize: 32,
+            lineHeight: 42,
         },
 
         body: {
