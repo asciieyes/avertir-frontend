@@ -1,4 +1,5 @@
 import { useFonts } from 'expo-font'
+import { StatusBar } from 'expo-status-bar'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { QueryClientProvider } from '@tanstack/react-query'
 
@@ -22,6 +23,7 @@ export default function App() {
 
     return (
         <SafeAreaProvider>
+            <StatusBar style="dark" />
             <AppThemeContextProvider>
                 <QueryClientProvider client={queryClient}>
                     <Navigation />
