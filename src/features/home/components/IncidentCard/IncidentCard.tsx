@@ -13,13 +13,15 @@ import {
     IconWaterOutage,
 } from '@/ui-kit/icons'
 
-import { DetailedIncident, IncidentType } from '@/core/incidents'
+import { Incident, IncidentType } from '@/core/incidents'
 import { formatIncidentTime } from '@/core/incidents'
 
-import { IncidentAddresses } from './IncidentAddresses'
+import { IncidentLocations } from './IncidentLocations'
+import { IncidentCardLocation } from './types'
 
 export interface IncidentCardProps {
-    incident: DetailedIncident
+    incident: Incident
+    locations: IncidentCardLocation[]
 }
 
 const INCIDENT_TYPE_ICONS: Record<IncidentType, IconComponent> = {
@@ -33,7 +35,7 @@ const INCIDENT_DATE_LABEL_TRANSLATION_KEYS = {
     TOMORROW: 'incidentCard.dateLabelTomorrow',
 } as const
 
-export function IncidentCard({ incident }: IncidentCardProps) {
+export function IncidentCard({ incident, locations }: IncidentCardProps) {
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
     const [translate] = useTranslation()
@@ -66,7 +68,7 @@ export function IncidentCard({ incident }: IncidentCardProps) {
     const timeText = dateLabelType === 'NOW' ? untilEndTime : startToEndTime
 
     const districtList = dedupe(
-        incident.impactedAddresses.map(address => address.district),
+        locations.flatMap(location => (location.district ? [location.district] : [])),
     ).join(', ')
 
     return (
@@ -74,11 +76,13 @@ export function IncidentCard({ incident }: IncidentCardProps) {
             <View style={styles.header}>
                 <IncidentTypeIcon color={theme.colors.textPrimary} />
 
-                <IncidentAddresses incident={incident} />
+                <IncidentLocations locations={locations} />
             </View>
 
             <View style={styles.details}>
-                <AppText style={styles.subtitle}>{districtList}</AppText>
+                {districtList && (
+                    <AppText style={styles.subtitle}>{districtList}</AppText>
+                )}
 
                 <View style={styles.dateTimeRow}>
                     <IconClock

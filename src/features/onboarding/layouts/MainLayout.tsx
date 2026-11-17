@@ -28,7 +28,10 @@ export function OnboardingMainLayout({ children }: { children: ReactNode }) {
 
                     <LinearGradient
                         style={styles.imageFadeOverlay}
-                        colors={['transparent', theme.colors.background]}
+                        colors={[
+                            theme.colors.backgroundTransparent,
+                            theme.colors.background,
+                        ]}
                     />
                 </View>
             </BlurTargetView>
@@ -40,7 +43,6 @@ export function OnboardingMainLayout({ children }: { children: ReactNode }) {
                     <BlurView
                         intensity={12}
                         blurMethod="dimezisBlurViewSdk31Plus"
-                        tint="systemChromeMaterialLight"
                         blurTarget={blurBackgroundRef}
                         style={styles.mainContentSheet}
                     >

@@ -1,26 +1,22 @@
 import type { Meta, StoryObj } from '@storybook/react-native'
-import { Address, CITIES, COUNTRIES } from '@/core/address'
-import { DetailedIncident, INCIDENT_STATUSES, INCIDENT_TYPES } from '@/core/incidents'
-import { IncidentCard } from './index'
+import { Incident, INCIDENT_STATUSES, INCIDENT_TYPES } from '@/core/incidents'
+import { IncidentCard, IncidentCardLocation } from './index'
 
 const HOUR = 60 * 60 * 1000
 const startOfToday = new Date().setHours(0, 0, 0, 0)
 const endOfToday = new Date().setHours(23, 59, 0, 0)
 
-function makeAddressMock(
-    address: Pick<Address, 'id' | 'street'> & Partial<Address>,
-): Address {
+function makeLocationMock(
+    location: Pick<IncidentCardLocation, 'key' | 'title'> &
+        Partial<IncidentCardLocation>,
+): IncidentCardLocation {
     return {
-        city: CITIES.AMSTERDAM,
-        country: COUNTRIES.NETHERLANDS,
         district: 'Amsterdam-Zuid',
-        ...address,
+        ...location,
     }
 }
 
-function makeIncidentMock(
-    overrides: Partial<DetailedIncident> = {},
-): DetailedIncident {
+function makeIncidentMock(overrides: Partial<Incident> = {}): Incident {
     return {
         id: '1',
         type: INCIDENT_TYPES.WATER_OUTAGE,
@@ -28,15 +24,15 @@ function makeIncidentMock(
         endDate: new Date(endOfToday).toISOString(),
         provider: 'BVK_PLANNED',
         status: INCIDENT_STATUSES.PRESENT,
-        impactedAddresses: [
-            makeAddressMock({ id: 'a1', street: 'Museumstraat', addressNumber: '5' }),
-        ],
         ...overrides,
     }
 }
 
 const meta: Meta<typeof IncidentCard> = {
     component: IncidentCard,
+    args: {
+        locations: [makeLocationMock({ key: 'a1', title: 'Museumstraat' })],
+    },
 }
 
 export default meta
@@ -53,10 +49,8 @@ export const ScheduledToday: Story = {
             type: INCIDENT_TYPES.POWER_OUTAGE,
             startDate: new Date(startOfToday + 23 * HOUR).toISOString(),
             endDate: new Date(endOfToday).toISOString(),
-            impactedAddresses: [
-                makeAddressMock({ id: 'a1', street: 'Plein', addressNumber: '31' }),
-            ],
         }),
+        locations: [makeLocationMock({ key: 'a1', title: 'Plein' })],
     },
 }
 
@@ -126,114 +120,103 @@ export const NoEndDate: Story = {
     },
 }
 
-export const TwoAddresses: Story = {
+export const TwoLocations: Story = {
     args: {
-        incident: makeIncidentMock({
-            impactedAddresses: [
-                makeAddressMock({ id: 'a1', street: 'Plein', addressNumber: '5' }),
-                makeAddressMock({
-                    id: 'a2',
-                    street: 'Museumstraat',
-                    addressNumber: '31',
-                }),
-            ],
-        }),
+        incident: makeIncidentMock(),
+        locations: [
+            makeLocationMock({ key: 'a1', title: 'Plein' }),
+            makeLocationMock({ key: 'a2', title: 'Museumstraat' }),
+        ],
     },
 }
 
 export const MultipleDistricts: Story = {
     args: {
-        incident: makeIncidentMock({
-            impactedAddresses: [
-                makeAddressMock({
-                    id: 'a1',
-                    street: 'Van Limburg Stirumplein',
-                    addressNumber: '5',
-                    district: 'West',
-                    neighborhood: 'Staatsliedenbuurt',
-                }),
-                makeAddressMock({
-                    id: 'a2',
-                    street: 'Museumstraat',
-                    addressNumber: '31',
-                }),
-            ],
-        }),
+        incident: makeIncidentMock(),
+        locations: [
+            makeLocationMock({
+                key: 'a1',
+                title: 'Van Limburg Stirumplein',
+                district: 'West',
+            }),
+            makeLocationMock({ key: 'a2', title: 'Museumstraat' }),
+        ],
     },
 }
 
 export const DuplicateDistricts: Story = {
     args: {
-        incident: makeIncidentMock({
-            impactedAddresses: [
-                makeAddressMock({ id: 'a1', street: 'Plein', district: 'West' }),
-                makeAddressMock({ id: 'a2', street: 'Museumstraat' }),
-                makeAddressMock({
-                    id: 'a3',
-                    street: 'Kinkerstraat',
-                    district: 'West',
-                }),
-            ],
-        }),
+        incident: makeIncidentMock(),
+        locations: [
+            makeLocationMock({ key: 'a1', title: 'Plein', district: 'West' }),
+            makeLocationMock({ key: 'a2', title: 'Museumstraat' }),
+            makeLocationMock({ key: 'a3', title: 'Kinkerstraat', district: 'West' }),
+        ],
     },
 }
 
-export const ManyAddresses: Story = {
+export const ManyLocations: Story = {
     args: {
-        incident: makeIncidentMock({
-            impactedAddresses: [
-                makeAddressMock({ id: 'a1', street: 'Plein', addressNumber: '31' }),
-                makeAddressMock({
-                    id: 'a2',
-                    street: 'Knez Mihailova',
-                    addressNumber: '4',
-                }),
-                makeAddressMock({
-                    id: 'a3',
-                    street: 'Cara Dušana',
-                    addressNumber: '12',
-                }),
-                makeAddressMock({
-                    id: 'a4',
-                    street: 'Kralja Petra',
-                    addressNumber: '8',
-                }),
-                makeAddressMock({
-                    id: 'a5',
-                    street: 'Skadarska',
-                    addressNumber: '29',
-                }),
-            ],
-        }),
+        incident: makeIncidentMock(),
+        locations: [
+            makeLocationMock({ key: 'a1', title: 'Plein' }),
+            makeLocationMock({ key: 'a2', title: 'Knez Mihailova' }),
+            makeLocationMock({ key: 'a3', title: 'Cara Dušana' }),
+            makeLocationMock({ key: 'a4', title: 'Kralja Petra' }),
+            makeLocationMock({ key: 'a5', title: 'Skadarska' }),
+        ],
     },
 }
 
-export const LongAddressNames: Story = {
+export const LongLocationTitles: Story = {
     args: {
-        incident: makeIncidentMock({
-            impactedAddresses: [
-                makeAddressMock({
-                    id: 'a1',
-                    street: 'Bulevar Mihajla Pupina kralja Aleksandra Karađorđevića',
-                    addressNumber: '143b',
-                }),
-                makeAddressMock({
-                    id: 'a2',
-                    street: 'Bulevar Zorana Đinđića novi gradski prolaz',
-                    addressNumber: '64a',
-                }),
-                makeAddressMock({
-                    id: 'a3',
-                    street: 'Cara Dušana',
-                    addressNumber: '12',
-                }),
-            ],
-        }),
+        incident: makeIncidentMock(),
+        locations: [
+            makeLocationMock({
+                key: 'a1',
+                title: 'Bulevar Mihajla Pupina kralja Aleksandra Karađorđevića',
+            }),
+            makeLocationMock({
+                key: 'a2',
+                title: 'Bulevar Zorana Đinđića novi gradski prolaz',
+            }),
+            makeLocationMock({ key: 'a3', title: 'Cara Dušana' }),
+        ],
     },
 }
 
-export const NoAddresses: Story = {
+export const ImpactedLocationStreets: Story = {
     args: {
-        incident: makeIncidentMock({ impactedAddresses: [] }),
+        incident: makeIncidentMock({ type: INCIDENT_TYPES.POWER_OUTAGE }),
+        locations: [
+            makeLocationMock({
+                key: '0',
+                title: 'Bunarska: 2, 4, 6, 8, 10, 12, 14, 16',
+                district: 'Rakovica',
+            }),
+            ...Array.from({ length: 125 }, (_, index) =>
+                makeLocationMock({
+                    key: String(index + 1),
+                    title: 'Trg Nikole Pašića 7',
+                    district: 'Stari Grad',
+                }),
+            ),
+        ],
+    },
+}
+
+export const NoDistricts: Story = {
+    args: {
+        incident: makeIncidentMock(),
+        locations: [
+            makeLocationMock({ key: '0', title: 'Belgrade', district: null }),
+        ],
+    },
+}
+
+export const NoLocations: Story = {
+    args: {
+        incident: makeIncidentMock(),
+        locations: [],
     },
 }

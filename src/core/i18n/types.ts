@@ -45,6 +45,9 @@ export interface Locale {
             errorPlaceholder: string
             emptyPlaceholder: string
             heading: string
+            relatedIncidents: {
+                heading: string
+            }
         }
 
         cities: Record<City, string>

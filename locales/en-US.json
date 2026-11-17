@@ -55,7 +55,10 @@
         "homePage": {
             "heading": "Outages",
             "emptyPlaceholder": "No recent outages were detected in your area.",
-            "errorPlaceholder": "Something went wrong while loading outages. Please try again later."
+            "errorPlaceholder": "Something went wrong while loading outages. Please try again later.",
+            "relatedIncidents": {
+                "heading": "Happening in {{city}}"
+            }
         }
     }
 }

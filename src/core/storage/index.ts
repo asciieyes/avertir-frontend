@@ -1,8 +1,9 @@
-import { Address } from '@/core/address'
+import { Address, City } from '@/core/address'
 import { DefaultStorage, SecureStorage } from '@/shared/storage'
 
 type DefaultStorageData = {
     subscribedAddresses: Address[]
+    selectedCity: City
     isOnboardingCompleted: boolean
     notificationToken: string
 }

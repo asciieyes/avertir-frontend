@@ -147,6 +147,7 @@ export function AddressSetupPage({
                 isOnboardingCompleted: true,
                 notificationToken,
                 subscribedAddresses: addresses,
+                selectedCity: route.params.city,
             })
             await secureAppStorage.setItem(
                 'sessionToken',
