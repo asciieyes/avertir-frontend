@@ -20,7 +20,7 @@ import { useSnackbarsStore } from '@/core/snackbars'
 import { defaultAppStorage, secureAppStorage } from '@/core/storage'
 
 import { useRegistrationMutation } from '../api/registration'
-import { AddedAddressItem } from '../components/AddedAddressItem'
+import { AddedAddressList } from '../components/AddedAddressList'
 import { AddressFormView } from '../views/AddressForm'
 
 export type AddressSetupPageParams = {
@@ -177,15 +177,10 @@ export function AddressSetupPage({
             </View>
 
             <View style={styles.bottomContainer}>
-                <View style={styles.addedAddresses}>
-                    {addresses.map(address => (
-                        <AddedAddressItem
-                            key={address.id}
-                            address={address}
-                            onRemove={() => handleAddressRemove(address.id)}
-                        />
-                    ))}
-                </View>
+                <AddedAddressList
+                    addresses={addresses}
+                    onRemove={handleAddressRemove}
+                />
 
                 <AppButton
                     isDisabled={addresses.length === 0}
@@ -212,12 +207,6 @@ const stylesheet = () =>
         formContainer: {
             marginTop: 16,
             marginBottom: 12,
-        },
-
-        addedAddresses: {
-            gap: 7,
-            marginBottom: 10,
-            paddingInline: 10,
         },
 
         bottomContainer: {
