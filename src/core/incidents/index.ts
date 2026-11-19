@@ -4,7 +4,6 @@ export {
     IncidentType,
     INCIDENT_STATUSES,
     INCIDENT_TYPES,
-    DetailedIncident,
     ImpactedLocation,
 } from './types'
 

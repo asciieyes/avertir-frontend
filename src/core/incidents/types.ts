@@ -1,4 +1,4 @@
-import { Address, City } from '@/core/address'
+import { City } from '@/core/address'
 
 export const INCIDENT_STATUSES = {
     PRESENT: 'PRESENT',
@@ -27,10 +27,6 @@ export interface Incident {
 
     provider: string
     status: IncidentStatus
-}
-
-export interface DetailedIncident extends Incident {
-    impactedAddresses: Address[]
 }
 
 export interface ImpactedLocation {

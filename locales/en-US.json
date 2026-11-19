@@ -52,6 +52,17 @@
             "timeUntil": "Until {{time}}"
         },
 
+        "incidentDetails": {
+            "header": {
+                "back": "Back",
+                "headings": {
+                    "WATER_OUTAGE": "Water outage",
+                    "POWER_OUTAGE": "Power outage"
+                },
+                "location": " in {{districts}}"
+            }
+        },
+
         "homePage": {
             "heading": "Outages",
             "emptyPlaceholder": "No recent outages were detected in your area.",
