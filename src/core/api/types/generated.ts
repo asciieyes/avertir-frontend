@@ -72,6 +72,23 @@ export interface paths {
         patch?: never
         trace?: never
     }
+    '/frontend-api/v1/incidents/{incident_id}': {
+        parameters: {
+            query?: never
+            header?: never
+            path?: never
+            cookie?: never
+        }
+        /** Get Incident */
+        get: operations['get_incident_frontend_api_v1_incidents__incident_id__get']
+        put?: never
+        post?: never
+        delete?: never
+        options?: never
+        head?: never
+        patch?: never
+        trace?: never
+    }
     '/frontend-api/v1/devices/current': {
         parameters: {
             query?: never
@@ -147,6 +164,25 @@ export interface components {
             addressNumber?: string | null
             /** Postcode */
             postcode?: string | null
+        }
+        /** FrontendApiDetailedIncident */
+        FrontendApiDetailedIncident: {
+            /** Id */
+            id: string
+            type: components['schemas']['IncidentType']
+            status: components['schemas']['IncidentStatus']
+            /**
+             * Startdate
+             * Format: date-time
+             */
+            startDate: string
+            /** Enddate */
+            endDate?: string | null
+            provider: components['schemas']['IncidentProvider']
+            /** Impactedlocations */
+            impactedLocations: components['schemas']['FrontendApiImpactedLocation'][]
+            /** Impactedaddresses */
+            impactedAddresses: components['schemas']['FrontendApiAddress'][]
         }
         /** FrontendApiImpactedLocation */
         FrontendApiImpactedLocation: {
@@ -827,7 +863,6 @@ export interface components {
                 | 'W-SU'
                 | 'WET'
                 | 'Zulu'
-                | 'localtime'
         }
         /** RegistrationResponse */
         RegistrationResponse: {
@@ -968,6 +1003,37 @@ export interface operations {
                 }
                 content: {
                     'application/json': components['schemas']['FrontendApiRelatedIncidentsListingItem'][]
+                }
+            }
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown
+                }
+                content: {
+                    'application/json': components['schemas']['HTTPValidationError']
+                }
+            }
+        }
+    }
+    get_incident_frontend_api_v1_incidents__incident_id__get: {
+        parameters: {
+            query?: never
+            header?: never
+            path: {
+                incident_id: string
+            }
+            cookie?: never
+        }
+        requestBody?: never
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown
+                }
+                content: {
+                    'application/json': components['schemas']['FrontendApiDetailedIncident']
                 }
             }
             /** @description Validation Error */
