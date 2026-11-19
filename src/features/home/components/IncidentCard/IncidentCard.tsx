@@ -29,12 +29,6 @@ const INCIDENT_TYPE_ICONS: Record<IncidentType, IconComponent> = {
     POWER_OUTAGE: IconPowerOutage,
 }
 
-const INCIDENT_DATE_LABEL_TRANSLATION_KEYS = {
-    NOW: 'incidentCard.dateLabelNow',
-    TODAY: 'incidentCard.dateLabelToday',
-    TOMORROW: 'incidentCard.dateLabelTomorrow',
-} as const
-
 export function IncidentCard({ incident, locations }: IncidentCardProps) {
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
@@ -55,7 +49,7 @@ export function IncidentCard({ incident, locations }: IncidentCardProps) {
     const dateLabel =
         dateLabelType === 'PLAIN_DATE'
             ? formattedDate
-            : translate(INCIDENT_DATE_LABEL_TRANSLATION_KEYS[dateLabelType])
+            : translate(`incidentDateLabels.${dateLabelType}`)
 
     const untilEndTime =
         formattedEndTime &&

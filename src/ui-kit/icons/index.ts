@@ -1,3 +1,4 @@
+export { IconArrowLeft } from './ArrowLeft'
 export { IconChevronDown } from './ChevronDown'
 export { IconClock } from './Clock'
 export { IconClose } from './Close'

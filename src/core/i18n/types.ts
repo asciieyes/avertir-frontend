@@ -1,4 +1,5 @@
 import { City } from '@/core/address'
+import { IncidentDateLabelType, IncidentType } from '@/core/incidents'
 
 interface NotificationMockupLocale {
     title: string
@@ -52,11 +53,21 @@ export interface Locale {
 
         cities: Record<City, string>
 
+        incidentDateLabels: Record<
+            Exclude<IncidentDateLabelType, 'PLAIN_DATE'>,
+            string
+        >
+
         incidentCard: {
-            dateLabelNow: string
-            dateLabelToday: string
-            dateLabelTomorrow: string
             timeUntil: string
+        }
+
+        incidentDetails: {
+            header: {
+                back: string
+                headings: Record<IncidentType, string>
+                location: string
+            }
         }
     }
 }

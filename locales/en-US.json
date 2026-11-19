@@ -45,11 +45,25 @@
             "AMSTERDAM": "Amsterdam"
         },
 
+        "incidentDateLabels": {
+            "NOW": "Now",
+            "TODAY": "Today",
+            "TOMORROW": "Tomorrow"
+        },
+
         "incidentCard": {
-            "dateLabelNow": "Now",
-            "dateLabelToday": "Today",
-            "dateLabelTomorrow": "Tomorrow",
             "timeUntil": "Until {{time}}"
+        },
+
+        "incidentDetails": {
+            "header": {
+                "back": "Back",
+                "headings": {
+                    "WATER_OUTAGE": "Water outage",
+                    "POWER_OUTAGE": "Power outage"
+                },
+                "location": " in {{districts}}"
+            }
         },
 
         "homePage": {
