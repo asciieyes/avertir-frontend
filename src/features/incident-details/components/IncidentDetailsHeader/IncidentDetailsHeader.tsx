@@ -17,12 +17,6 @@ export interface IncidentDetailsHeaderProps {
     onBackPress: () => void
 }
 
-const INCIDENT_DATE_LABEL_TRANSLATION_KEYS = {
-    NOW: 'incidentCard.dateLabelNow',
-    TODAY: 'incidentCard.dateLabelToday',
-    TOMORROW: 'incidentCard.dateLabelTomorrow',
-} as const
-
 const BACK_BUTTON_HIT_SLOP = 12
 
 export function IncidentDetailsHeader({
@@ -41,7 +35,7 @@ export function IncidentDetailsHeader({
     const dateLabel =
         dateLabelType === 'PLAIN_DATE'
             ? formattedDate
-            : translate(INCIDENT_DATE_LABEL_TRANSLATION_KEYS[dateLabelType])
+            : translate(`incidentDateLabels.${dateLabelType}`)
 
     const districts = dedupe(
         [...incident.impactedLocations, ...incident.impactedAddresses].flatMap(
@@ -54,7 +48,6 @@ export function IncidentDetailsHeader({
             <Pressable
                 style={styles.backButton}
                 hitSlop={BACK_BUTTON_HIT_SLOP}
-                accessibilityRole="button"
                 onPress={onBackPress}
             >
                 <IconArrowLeft color={theme.colors.textSecondary} />
@@ -64,20 +57,15 @@ export function IncidentDetailsHeader({
                 </AppText>
             </Pressable>
 
-            <AppText
-                variant="headingLevel1"
-                style={styles.heading}
-                accessibilityRole="header"
-            >
+            <AppText variant="headingLevel1" style={styles.heading}>
                 {translate(`incidentDetails.header.headings.${incident.type}`)}
             </AppText>
 
             <AppText style={styles.description}>
                 <AppText
-                    style={[
-                        styles.dateLabel,
-                        dateLabelType !== 'PLAIN_DATE' && styles.dateLabelHighlighted,
-                    ]}
+                    style={
+                        dateLabelType !== 'PLAIN_DATE' && styles.dateLabelHighlighted
+                    }
                 >
                     {dateLabel}
                 </AppText>
@@ -124,27 +112,16 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         backButtonText: {
-            fontSize: 14,
-            lineHeight: 18,
             color: theme.colors.textSecondary,
         },
 
         heading: {
-            fontSize: 40,
-            lineHeight: 44,
             color: theme.colors.textPrimary,
         },
 
         description: {
-            marginTop: 22,
-            fontSize: 16,
-            lineHeight: 20,
+            marginTop: 12,
             color: theme.colors.textPrimary,
-        },
-
-        dateLabel: {
-            fontSize: 16,
-            lineHeight: 20,
         },
 
         dateLabelHighlighted: {
@@ -154,8 +131,8 @@ const stylesheet = ({ theme }: StylesParameters) =>
         timeRow: {
             flexDirection: 'row',
             alignItems: 'center',
-            gap: 7,
-            marginTop: 16,
+            gap: 8,
+            marginTop: 20,
         },
 
         timeCell: {
@@ -176,8 +153,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         timeCellText: {
-            fontSize: 14,
-            lineHeight: 18,
             color: theme.colors.textPrimary,
         },
 

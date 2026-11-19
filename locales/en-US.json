@@ -45,10 +45,13 @@
             "AMSTERDAM": "Amsterdam"
         },
 
+        "incidentDateLabels": {
+            "NOW": "Now",
+            "TODAY": "Today",
+            "TOMORROW": "Tomorrow"
+        },
+
         "incidentCard": {
-            "dateLabelNow": "Now",
-            "dateLabelToday": "Today",
-            "dateLabelTomorrow": "Tomorrow",
             "timeUntil": "Until {{time}}"
         },
 
