@@ -1,12 +1,10 @@
 import { useTranslation } from 'react-i18next'
-import { Pressable, StyleSheet, View } from 'react-native'
+import { StyleSheet, View } from 'react-native'
 
 import { dedupe } from '@/shared/utils/arrays'
 
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
-import { useAppTheme } from '@/ui-kit/theme'
 import { AppText } from '@/ui-kit/AppText'
-import { IconArrowLeft } from '@/ui-kit/icons'
 
 import { formatIncidentTime } from '@/core/incidents'
 
@@ -14,17 +12,10 @@ import { DetailedIncident } from '../../types'
 
 export interface IncidentDetailsHeaderProps {
     incident: DetailedIncident
-    onBackPress: () => void
 }
 
-const BACK_BUTTON_HIT_SLOP = 12
-
-export function IncidentDetailsHeader({
-    incident,
-    onBackPress,
-}: IncidentDetailsHeaderProps) {
+export function IncidentDetailsHeader({ incident }: IncidentDetailsHeaderProps) {
     const styles = useStyles(stylesheet)
-    const { theme } = useAppTheme()
     const [translate] = useTranslation()
 
     const { dateLabelType, formattedDate, startTime, endTime } = formatIncidentTime(
@@ -45,18 +36,6 @@ export function IncidentDetailsHeader({
 
     return (
         <View style={styles.header}>
-            <Pressable
-                style={styles.backButton}
-                hitSlop={BACK_BUTTON_HIT_SLOP}
-                onPress={onBackPress}
-            >
-                <IconArrowLeft color={theme.colors.textSecondary} />
-
-                <AppText style={styles.backButtonText}>
-                    {translate('incidentDetails.header.back')}
-                </AppText>
-            </Pressable>
-
             <AppText variant="headingLevel1" style={styles.heading}>
                 {translate(`incidentDetails.header.headings.${incident.type}`)}
             </AppText>
@@ -103,16 +82,6 @@ const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         header: {
             alignItems: 'flex-start',
-        },
-
-        backButton: {
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: 2,
-        },
-
-        backButtonText: {
-            color: theme.colors.textSecondary,
         },
 
         heading: {

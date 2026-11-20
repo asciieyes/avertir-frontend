@@ -9,10 +9,11 @@ import { AppSpinner } from '@/ui-kit/AppSpinner'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 
 import { useIncidentQuery } from '../api/incident'
+import { BackButton } from '../components/BackButton'
 import { IncidentDetailsHeader } from '../components/IncidentDetailsHeader'
 import { IncidentLocationsPanel } from '../components/IncidentLocationsPanel'
 
-export interface IncidentDetailsPageParams extends Record<string, unknown> {
+export type IncidentDetailsPageParams = {
     incidentId: string
 }
 
@@ -30,12 +31,16 @@ export function IncidentDetailsPage({
             style={styles.container}
             contentContainerStyle={styles.scrollContent}
         >
+            {query.isLoading && (
+                <View style={styles.loaderContainer}>
+                    <AppSpinner width={44} height={44} />
+                </View>
+            )}
+
             <SafeAreaView>
-                {query.isLoading && (
-                    <View style={styles.loaderContainer}>
-                        <AppSpinner width={44} height={44} />
-                    </View>
-                )}
+                <View style={styles.backButtonWrapper}>
+                    <BackButton onPress={navigation.goBack} />
+                </View>
 
                 {query.isError && (
                     <AppText variant="body" style={styles.placeholder}>
@@ -44,12 +49,9 @@ export function IncidentDetailsPage({
                 )}
 
                 {query.isSuccess && (
-                    <Animated.View entering={FadeIn.duration(300)}>
+                    <Animated.View entering={FadeIn.duration(200)}>
                         <View style={styles.headerWrapper}>
-                            <IncidentDetailsHeader
-                                incident={query.data}
-                                onBackPress={navigation.goBack}
-                            />
+                            <IncidentDetailsHeader incident={query.data} />
                         </View>
 
                         <View style={styles.panelWrapper}>
@@ -75,9 +77,13 @@ const stylesheet = ({ theme }: StylesParameters) =>
             flexGrow: 1,
         },
 
-        headerWrapper: {
+        backButtonWrapper: {
             paddingHorizontal: 20,
             paddingTop: 16,
+        },
+
+        headerWrapper: {
+            paddingHorizontal: 20,
         },
 
         panelWrapper: {
@@ -87,13 +93,13 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         placeholder: {
-            marginTop: 36,
+            marginTop: 32,
             paddingHorizontal: 20,
-            color: theme.colors.textSecondary,
+            color: theme.colors.textPrimary,
         },
 
         loaderContainer: {
-            marginTop: 36,
+            ...StyleSheet.absoluteFill,
             justifyContent: 'center',
             alignItems: 'center',
         },

@@ -54,9 +54,6 @@ function makeDetailedIncidentMock(
 
 const meta: Meta<typeof IncidentDetailsHeader> = {
     component: IncidentDetailsHeader,
-    args: {
-        onBackPress: () => {},
-    },
 }
 
 export default meta

@@ -96,7 +96,8 @@ export function IncidentLocationsPanel({
                             key={location.id}
                             style={[
                                 styles.locationRow,
-                                index < locations.length - 1 &&
+                                locations.length > 1 &&
+                                    index !== locations.length - 1 &&
                                     styles.locationRowDivided,
                             ]}
                         >
