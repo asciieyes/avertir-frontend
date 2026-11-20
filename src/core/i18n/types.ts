@@ -69,6 +69,7 @@ export interface Locale {
                 location: string
             }
             description: Record<IncidentType, string>
+            wholeDistrictDescription: Record<IncidentType, string>
         }
     }
 }

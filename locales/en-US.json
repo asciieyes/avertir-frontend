@@ -67,6 +67,10 @@
             "description": {
                 "WATER_OUTAGE": "Water is temporarily unavailable at the following addresses:",
                 "POWER_OUTAGE": "Power is temporarily unavailable at the following addresses:"
+            },
+            "wholeDistrictDescription": {
+                "WATER_OUTAGE": "Water is temporarily unavailable in the whole district",
+                "POWER_OUTAGE": "Power is temporarily unavailable in the whole district"
             }
         },
 

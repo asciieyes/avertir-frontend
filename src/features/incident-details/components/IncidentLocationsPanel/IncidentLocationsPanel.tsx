@@ -2,13 +2,13 @@ import { useTranslation } from 'react-i18next'
 import { Image, ImageSourcePropType, StyleSheet, View } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient'
 
+import { dedupe } from '@/shared/utils/arrays'
+
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 import { useAppTheme } from '@/ui-kit/theme'
 import { AppText } from '@/ui-kit/AppText'
 
 import { ImpactedLocation, IncidentType } from '@/core/incidents'
-
-import { formatImpactedLocation } from '../../utils/impacted-location-format'
 
 export interface IncidentLocationsPanelProps {
     incidentType: IncidentType
@@ -27,6 +27,36 @@ export function IncidentLocationsPanel({
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
     const [translate] = useTranslation()
+
+    const hasMultipleDistricts =
+        dedupe(locations.map(location => location.district)).length > 1
+
+    const hasWholeDistrictLocations = locations.find(
+        location => !location.streets && !location.neighborhood && location.district,
+    )
+
+    const isWholeDistrictOutage = !hasMultipleDistricts && hasWholeDistrictLocations
+
+    function formatLocation(location: ImpactedLocation) {
+        if (!location.district) {
+            return null
+        }
+
+        let result = hasMultipleDistricts ? location.district : ''
+
+        if (location.neighborhood) {
+            const formattedNeighborhood = result
+                ? ` (${location.neighborhood})`
+                : location.neighborhood
+            result += formattedNeighborhood
+        }
+
+        if (location.streets) {
+            result += result ? `, ${location.streets}` : location.streets
+        }
+
+        return result
+    }
 
     return (
         <View style={styles.container}>
@@ -49,7 +79,11 @@ export function IncidentLocationsPanel({
 
             <View style={styles.pane}>
                 <AppText style={styles.text}>
-                    {translate(`incidentDetails.description.${incidentType}`)}
+                    {isWholeDistrictOutage
+                        ? translate(
+                              `incidentDetails.wholeDistrictDescription.${incidentType}`,
+                          )
+                        : translate(`incidentDetails.description.${incidentType}`)}
                 </AppText>
 
                 <View>
@@ -63,7 +97,7 @@ export function IncidentLocationsPanel({
                             ]}
                         >
                             <AppText style={styles.text}>
-                                {formatImpactedLocation(location)}
+                                {formatLocation(location)}
                             </AppText>
                         </View>
                     ))}

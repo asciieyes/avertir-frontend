@@ -70,3 +70,64 @@ export const WaterOutageLongAndShortUnparsed: Story = {
         locations: [LONG_UNPARSED_IMPACTED_LOCATION, UNPARSED_IMPACTED_LOCATION],
     },
 }
+
+export const WaterOutageWholeDistrict: Story = {
+    args: {
+        incidentType: INCIDENT_TYPES.WATER_OUTAGE,
+        locations: [
+            {
+                id: 1,
+                city: CITIES.BELGRADE,
+                district: 'Lazarevac',
+            },
+        ],
+    },
+}
+
+export const WaterOutageWholeNeighborhood: Story = {
+    args: {
+        incidentType: INCIDENT_TYPES.WATER_OUTAGE,
+        locations: [
+            {
+                id: 1,
+                city: CITIES.BELGRADE,
+                district: 'Zvezdara',
+                neighborhood: 'Mirijevo',
+            },
+        ],
+    },
+}
+
+export const WaterOutageMultipleWholeLocations: Story = {
+    args: {
+        incidentType: INCIDENT_TYPES.WATER_OUTAGE,
+        locations: [
+            {
+                id: 1,
+                city: CITIES.BELGRADE,
+                district: 'Zvezdara',
+            },
+
+            {
+                id: 2,
+                city: CITIES.BELGRADE,
+                district: 'Stari Grad',
+            },
+
+            {
+                id: 3,
+                city: CITIES.BELGRADE,
+                district: 'Lazarevac',
+                neighborhood: 'Vinca',
+            },
+
+            {
+                id: 4,
+                city: CITIES.BELGRADE,
+                district: 'Novi Beograd',
+                neighborhood: 'Mirijevo',
+                streets: 'Zlatiborska',
+            },
+        ],
+    },
+}
