@@ -30,6 +30,7 @@ export interface Incident {
 }
 
 export interface ImpactedLocation {
+    id: string
     city: City
     district?: string | null
     neighborhood?: string | null

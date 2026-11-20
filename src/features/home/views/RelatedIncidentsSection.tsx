@@ -55,8 +55,8 @@ export function RelatedIncidentsSection({
                     <IncidentCard
                         key={incident.id}
                         incident={incident}
-                        locations={incident.impactedLocations.map((location, index) =>
-                            convertImpactedLocationToCardLocation(location, index),
+                        locations={incident.impactedLocations.map(
+                            convertImpactedLocationToCardLocation,
                         )}
                     />
                 ))}

@@ -68,6 +68,7 @@ export interface Locale {
                 headings: Record<IncidentType, string>
                 location: string
             }
+            description: Record<IncidentType, string>
         }
     }
 }

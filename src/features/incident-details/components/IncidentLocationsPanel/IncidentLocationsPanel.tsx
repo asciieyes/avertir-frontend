@@ -1,0 +1,121 @@
+import { useTranslation } from 'react-i18next'
+import { Image, ImageSourcePropType, StyleSheet, View } from 'react-native'
+import { LinearGradient } from 'expo-linear-gradient'
+
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
+import { useAppTheme } from '@/ui-kit/theme'
+import { AppText } from '@/ui-kit/AppText'
+
+import { ImpactedLocation, IncidentType } from '@/core/incidents'
+
+import { formatImpactedLocation } from '../../utils/impacted-location-format'
+
+export interface IncidentLocationsPanelProps {
+    incidentType: IncidentType
+    locations: ImpactedLocation[]
+}
+
+const BACKGROUND_IMAGES: Record<IncidentType, ImageSourcePropType> = {
+    POWER_OUTAGE: require('@assets/images/incident-locations-panel-power-outage.png'),
+    WATER_OUTAGE: require('@assets/images/incident-locations-panel-water-outage.png'),
+}
+
+export function IncidentLocationsPanel({
+    incidentType,
+    locations,
+}: IncidentLocationsPanelProps) {
+    const styles = useStyles(stylesheet)
+    const { theme } = useAppTheme()
+    const [translate] = useTranslation()
+
+    return (
+        <View style={styles.container}>
+            <View style={styles.background}>
+                <Image
+                    style={styles.backgroundImage}
+                    source={BACKGROUND_IMAGES[incidentType]}
+                    resizeMode="cover"
+                />
+
+                <LinearGradient
+                    style={StyleSheet.absoluteFill}
+                    colors={[
+                        theme.colors.backgroundTransparent,
+                        theme.colors.background,
+                    ]}
+                    locations={[0.6, 0.95]}
+                />
+            </View>
+
+            <View style={styles.pane}>
+                <AppText style={styles.text}>
+                    {translate(`incidentDetails.description.${incidentType}`)}
+                </AppText>
+
+                <View>
+                    {locations.map((location, index) => (
+                        <View
+                            key={location.id}
+                            style={[
+                                styles.locationRow,
+                                index < locations.length - 1 &&
+                                    styles.locationRowDivided,
+                            ]}
+                        >
+                            <AppText style={styles.text}>
+                                {formatImpactedLocation(location)}
+                            </AppText>
+                        </View>
+                    ))}
+                </View>
+            </View>
+        </View>
+    )
+}
+
+const stylesheet = ({ theme }: StylesParameters) =>
+    StyleSheet.create({
+        container: {
+            overflow: 'hidden',
+            borderRadius: 14,
+            minHeight: 410,
+        },
+
+        background: {
+            position: 'absolute',
+            top: -10,
+            left: -30,
+            right: -30,
+            bottom: 0,
+            maxHeight: 431,
+        },
+
+        backgroundImage: {
+            width: '100%',
+            height: '100%',
+        },
+
+        pane: {
+            margin: 14,
+            padding: 15,
+            gap: 10,
+            borderRadius: 14,
+            borderWidth: 1,
+            borderColor: theme.colors.background,
+            minHeight: 355,
+            backgroundColor: theme.colors.backgroundGlassDense,
+        },
+
+        text: {
+            color: theme.colors.textPrimary,
+        },
+
+        locationRow: {
+            paddingVertical: 6,
+        },
+
+        locationRowDivided: {
+            borderBottomWidth: 1,
+            borderBottomColor: theme.colors.borderSubtle,
+        },
+    })
