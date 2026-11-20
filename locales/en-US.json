@@ -56,6 +56,7 @@
         },
 
         "incidentDetails": {
+            "errorPlaceholder": "Something went wrong while loading the outage. Please try again later.",
             "header": {
                 "back": "Back",
                 "headings": {

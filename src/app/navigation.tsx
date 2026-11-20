@@ -6,11 +6,16 @@ import { NAVIGATOR_NAMES } from '@/shared/page-names'
 import { RootLayout } from '@/app/layouts/RootLayout'
 import { onboardingNavigator } from '@/app/pages/onboarding'
 import { homeNavigator } from '@/app/pages/home'
+import { incidentDetailsNavigator } from '@/app/pages/incident-details'
 
 const RootStack = createNativeStackNavigator({
     screens: {
         [NAVIGATOR_NAMES.ONBOARDING]: onboardingNavigator,
         [NAVIGATOR_NAMES.HOME]: homeNavigator,
+        [NAVIGATOR_NAMES.INCIDENT_DETAILS]: {
+            screen: incidentDetailsNavigator,
+            options: { animation: 'slide_from_right' },
+        },
     },
     screenOptions: { headerShown: false },
     layout: RootLayout,
