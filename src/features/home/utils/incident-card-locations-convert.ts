@@ -15,7 +15,7 @@ export function convertImpactedLocationToCardLocation(
     location: ImpactedLocation,
 ): IncidentCardLocation {
     return {
-        key: location.id,
+        key: String(location.id),
         title: location.streets || location.district || '---',
         district: location.district,
     }

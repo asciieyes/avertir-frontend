@@ -15,7 +15,7 @@ function makeImpactedLocationMock(district: string | null): ImpactedLocation {
     impactedLocationMockId += 1
 
     return {
-        id: `location-${impactedLocationMockId}`,
+        id: impactedLocationMockId,
         city: CITIES.BELGRADE,
         district,
         streets: 'Cara Dušana 4',

@@ -26,7 +26,7 @@ describe('Home / Incident card locations', () => {
 
     it('uses streets as impacted location title, excluding neighborhood', () => {
         const cardLocation = convertImpactedLocationToCardLocation({
-            id: 'location-1',
+            id: 1,
             city: CITIES.BELGRADE,
             district: 'Rakovica',
             neighborhood: 'Naselje Dučina',
@@ -34,7 +34,7 @@ describe('Home / Incident card locations', () => {
         })
 
         expect(cardLocation).toEqual({
-            key: 'location-1',
+            key: '1',
             title: 'Bunarska: 2, 4',
             district: 'Rakovica',
         })
@@ -42,7 +42,7 @@ describe('Home / Incident card locations', () => {
 
     it('falls back to district when streets are missing', () => {
         const cardLocation = convertImpactedLocationToCardLocation({
-            id: 'location-2',
+            id: 2,
             city: CITIES.BELGRADE,
             district: 'Rakovica',
             streets: null,
@@ -53,12 +53,12 @@ describe('Home / Incident card locations', () => {
 
     it('falls back to placeholder when streets and district are missing', () => {
         const cardLocation = convertImpactedLocationToCardLocation({
-            id: 'location-3',
+            id: 3,
             city: CITIES.AMSTERDAM,
         })
 
         expect(cardLocation).toEqual({
-            key: 'location-3',
+            key: '3',
             title: '---',
             district: undefined,
         })

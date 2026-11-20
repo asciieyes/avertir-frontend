@@ -29,9 +29,13 @@ export function IncidentLocationsPanel({
     const [translate] = useTranslation()
 
     const hasMultipleDistricts =
-        dedupe(locations.map(location => location.district)).length > 1
+        dedupe(
+            locations
+                .map(location => location.district)
+                .filter(district => !!district),
+        ).length > 1
 
-    const hasWholeDistrictLocations = locations.find(
+    const hasWholeDistrictLocations = locations.some(
         location => !location.streets && !location.neighborhood && location.district,
     )
 
