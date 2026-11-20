@@ -11,6 +11,13 @@ import { Address } from '@/core/address'
 
 import { AddedAddressItem } from './AddedAddressItem'
 
+const ITEM_ENTERING_ANIMATION = FadeInDown.duration(250)
+const ITEM_EXITING_ANIMATION = new Keyframe({
+    0: { opacity: 1, transform: [{ scale: 1 }] },
+    100: { opacity: 0, transform: [{ scale: 0.92 }] },
+}).duration(80)
+const ITEM_LAYOUT_ANIMATION = LinearTransition.duration(200)
+
 interface AddedAddressListProps {
     addresses: Address[]
     onRemove: (addressId: string) => void
@@ -24,12 +31,9 @@ export function AddedAddressList({ addresses, onRemove }: AddedAddressListProps)
             {addresses.map(address => (
                 <Animated.View
                     key={address.id}
-                    entering={FadeInDown.duration(250)}
-                    exiting={new Keyframe({
-                        0: { opacity: 1, transform: [{ scale: 1 }] },
-                        100: { opacity: 0, transform: [{ scale: 0.92 }] },
-                    }).duration(80)}
-                    layout={LinearTransition.duration(200)}
+                    entering={ITEM_ENTERING_ANIMATION}
+                    exiting={ITEM_EXITING_ANIMATION}
+                    layout={ITEM_LAYOUT_ANIMATION}
                 >
                     <AddedAddressItem
                         address={address}

@@ -28,7 +28,11 @@ export function RelatedIncidentsSection({
     const [translate] = useTranslation()
     const navigation = useNavigation()
 
-    const { value: selectedCity } = useStorageItem(defaultAppStorage, 'selectedCity')
+    const { value: subscribedAddresses } = useStorageItem(
+        defaultAppStorage,
+        'subscribedAddresses',
+    )
+    const selectedCity = subscribedAddresses?.[0]?.city
 
     const query = apiQueryClient.useQuery(
         'get',

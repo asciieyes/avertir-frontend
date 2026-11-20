@@ -18,11 +18,7 @@ export function AddedAddressItem({ address, onRemove }: AddedAddressItemProps) {
 
     const [translate] = useTranslation()
 
-    const label = [
-        translate(`cities.${address.city}`),
-        address.district,
-        formatAddressLabel(address),
-    ].join(', ')
+    const label = [address.district, formatAddressLabel(address)].join(', ')
 
     return (
         <View style={styles.container}>
