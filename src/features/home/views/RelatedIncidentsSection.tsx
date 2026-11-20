@@ -1,8 +1,10 @@
 import { useTranslation } from 'react-i18next'
+import { useNavigation } from '@react-navigation/native'
 import { StyleSheet, View } from 'react-native'
 import Animated, { FadeIn } from 'react-native-reanimated'
 
 import { useStorageItem } from '@/shared/storage/hooks'
+import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/shared/page-names'
 
 import { AppText } from '@/ui-kit/AppText'
 import { useStyles } from '@/ui-kit/utils/styles'
@@ -24,6 +26,7 @@ export function RelatedIncidentsSection({
 }: RelatedIncidentsSectionProps) {
     const styles = useStyles(stylesheet)
     const [translate] = useTranslation()
+    const navigation = useNavigation()
 
     const { value: selectedCity } = useStorageItem(defaultAppStorage, 'selectedCity')
 
@@ -44,6 +47,13 @@ export function RelatedIncidentsSection({
         return null
     }
 
+    function navigateToIncidentDetails(incidentId: string) {
+        navigation.navigate(NAVIGATOR_NAMES.INCIDENT_DETAILS, {
+            screen: PAGE_NAMES.INCIDENT_DETAILS,
+            params: { incidentId },
+        })
+    }
+
     return (
         <Animated.View entering={FadeIn.duration(300)} style={styles.section}>
             <AppText variant="headingLevel2" style={styles.heading}>
@@ -55,9 +65,10 @@ export function RelatedIncidentsSection({
                     <IncidentCard
                         key={incident.id}
                         incident={incident}
-                        locations={incident.impactedLocations.map((location, index) =>
-                            convertImpactedLocationToCardLocation(location, index),
+                        locations={incident.impactedLocations.map(
+                            convertImpactedLocationToCardLocation,
                         )}
+                        onPress={() => navigateToIncidentDetails(incident.id)}
                     />
                 ))}
             </View>

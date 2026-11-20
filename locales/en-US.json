@@ -56,6 +56,7 @@
         },
 
         "incidentDetails": {
+            "errorPlaceholder": "Something went wrong while loading the outage. Please try again later.",
             "header": {
                 "back": "Back",
                 "headings": {
@@ -63,6 +64,14 @@
                     "POWER_OUTAGE": "Power outage"
                 },
                 "location": " in {{districts}}"
+            },
+            "description": {
+                "WATER_OUTAGE": "Water is temporarily unavailable at the following addresses:",
+                "POWER_OUTAGE": "Power is temporarily unavailable at the following addresses:"
+            },
+            "wholeDistrictDescription": {
+                "WATER_OUTAGE": "Water is temporarily unavailable in the whole district",
+                "POWER_OUTAGE": "Power is temporarily unavailable in the whole district"
             }
         },
 

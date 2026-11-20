@@ -9,8 +9,17 @@ import { IncidentDetailsHeader } from './index'
 const HOUR = 60 * 60 * 1000
 const startOfToday = new Date().setHours(0, 0, 0, 0)
 
+let impactedLocationMockId = 0
+
 function makeImpactedLocationMock(district: string | null): ImpactedLocation {
-    return { city: CITIES.BELGRADE, district, streets: 'Cara Dušana 4' }
+    impactedLocationMockId += 1
+
+    return {
+        id: impactedLocationMockId,
+        city: CITIES.BELGRADE,
+        district,
+        streets: 'Cara Dušana 4',
+    }
 }
 
 function makeAddressMock(id: string, district: string): Address {
@@ -45,9 +54,6 @@ function makeDetailedIncidentMock(
 
 const meta: Meta<typeof IncidentDetailsHeader> = {
     component: IncidentDetailsHeader,
-    args: {
-        onBackPress: () => {},
-    },
 }
 
 export default meta

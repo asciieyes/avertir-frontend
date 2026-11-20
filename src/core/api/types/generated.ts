@@ -186,6 +186,8 @@ export interface components {
         }
         /** FrontendApiImpactedLocation */
         FrontendApiImpactedLocation: {
+            /** Id */
+            id: number
             city: components['schemas']['City']
             /** District */
             district?: string | null
@@ -863,6 +865,7 @@ export interface components {
                 | 'W-SU'
                 | 'WET'
                 | 'Zulu'
+                | 'localtime'
         }
         /** RegistrationResponse */
         RegistrationResponse: {

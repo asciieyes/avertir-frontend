@@ -63,11 +63,14 @@ export interface Locale {
         }
 
         incidentDetails: {
+            errorPlaceholder: string
             header: {
                 back: string
                 headings: Record<IncidentType, string>
                 location: string
             }
+            description: Record<IncidentType, string>
+            wholeDistrictDescription: Record<IncidentType, string>
         }
     }
 }

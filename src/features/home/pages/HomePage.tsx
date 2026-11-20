@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next'
+import { useNavigation } from '@react-navigation/native'
 import { ScrollView, StyleSheet, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
+import { NAVIGATOR_NAMES, PAGE_NAMES } from '@/shared/page-names'
+
 import { AppText } from '@/ui-kit/AppText'
 import { AppSpinner } from '@/ui-kit/AppSpinner'
 import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
@@ -12,6 +15,7 @@ import { RelatedIncidentsSection } from '../views/RelatedIncidentsSection'
 export function HomePage() {
     const styles = useStyles(stylesheet)
     const [translate] = useTranslation()
+    const navigation = useNavigation()
 
     const query = apiQueryClient.useQuery(
         'get',
@@ -19,6 +23,13 @@ export function HomePage() {
         {},
         { refetchInterval: 12000 },
     )
+
+    function navigateToIncidentDetails(incidentId: string) {
+        navigation.navigate(NAVIGATOR_NAMES.INCIDENT_DETAILS, {
+            screen: PAGE_NAMES.INCIDENT_DETAILS,
+            params: { incidentId },
+        })
+    }
 
     return (
         <ScrollView
@@ -58,6 +69,9 @@ export function HomePage() {
                                     locations={incident.impactedAddresses.map(
                                         convertAddressToCardLocation,
                                     )}
+                                    onPress={() =>
+                                        navigateToIncidentDetails(incident.id)
+                                    }
                                 />
                             ))}
                         </View>

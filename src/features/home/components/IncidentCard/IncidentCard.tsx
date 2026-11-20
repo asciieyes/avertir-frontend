@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next'
-import { StyleSheet, View } from 'react-native'
+import { Pressable, StyleSheet, View } from 'react-native'
 
 import { dedupe } from '@/shared/utils/arrays'
 
@@ -22,6 +22,7 @@ import { IncidentCardLocation } from './types'
 export interface IncidentCardProps {
     incident: Incident
     locations: IncidentCardLocation[]
+    onPress?: () => void
 }
 
 const INCIDENT_TYPE_ICONS: Record<IncidentType, IconComponent> = {
@@ -29,7 +30,7 @@ const INCIDENT_TYPE_ICONS: Record<IncidentType, IconComponent> = {
     POWER_OUTAGE: IconPowerOutage,
 }
 
-export function IncidentCard({ incident, locations }: IncidentCardProps) {
+export function IncidentCard({ incident, locations, onPress }: IncidentCardProps) {
     const styles = useStyles(stylesheet)
     const { theme } = useAppTheme()
     const [translate] = useTranslation()
@@ -66,7 +67,10 @@ export function IncidentCard({ incident, locations }: IncidentCardProps) {
     ).join(', ')
 
     return (
-        <View style={styles.card}>
+        <Pressable
+            style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
+            onPress={onPress}
+        >
             <View style={styles.header}>
                 <IncidentTypeIcon color={theme.colors.textPrimary} />
 
@@ -99,7 +103,7 @@ export function IncidentCard({ incident, locations }: IncidentCardProps) {
                     {timeText && <AppText style={styles.time}>{timeText}</AppText>}
                 </View>
             </View>
-        </View>
+        </Pressable>
     )
 }
 
@@ -110,6 +114,10 @@ const stylesheet = ({ theme }: StylesParameters) =>
             borderRadius: 16,
             paddingVertical: 20,
             paddingHorizontal: 18,
+        },
+
+        cardPressed: {
+            opacity: 0.7,
         },
 
         header: {
