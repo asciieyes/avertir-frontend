@@ -12,10 +12,7 @@ const RootStack = createNativeStackNavigator({
     screens: {
         [NAVIGATOR_NAMES.ONBOARDING]: onboardingNavigator,
         [NAVIGATOR_NAMES.HOME]: homeNavigator,
-        [NAVIGATOR_NAMES.INCIDENT_DETAILS]: {
-            screen: incidentDetailsNavigator,
-            options: { animation: 'slide_from_right' },
-        },
+        [NAVIGATOR_NAMES.INCIDENT_DETAILS]: incidentDetailsNavigator,
     },
     screenOptions: { headerShown: false },
     layout: RootLayout,
