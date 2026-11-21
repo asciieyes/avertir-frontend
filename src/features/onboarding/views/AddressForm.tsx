@@ -3,8 +3,9 @@ import { StyleSheet, View } from 'react-native'
 import { useTranslation } from 'react-i18next'
 
 import { AppButton } from '@/ui-kit/AppButton'
+import { AppText } from '@/ui-kit/AppText'
 import { AppSelect, AppSelectOptionItem } from '@/ui-kit/AppSelect'
-import { useStyles } from '@/ui-kit/utils/styles'
+import { StylesParameters, useStyles } from '@/ui-kit/utils/styles'
 
 import { Address, City, District } from '@/core/address'
 
@@ -73,6 +74,12 @@ export function AddressFormView({
                     )}
                     options={neighborhoodOptions}
                     value={neighborhood}
+                    beforeOptions={
+                        <AppText style={styles.neighborhoodFieldDescription}>
+                            Neighborhood field is optional, but it makes results more
+                            precise
+                        </AppText>
+                    }
                     isDisabled={neighborhoodOptions.length === 0}
                     onValueChange={setNeighborhood}
                 />
@@ -112,7 +119,7 @@ export function AddressFormView({
     )
 }
 
-const stylesheet = () =>
+const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         fields: {
             gap: 28,
@@ -120,5 +127,11 @@ const stylesheet = () =>
 
         addButtonContainer: {
             marginTop: 25,
+        },
+
+        neighborhoodFieldDescription: {
+            color: theme.colors.textSecondary,
+            textAlign: 'center',
+            marginBottom: 6,
         },
     })

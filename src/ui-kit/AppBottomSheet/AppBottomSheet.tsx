@@ -121,7 +121,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         sheet: {
-            height: '88%',
+            height: '84%',
             backgroundColor: theme.colors.backgroundSheet,
             borderTopLeftRadius: 20,
             borderTopRightRadius: 20,

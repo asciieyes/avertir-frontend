@@ -1,6 +1,9 @@
 import { ReactNode, useState } from 'react'
-import { ScrollView } from 'react-native'
+import { ScrollView, StyleSheet } from 'react-native'
+
 import { AppBottomSheet } from '@/ui-kit/AppBottomSheet'
+import { useStyles, StylesParameters } from '@/ui-kit/utils/styles'
+
 import { AppSelectOption } from './AppSelectOption'
 import { AppSelectTrigger } from './AppSelectTrigger'
 
@@ -13,6 +16,7 @@ interface AppSelectBaseProps<TValue extends string> {
     value: AppSelectOptionItem<TValue> | null
     placeholder: string
     isDisabled?: boolean
+    beforeOptions?: ReactNode
     onValueChange: (newValue: AppSelectOptionItem<TValue>) => void
 }
 
@@ -37,7 +41,9 @@ type AppSelectProps<TValue extends string> =
 export function AppSelect<TValue extends string = string>(
     props: AppSelectProps<TValue>,
 ) {
-    const { value, placeholder, isDisabled, onValueChange } = props
+    const styles = useStyles(stylesheet)
+
+    const { value, placeholder, isDisabled, beforeOptions, onValueChange } = props
 
     const [isOpen, setIsOpen] = useState(false)
 
@@ -57,7 +63,12 @@ export function AppSelect<TValue extends string = string>(
             />
 
             <AppBottomSheet isOpen={isOpen} onClose={() => setIsOpen(false)}>
-                <ScrollView>
+                {beforeOptions}
+
+                <ScrollView
+                    fadingEdgeLength={30}
+                    contentContainerStyle={styles.optionsList}
+                >
                     {'children' in props
                         ? props.children(handleOptionPress)
                         : props.options.map(option => (
@@ -73,3 +84,10 @@ export function AppSelect<TValue extends string = string>(
         </>
     )
 }
+
+const stylesheet = () =>
+    StyleSheet.create({
+        optionsList: {
+            paddingBottom: 10,
+        },
+    })
