@@ -13,7 +13,6 @@ import Animated, {
     useAnimatedStyle,
     useSharedValue,
     withDelay,
-    withSpring,
     withTiming,
 } from 'react-native-reanimated'
 import { scheduleOnRN } from 'react-native-worklets'
@@ -24,10 +23,10 @@ interface AppBottomSheetProps {
     children: ReactNode
 }
 
-const SWIPE_VELOCITY_TRIGGER = 300
-const SWIPE_VELOCITY_TRIGGER_MIN_TRANSLATION = 100
+const SWIPE_VELOCITY_TRIGGER = 280
+const SWIPE_VELOCITY_TRIGGER_MIN_TRANSLATION = 96
 
-const SWIPE_TRANSLATION_TRIGGER = 300
+const SWIPE_TRANSLATION_TRIGGER = 240
 
 export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProps) {
     const styles = useStyles(stylesheet)
@@ -52,10 +51,8 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
                 swipePosition.value = withDelay(400, withTiming(0, { duration: 10 }))
                 scheduleOnRN(onClose)
             } else {
-                swipePosition.value = withSpring(0, {
-                    damping: 16,
-                    mass: 1,
-                    stiffness: 165,
+                swipePosition.value = withTiming(0, {
+                    duration: 130,
                 })
             }
         },
@@ -131,7 +128,7 @@ const stylesheet = ({ theme }: StylesParameters) =>
         },
 
         grabberArea: {
-            height: 40,
+            height: 42,
         },
 
         grabber: {
