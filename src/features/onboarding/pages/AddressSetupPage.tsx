@@ -196,7 +196,6 @@ export function AddressSetupPage({
 const stylesheet = () =>
     StyleSheet.create({
         mainTopContainer: {
-            flex: 1,
             paddingInline: 28,
             paddingBlock: 32,
             display: 'flex',
@@ -209,8 +208,10 @@ const stylesheet = () =>
         },
 
         bottomContainer: {
-            marginTop: 'auto',
+            flex: 1,
+            justifyContent: 'flex-end',
             marginInline: 12,
             marginBottom: 12,
+            marginTop: 10,
         },
     })

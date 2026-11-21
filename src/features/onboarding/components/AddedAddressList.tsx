@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native'
+import { ScrollView, StyleSheet, View } from 'react-native'
 import Animated, {
     FadeInDown,
     Keyframe,
@@ -27,7 +27,7 @@ export function AddedAddressList({ addresses, onRemove }: AddedAddressListProps)
     const styles = useStyles(stylesheet)
 
     return (
-        <View style={styles.list}>
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.list}>
             {addresses.map(address => (
                 <Animated.View
                     key={address.id}
@@ -41,15 +41,21 @@ export function AddedAddressList({ addresses, onRemove }: AddedAddressListProps)
                     />
                 </Animated.View>
             ))}
-        </View>
+        </ScrollView>
     )
 }
 
 const stylesheet = () =>
     StyleSheet.create({
+        scroll: {
+            flex: 1,
+        },
+
         list: {
-            gap: 7,
-            marginBottom: 10,
             paddingInline: 10,
+            paddingBottom: 10,
+            gap: 7,
+            justifyContent: 'flex-end',
+            flexGrow: 1,
         },
     })
