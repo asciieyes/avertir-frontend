@@ -23,6 +23,7 @@ export interface Locale {
                 heading: string
                 districtPlaceholder: string
                 neighborhoodPlaceholder: string
+                neighborhoodFieldDescription: string
                 addressSelectPlaceholder: string
                 addressSelectPlaceholderDistrictRequired: string
                 addressSearchInputPlaceholder: string

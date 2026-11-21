@@ -21,6 +21,7 @@
                 "heading": "Add an address",
                 "districtPlaceholder": "Municipality",
                 "neighborhoodPlaceholder": "Neighborhood (optional)",
+                "neighborhoodFieldDescription": "Neighborhood field is optional, but it makes results more precise",
                 "addressSelectPlaceholder": "Address",
                 "addressSelectPlaceholderDistrictRequired": "Address",
                 "addressSearchInputPlaceholder": "Street and number",
@@ -31,7 +32,7 @@
                 "saveButton": "Save",
                 "permissionDeniedError": "You have to allow notifications. Reset the app permissions and try again",
                 "genericError": "An unexpected error occurred",
-                "timezoneError": "Failed to get your device timezone"
+                "timezoneError": "Failed to get your device timezone",
             }
         },
 

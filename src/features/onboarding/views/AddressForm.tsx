@@ -76,8 +76,7 @@ export function AddressFormView({
                     value={neighborhood}
                     beforeOptions={
                         <AppText style={styles.neighborhoodFieldDescription}>
-                            Neighborhood field is optional, but it makes results more
-                            precise
+                            {translate('onboarding.addressSetupPage.neighborhoodFieldDescription')}
                         </AppText>
                     }
                     isDisabled={neighborhoodOptions.length === 0}
