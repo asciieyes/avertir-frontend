@@ -4,8 +4,7 @@ export interface ResultError {
 }
 
 export type Result<TSuccessValue, TError> =
-    | { ok: true; value: TSuccessValue }
-    | { ok: false; error: TError }
+    { ok: true; value: TSuccessValue } | { ok: false; error: TError }
 
 /**
  * Converts a function that uses exceptions to a function that returns a {@link Result} type

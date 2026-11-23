@@ -14,8 +14,7 @@ interface AndroidNotificationChannelError extends ResultError {
 }
 
 type NotificationInitializationError =
-    | PermissionDeniedError
-    | AndroidNotificationChannelError
+    PermissionDeniedError | AndroidNotificationChannelError
 
 export async function initializeNotifications(): Promise<
     Result<{ notificationToken: string }, NotificationInitializationError>

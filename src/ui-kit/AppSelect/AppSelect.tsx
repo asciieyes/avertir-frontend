@@ -2,7 +2,7 @@ import { ReactNode, useState } from 'react'
 import { ScrollView, StyleSheet } from 'react-native'
 
 import { AppBottomSheet } from '@/ui-kit/AppBottomSheet'
-import { useStyles, StylesParameters } from '@/ui-kit/utils/styles'
+import { useStyles } from '@/ui-kit/utils/styles'
 
 import { AppSelectOption } from './AppSelectOption'
 import { AppSelectTrigger } from './AppSelectTrigger'
@@ -35,8 +35,7 @@ interface AppSelectChildrenDrivenProps<
 }
 
 type AppSelectProps<TValue extends string> =
-    | AppSelectDataDrivenProps<TValue>
-    | AppSelectChildrenDrivenProps<TValue>
+    AppSelectDataDrivenProps<TValue> | AppSelectChildrenDrivenProps<TValue>
 
 export function AppSelect<TValue extends string = string>(
     props: AppSelectProps<TValue>,
