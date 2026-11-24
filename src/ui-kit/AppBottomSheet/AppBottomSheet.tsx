@@ -23,10 +23,10 @@ interface AppBottomSheetProps {
     children: ReactNode
 }
 
-const SWIPE_VELOCITY_TRIGGER = 280
-const SWIPE_VELOCITY_TRIGGER_MIN_TRANSLATION = 96
+const SWIPE_VELOCITY_TRIGGER = 160
+const SWIPE_VELOCITY_TRIGGER_MIN_TRANSLATION = 46
 
-const SWIPE_TRANSLATION_TRIGGER = 240
+const SWIPE_TRANSLATION_TRIGGER = 120
 
 export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProps) {
     const styles = useStyles(stylesheet)
@@ -67,7 +67,7 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
             statusBarTranslucent
             navigationBarTranslucent
         >
-            <View style={styles.modalContainer}>
+            <GestureHandlerRootView style={styles.modalContainer}>
                 <Pressable
                     style={styles.backdrop}
                     onPress={onClose}
@@ -89,17 +89,15 @@ export function AppBottomSheet({ isOpen, onClose, children }: AppBottomSheetProp
                         animatedStyle,
                     ]}
                 >
-                    <GestureHandlerRootView style={styles.grabberArea}>
-                        <GestureDetector gesture={panGesture}>
-                            <View style={styles.grabberArea}>
-                                <View style={styles.grabber} />
-                            </View>
-                        </GestureDetector>
-                    </GestureHandlerRootView>
+                    <GestureDetector gesture={panGesture}>
+                        <View style={styles.grabberArea}>
+                            <View style={styles.grabber} />
+                        </View>
+                    </GestureDetector>
 
                     <View style={styles.sheetContent}>{children}</View>
                 </Animated.View>
-            </View>
+            </GestureHandlerRootView>
         </Modal>
     )
 }
