@@ -27,7 +27,11 @@ export function AddedAddressList({ addresses, onRemove }: AddedAddressListProps)
     const styles = useStyles(stylesheet)
 
     return (
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.list}>
+        <ScrollView
+            style={styles.scroll}
+            contentContainerStyle={styles.list}
+            fadingEdgeLength={15}
+        >
             {addresses.map(address => (
                 <Animated.View
                     key={address.id}
@@ -52,8 +56,7 @@ const stylesheet = () =>
         },
 
         list: {
-            paddingInline: 10,
-            paddingBottom: 10,
+            padding: 10,
             gap: 7,
             justifyContent: 'flex-end',
             flexGrow: 1,

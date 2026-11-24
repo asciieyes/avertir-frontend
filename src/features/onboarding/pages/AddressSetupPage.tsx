@@ -197,7 +197,7 @@ const stylesheet = () =>
     StyleSheet.create({
         mainTopContainer: {
             paddingInline: 28,
-            paddingBlock: 32,
+            paddingTop: 32,
             display: 'flex',
             gap: 10,
         },
