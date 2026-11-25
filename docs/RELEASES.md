@@ -24,7 +24,8 @@ It should contain production-ready changes for your release
 ### 2. Testing
 
 - [ ] Run automated tests
-- [ ] Build preview APK
+- [ ] Build preview APK: `npx eas build --platform android --profile preview`
+- [ ] Apply and test OTA updates for old versions: `npx eas update --platform android --channel preview --message "{VERSION}"`
 - [ ] Manual testing
 
 ### 3. Document the changes
@@ -33,7 +34,25 @@ Create a tag (`v1.5.0`) along with a Github release describing what's new
 
 ### 4. Deployment
 
-#todo
+#### 1. Build and distribute
+
+App is built through Expo services (EAS)
+
+Create a new build:
+
+`npx eas build --platform android --profile production`
+
+Apply OTA updates:
+
+`npx eas update --channel production --platform android --message "{VERSION}"`
+
+#### 2. Post-release
+
+Gradually roll out features and monitor Sentry logs
+
+Rollback if something goes wrong
+
+#todo Rollback guide, updating version in configs
 
 ## Developing a hotfix/patch
 

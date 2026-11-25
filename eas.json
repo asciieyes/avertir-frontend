@@ -24,12 +24,14 @@
                 "buildType": "apk"
             },
             "distribution": "internal",
-            "environment": "production"
+            "environment": "production",
+            "channel": "preview",
         },
         "production": {
             "extends": "base",
             "autoIncrement": true,
-            "environment": "production"
+            "environment": "production",
+            "channel": "production"
         }
     }
 }
