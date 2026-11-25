@@ -40,15 +40,27 @@ describe('Home / Incident card locations', () => {
         })
     })
 
-    it('falls back to district when streets are missing', () => {
+    it('falls back to neighborhood when streets are missing', () => {
         const cardLocation = convertImpactedLocationToCardLocation({
             id: 2,
             city: CITIES.BELGRADE,
-            district: 'Rakovica',
+            district: 'Voždovac',
+            neighborhood: 'Banjica',
             streets: null,
         })
 
-        expect(cardLocation.title).toBe('Rakovica')
+        expect(cardLocation.title).toBe('Banjica')
+    })
+
+    it('falls back to district when neighborhood and streets are missing', () => {
+        const cardLocation = convertImpactedLocationToCardLocation({
+            id: 2,
+            city: CITIES.BELGRADE,
+            district: 'Voždovac',
+            streets: null,
+        })
+
+        expect(cardLocation.title).toBe('Voždovac')
     })
 
     it('falls back to placeholder when streets and district are missing', () => {
