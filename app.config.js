@@ -49,5 +49,11 @@ export default {
                 projectId: '80945c0c-3168-4ed8-91b0-b22509f258ba',
             },
         },
+        updates: {
+            url: 'https://u.expo.dev/80945c0c-3168-4ed8-91b0-b22509f258ba',
+        },
+        runtimeVersion: {
+            policy: 'appVersion',
+        },
     },
 }
