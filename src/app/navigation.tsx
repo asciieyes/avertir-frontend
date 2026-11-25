@@ -23,5 +23,6 @@ export const Navigation = createStaticNavigation(RootStack)
 type RootStackType = typeof RootStack
 
 declare module '@react-navigation/native' {
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type -- Valid code from docs
     interface RootNavigator extends RootStackType {}
 }
