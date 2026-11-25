@@ -30,7 +30,7 @@ async function initializeApp() {
     } else {
         Sentry.init({
             dsn: process.env.EXPO_PUBLIC_SENTRY_DSN,
-            sendDefaultPii: true,
+            sendDefaultPii: false,
             tracesSampleRate: Number(
                 process.env.EXPO_PUBLIC_SENTRY_TRACES_SAMPLE_RATE,
             ), // TODO: Env validation, proper parsing and typing
