@@ -32,6 +32,8 @@ It should contain production-ready changes for your release
 
 Create a tag (`v1.5.0`) along with a Github release describing what's new
 
+Update the version in [`package.json`](../package.json) and [`app.config.js`](../app.config.js)
+
 ### 4. Deployment
 
 #### 1. Build and distribute
@@ -50,9 +52,18 @@ Apply OTA updates:
 
 Gradually roll out features and monitor Sentry logs
 
-Rollback if something goes wrong
+### Rollback
 
-#todo Rollback guide, updating version in configs
+If something goes wrong, before developing a hotfix, rollback OTA updates:
+
+`eas update:republish --branch version-1.0`
+
+#TODO: expo branches
+
+This will rollback the bad version immediately for some compatible installations of the app
+
+> **If new version contains native code changes, users who updated the APK (not via OTA) won't be rolled back**
+> Repoint download link on a landing page to the working version and mark broken release as *"yanked"* in Github Releases
 
 ## Developing a hotfix/patch
 
