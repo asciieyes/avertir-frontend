@@ -15,33 +15,29 @@ Releases are labelled via [Semantic Versioning](https://semver.org/):
 
 ## Release preparation
 
-### 1. Release branch
+### 1. Bump version
 
-Branch off a trunk (see [development-flow](./DEVELOPMENT-FLOW.md)), creating a **staging** branch named in this format - `release/<MAJOR>.<MINOR>`
+Increment the version in [trunk](./DEVELOPMENT-FLOW.md) accordingly with changes in [`package.json`](../package.json)
+and [`app.config.js`](../app.config.js)
+
+### 2. Release branch
+
+Branch off a trunk, creating a **staging** branch named in this format - `release/<MAJOR>.<MINOR>`
 
 It should contain production-ready changes for your release
 
-### 2. Version bump
-
-App manages versions locally.
-
-Update the version in [`package.json`](../package.json) and [`app.config.js`](../app.config.js).
-
-#TODO: when to change version?
-
-### 2. Testing
+### 3. Testing
 
 - [ ] Run automated tests
 - [ ] Build preview APK: `npx eas build --platform android --profile preview`
 - [ ] Apply and test OTA updates for old versions: `npx eas update --platform android --channel preview --message "{VERSION}"`
 - [ ] Manual testing
 
-### 3. Document the changes
+### 4. Document the changes
 
 Create a tag (`v1.5.0`) along with a Github release describing what's new
 
-
-### 4. Deployment
+### 5. Deployment
 
 #### 1. Build and distribute
 
