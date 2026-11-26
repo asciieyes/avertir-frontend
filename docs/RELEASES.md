@@ -56,9 +56,7 @@ Gradually roll out features and monitor Sentry logs
 
 If something goes wrong, before developing a hotfix, rollback OTA updates:
 
-`eas update:republish --branch version-1.0`
-
-#TODO: expo branches
+`eas update:republish --channel production`
 
 This will rollback the bad version immediately for some compatible installations of the app
 
