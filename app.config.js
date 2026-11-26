@@ -2,7 +2,7 @@ export default {
     expo: {
         name: 'avertir',
         slug: 'avertir',
-        version: '1.0.0',
+        version: '0.1.0',
         orientation: 'portrait',
         icon: './assets/images/icon.png',
         userInterfaceStyle: 'light',
@@ -53,7 +53,7 @@ export default {
             url: 'https://u.expo.dev/80945c0c-3168-4ed8-91b0-b22509f258ba',
         },
         runtimeVersion: {
-            policy: 'appVersion',
+            policy: 'fingerprint',
         },
     },
 }
