@@ -11,7 +11,7 @@ Releases are labelled via [Semantic Versioning](https://semver.org/):
 - Patch version increments for small backward-compatible fixes of incorrect behavior
 - Minor version increments for new backward-compatible functionality
 - Major version increments for backward-incompatible changes
-  - *It's hard to define such changes, but think of dropping some legacy Android version support or large rework that requires complete re-installing*
+    - _It's hard to define such changes, but think of dropping some legacy Android version support or large rework that requires complete re-installing_
 
 ## Release preparation
 
@@ -71,7 +71,7 @@ npx eas update:republish --channel production --profile production
 This will rollback the bad version for some compatible installations of the app
 
 > **If new version contains native code changes, users who updated the APK (not via OTA) won't be rolled back**
-> Repoint download link on a landing page to the working version and mark broken release as *"yanked"* in Github Releases
+> Repoint download link on a landing page to the working version and mark broken release as _"yanked"_ in Github Releases
 
 ## Developing a hotfix/patch
 
