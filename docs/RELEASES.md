@@ -45,11 +45,15 @@ App is built through Expo services (EAS)
 
 Create a new build:
 
-`npx eas build --platform android --profile production`
+```sh
+npx eas build --platform android --profile production
+```
 
 Apply OTA updates:
 
-`npx eas update --channel production --platform android --message "{VERSION}"`
+```sh
+npx eas update --channel production --platform android --profile production --message "{VERSION}"
+```
 
 #### 2. Post-release
 
@@ -59,9 +63,12 @@ Gradually roll out features and monitor Sentry logs
 
 If something goes wrong, before developing a hotfix, rollback OTA updates:
 
-`eas update:republish --channel production`
+```sh
+# interactive, pick the last known working update group id
+npx eas update:republish --channel production --profile production
+```
 
-This will rollback the bad version immediately for some compatible installations of the app
+This will rollback the bad version for some compatible installations of the app
 
 > **If new version contains native code changes, users who updated the APK (not via OTA) won't be rolled back**
 > Repoint download link on a landing page to the working version and mark broken release as *"yanked"* in Github Releases
@@ -70,6 +77,7 @@ This will rollback the bad version immediately for some compatible installations
 
 - [ ] Implement a hotfix in a **trunk**
 - [ ] Cherry-pick the hotfix into release branch (e.g. `release/1.5`)
-- [ ] Test (same testing flow as in regular release described above)
+- [ ] Bump patch version on the release branch (`package.json`, `app.config.js`)
+- [ ] Test (same flow)
 - [ ] Create a patch tag (`v1.5.1`) along with a Github release describing the changes
 - [ ] Deploy
