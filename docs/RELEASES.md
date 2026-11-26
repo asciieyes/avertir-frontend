@@ -21,6 +21,14 @@ Branch off a trunk (see [development-flow](./DEVELOPMENT-FLOW.md)), creating a *
 
 It should contain production-ready changes for your release
 
+### 2. Version bump
+
+App manages versions locally.
+
+Update the version in [`package.json`](../package.json) and [`app.config.js`](../app.config.js).
+
+#TODO: when to change version?
+
 ### 2. Testing
 
 - [ ] Run automated tests
@@ -32,7 +40,6 @@ It should contain production-ready changes for your release
 
 Create a tag (`v1.5.0`) along with a Github release describing what's new
 
-Update the version in [`package.json`](../package.json) and [`app.config.js`](../app.config.js)
 
 ### 4. Deployment
 
