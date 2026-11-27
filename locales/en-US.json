@@ -3,7 +3,7 @@
         "onboarding": {
             "welcomePage": {
                 "heading": "Welcome",
-                "description": "Avertir is an app that notifies you when there is a water/power outage in your home in Belgrade.",
+                "description": "Avertir is an app that notifies you about water and power outages at your address in Belgrade.",
                 "notificationsMockup": {
                     "waterOutage": {
                         "title": "Water outage on Dunavska",
@@ -32,7 +32,7 @@
                 "saveButton": "Save",
                 "permissionDeniedError": "You have to allow notifications, without them the app is useless",
                 "genericError": "An unexpected error occurred",
-                "timezoneError": "Failed to get your device timezone"
+                "timezoneError": "Couldn't detect your device's time zone"
             }
         },
 
@@ -71,8 +71,8 @@
                 "POWER_OUTAGE": "Power is temporarily unavailable at the following addresses:"
             },
             "wholeDistrictDescription": {
-                "WATER_OUTAGE": "Water is temporarily unavailable in the whole district",
-                "POWER_OUTAGE": "Power is temporarily unavailable in the whole district"
+                "WATER_OUTAGE": "Water is temporarily unavailable throughout the municipality",
+                "POWER_OUTAGE": "Power is temporarily unavailable throughout the municipality"
             }
         },
 
