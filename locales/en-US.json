@@ -3,7 +3,7 @@
         "onboarding": {
             "welcomePage": {
                 "heading": "Welcome",
-                "description": "Avertir is an app that notifies you whenever there is an water/power outage in Belgrade.",
+                "description": "Avertir is an app that notifies you when there is a water/power outage in your home in Belgrade.",
                 "notificationsMockup": {
                     "waterOutage": {
                         "title": "Water outage on Dunavska",
@@ -21,7 +21,7 @@
                 "heading": "Add an address",
                 "districtPlaceholder": "Municipality",
                 "neighborhoodPlaceholder": "Neighborhood (optional)",
-                "neighborhoodFieldDescription": "Neighborhood field is optional, but it makes results more precise",
+                "neighborhoodFieldDescription": "Neighborhood field is optional, but it makes notifications more effective",
                 "addressSelectPlaceholder": "Address",
                 "addressSelectPlaceholderDistrictRequired": "Address",
                 "addressSearchInputPlaceholder": "Street and number",
@@ -30,7 +30,7 @@
                 "addButton": "Add",
                 "removeAddressButton": "Remove address",
                 "saveButton": "Save",
-                "permissionDeniedError": "You have to allow notifications. Reset the app permissions and try again",
+                "permissionDeniedError": "You have to allow notifications, without them the app is useless",
                 "genericError": "An unexpected error occurred",
                 "timezoneError": "Failed to get your device timezone"
             }
