@@ -76,8 +76,8 @@ This will rollback the bad version for some compatible installations of the app
 ## Developing a hotfix/patch
 
 - [ ] Implement a hotfix in a **trunk**
-- [ ] Cherry-pick the hotfix into release branch (e.g. `release/1.5`)
-- [ ] Bump patch version on the release branch (`package.json`, `app.config.js`)
+- [ ] Bump patch version
+- [ ] Cherry-pick the hotfix along with a version bump into release branch (e.g. `release/1.5`)
 - [ ] Test (same flow)
 - [ ] Create a patch tag (`v1.5.1`) along with a Github release describing the changes
 - [ ] Deploy
