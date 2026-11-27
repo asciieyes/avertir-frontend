@@ -19,6 +19,6 @@ Codebase is split in layers. A lower layer must never import from a higher one:
 ## Resources
 
 - [Development flow (how Git is done here)](./docs/DEVELOPMENT-FLOW.md)
-- [Release flow (how Git is done here)](./docs/RELEASES.md)
+- [Release flow](./docs/RELEASES.md)
 
 - React SVG tool: https://react-svgr.com/playground/?native=true&typescript=true (TODO: automate)
