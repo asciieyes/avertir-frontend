@@ -3,7 +3,7 @@
 App that notifies you whenever there is a power outage, water outage or any other incident
 that can spoil your day
 
-[[ Get the app ]](https://avertir.anoie.net)
+<code>[[ Get the app ]](https://avertir.anoie.net)</code>
 
 ## Resources
 
