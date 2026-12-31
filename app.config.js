@@ -2,7 +2,7 @@ export default {
     expo: {
         name: 'avertir',
         slug: 'avertir',
-        version: '1.0.1',
+        version: '1.0.2',
         orientation: 'portrait',
         icon: './assets/images/icon.png',
         userInterfaceStyle: 'light',
