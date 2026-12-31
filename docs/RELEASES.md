@@ -30,7 +30,7 @@ It should contain production-ready changes for your release
 
 - [ ] Run automated tests
 - [ ] Build preview APK: `npx eas build --platform android --profile preview`
-- [ ] Apply and test OTA updates for old versions: `npx eas update --platform android --channel preview --message "{VERSION}"`
+- [ ] Apply and test OTA updates for old versions: `npx eas update --platform android --channel preview --environment production --message "{VERSION}"`
 - [ ] Manual testing
 
 ### 4. Document the changes
@@ -52,7 +52,7 @@ npx eas build --platform android --profile production
 Apply OTA updates:
 
 ```sh
-npx eas update --channel production --platform android --message "{VERSION}"
+npx eas update --channel production --environment production --platform android --message "{VERSION}"
 ```
 
 #### 2. Post-release
