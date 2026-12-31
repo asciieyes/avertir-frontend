@@ -52,7 +52,7 @@ npx eas build --platform android --profile production
 Apply OTA updates:
 
 ```sh
-npx eas update --channel production --platform android --profile production --message "{VERSION}"
+npx eas update --channel production --platform android --message "{VERSION}"
 ```
 
 #### 2. Post-release
