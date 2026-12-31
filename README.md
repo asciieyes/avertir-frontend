@@ -3,6 +3,8 @@
 App that notifies you whenever there is a power outage, water outage or any other incident
 that can spoil your day
 
+[[ 📱 Download ]](https://github.com/asciieyes/avertir-frontend/releases/latest)
+
 ## Architecture & conventions
 
 Codebase is split in layers. A lower layer must never import from a higher one:
