@@ -123,11 +123,11 @@ export function AddressFormView({
 const stylesheet = ({ theme }: StylesParameters) =>
     StyleSheet.create({
         fields: {
-            gap: 28,
+            gap: 16,
         },
 
         addButtonContainer: {
-            marginTop: 25,
+            marginTop: 28,
         },
 
         neighborhoodFieldDescription: {
