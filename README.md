@@ -5,7 +5,16 @@ that can spoil your day
 
 [[ 📱 Download for Android ]](https://github.com/asciieyes/avertir-frontend/releases/latest)
 
-## Architecture & conventions
+## Resources
+
+- React SVG tool: https://react-svgr.com/playground/?native=true&typescript=true (TODO: automate)
+
+## Conventions
+
+- [Development flow (how Git is done here)](./docs/DEVELOPMENT-FLOW.md)
+- [Release flow](./docs/RELEASES.md)
+
+### Architecture
 
 Codebase is split in layers. A lower layer must never import from a higher one:
 
@@ -18,9 +27,4 @@ Codebase is split in layers. A lower layer must never import from a higher one:
 - `/shared` - Utilities/infrastructure modules unrelated to the business logic.
     - **Example**: Logging, result pattern, React Native `useStyles` utility.
 
-## Resources
 
-- [Development flow (how Git is done here)](./docs/DEVELOPMENT-FLOW.md)
-- [Release flow](./docs/RELEASES.md)
-
-- React SVG tool: https://react-svgr.com/playground/?native=true&typescript=true (TODO: automate)
