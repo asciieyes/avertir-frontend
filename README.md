@@ -5,7 +5,7 @@ that can spoil your day
 
 <code>[[ Get the app ]](https://avertir.anoie.net)</code>
 
-<img width="480" height="1067" alt="App demo GIF" src="https://github.com/user-attachments/assets/5f920832-6eb8-42f8-be3e-9716547ac745" />
+<img width="360" height="800" alt="avertir-demo" src="https://github.com/user-attachments/assets/2753eb80-a1c9-43ca-aceb-03b35672ee78" />
 
 ## Resources
 
