@@ -5,6 +5,8 @@ that can spoil your day
 
 <code>[[ Get the app ]](https://avertir.anoie.net)</code>
 
+<img width="480" height="1067" alt="App demo GIF" src="https://github.com/user-attachments/assets/5f920832-6eb8-42f8-be3e-9716547ac745" />
+
 ## Resources
 
 - React SVG tool: https://react-svgr.com/playground/?native=true&typescript=true (TODO: automate)
