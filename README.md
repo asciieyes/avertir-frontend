@@ -18,13 +18,13 @@ that can spoil your day
 
 Codebase is split in layers. A lower layer must never import from a higher one:
 
-- `/app` - App configuration and integration of features: entry point, providers, navigation, root layout.
-- `/features` - Isolated app features. **A feature must never import another feature**.
-    - **Example**: Onboarding, Settings, Push token refresh.
-- `/core` - Critical reusable code (e.g. i18n, incidents). Core folders may import each other, but be cautious of circular imports.
-    - **Example**: Incident types and time formatting, push notifications types and utils.
-- `/ui-kit` - Generic UI components, theme and design tokens.
-- `/shared` - Utilities/infrastructure modules unrelated to the business logic.
-    - **Example**: Logging, result pattern, React Native `useStyles` utility.
+- `/app` - App configuration and integration of features: entry point, providers, navigation, root layout
+- `/features` - Isolated app features. A feature *must not import another feature*
+    - **Example**: Onboarding, Settings, Push token refresh
+- `/core` - Critical reusable code (e.g. i18n, incidents). Core folders may import each other, but be cautious of circular imports
+    - **Example**: Incident types and time formatting, push notifications types and utils
+- `/ui-kit` - Generic UI components, theme and design tokens
+- `/shared` - Utilities/infrastructure modules unrelated to the business logic
+    - **Example**: Logging, result pattern, React Native `useStyles` utility
 
 
